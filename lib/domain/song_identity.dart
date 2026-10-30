@@ -1,4 +1,5 @@
 import 'models.dart';
+import 'source_text_variant.dart';
 
 final _apostrophes = RegExp("['‘’]");
 final _nameSeparators = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
@@ -62,6 +63,18 @@ int librarySongMatchPriority(SongDocument song, SongCandidate selected) {
       selected.id.trim().isNotEmpty &&
       librarySongHasReference(song, selected.identity)) {
     return 2;
+  }
+  final reference = song.selectedRecording;
+  if (selected.providerId == 'mutopia' || reference?.providerId == 'mutopia') {
+    final first = sourceTextVariant(reference);
+    final second = sourceTextVariant(selected);
+    // An edition's parallel texts share its preferred library entry. A
+    // homonymous score edition or performer recording has no such identity.
+    return first != null &&
+            second != null &&
+            first.editionId == second.editionId
+        ? 1
+        : 0;
   }
   final identity = librarySongIdentity(selected.title, selected.artist);
   return identity != null && librarySongHasName(song, identity) ? 1 : 0;
