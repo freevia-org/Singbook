@@ -2208,6 +2208,13 @@
       "tried": "Scheduled bounded retries passed probes",
       "resolved": true,
       "action": "None"
+    },
+    {
+      "affected": "SB Integration handoff",
+      "reason": "Remote environment offline",
+      "tried": "Sent authorized successor chat handoff including prior November 29",
+      "resolved": false,
+      "action": "Retry when remote environment is online; reports remain available"
     }
   ]
 }
