@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "catalogRevision": 23,
+  "measuredAt": "2026-11-30T07:06:10.949457Z",
+  "offline": false,
+  "summary": {
+    "identity_mismatch": 1
+  },
+  "sources": [
+    {
+      "id": "unison",
+      "name": "Unison",
+      "status": "identity_mismatch",
+      "coverage": {
+        "status": "partial",
+        "verifiedCapabilities": [
+          "lineTiming",
+          "lyrics",
+          "wordTiming"
+        ],
+        "unverifiedCapabilities": [
+          "catalog"
+        ]
+      },
+      "probes": [
+        {
+          "id": "search-give-it-up-don-toliver",
+          "status": "identity_mismatch",
+          "reason": "expected_candidate_not_found"
+        },
+        {
+          "id": "give-it-up-don-toliver",
+          "status": "healthy",
+          "candidateId": "31",
+          "providerId": "unison",
+          "bodyCharacters": 1420,
+          "metadataFields": [],
+          "verifiedCapabilities": [
+            "lineTiming",
+            "lyrics",
+            "wordTiming"
+          ],
+          "timingTrackCount": 1,
+          "timingGranularities": [
+            "word"
+          ],
+          "timingRawRetained": true,
+          "hasChords": false
+        },
+        {
+          "id": "love-never-felt-so-good-michael-jackson",
+          "status": "healthy",
+          "candidateId": "1494",
+          "providerId": "unison",
+          "bodyCharacters": 1727,
+          "metadataFields": [],
+          "verifiedCapabilities": [
+            "lineTiming",
+            "lyrics",
+            "wordTiming"
+          ],
+          "timingTrackCount": 1,
+          "timingGranularities": [
+            "word"
+          ],
+          "timingRawRetained": true,
+          "hasChords": false
+        }
+      ]
+    }
+  ],
+  "httpDiagnostics": {
+    "networkFailures": 0,
+    "hosts": {
+      "unison.betterlyrics.org": {
+        "requests": 3,
+        "statuses": {
+          "200": 3
+        },
+        "retryAfterSeconds": {},
+        "databaseLag": {}
+      }
+    }
+  }
+}
