@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "runtime": "host-flutter-test",
+  "measuredAt": "2026-12-02T07:03:02.141940Z",
+  "userLibraryAccessed": false,
+  "documentsRetained": false,
+  "httpDiagnostics": {
+    "networkFailures": 0,
+    "hosts": {
+      "ozbcoz.com": {
+        "requests": 1,
+        "statuses": {
+          "400": 1
+        },
+        "retryAfterSeconds": {},
+        "databaseLag": {}
+      }
+    }
+  },
+  "probes": [
+    {
+      "id": "2941",
+      "source": "ozbcoz",
+      "sourceUrl": "https://ozbcoz.com/Songs/cp/get_pro.php?ID=2941&instr=guitar",
+      "expectedTitle": "Wild Rover [C]",
+      "expectedArtist": "The Dubliners",
+      "measuredAt": "2026-12-02T07:03:02.116186Z",
+      "nativeFilePickerTested": false,
+      "status": "unverified",
+      "reason": "network"
+    }
+  ],
+  "execution": {
+    "runtime": "managed-cloud",
+    "baseSha": "08a8548711b4cc44225648417b0dac9904befc03",
+    "command": "SINGBOOK_LIVE_IMPORT_CHECK=1 flutter test --no-pub tool/source_import_maintenance_test.dart --reporter compact",
+    "exitCode": 1
+  }
+}
