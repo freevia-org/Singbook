@@ -269,9 +269,10 @@ void main() {
           ui.state.songLines.map((line) => line.text).join('\n'),
           _secondWords,
         );
-        final secondSaved = app.songs.singleWhere(
-          (item) => item.id == secondSong.id,
-        );
+        // Source evidence is stored apart from the playable library song.
+        final secondSaved = (await repository.getSongWithEvidence(
+          secondSong.id,
+        ))!;
         expect(secondSaved.body, _secondWords);
         expect(secondSaved.selectedRecording?.id, source.candidate.id);
         final secondCard = ui.state.songs.singleWhere(
@@ -339,9 +340,9 @@ void main() {
         expect(firstVersion.metadata['sourceVariantLabel'], 'firstLyrics');
         ui.selectVersion(firstVersion.id);
         await ui.saveSelectedVersion();
-        final firstSaved = app.songs.singleWhere(
-          (item) => item.id == ui.state.song!.id,
-        );
+        final firstSaved = (await repository.getSongWithEvidence(
+          ui.state.song!.id,
+        ))!;
 
         expect(firstSaved.id, secondSaved.id);
         expect(firstSaved.body, _firstWords);
@@ -368,9 +369,10 @@ void main() {
         );
         final reopenedSongs = await repository.listSongs();
         expect(reopenedSongs, hasLength(1));
-        final reopenedSecond = reopenedSongs.singleWhere(
-          (item) => item.id == secondSaved.id,
-        );
+        expect(reopenedSongs.single.id, secondSaved.id);
+        final reopenedSecond = (await repository.getSongWithEvidence(
+          secondSaved.id,
+        ))!;
         expect(reopenedSecond.body, _firstWords);
         expect(reopenedSecond.selectedRecording?.id, firstSource.candidate.id);
         final reopenedSecondSource = reopenedSecond.sources.singleWhere(
@@ -386,9 +388,9 @@ void main() {
               .extra,
           storedSecondSource.extra,
         );
-        final reopenedFirst = reopenedSongs.singleWhere(
-          (item) => item.id == firstSaved.id,
-        );
+        final reopenedFirst = (await repository.getSongWithEvidence(
+          firstSaved.id,
+        ))!;
         expect(reopenedFirst.body, _firstWords);
         expect(
           reopenedFirst.sources.any((item) => item.id == firstSource.id),
@@ -416,7 +418,9 @@ void main() {
           );
           restoredUi.selectVersion(archivedVersion.id);
           await restoredUi.saveSelectedVersion();
-          final switched = await repository.getSong(reopenedFirst.id);
+          final switched = await repository.getSongWithEvidence(
+            reopenedFirst.id,
+          );
           expect(switched!.body, _secondWords);
           expect(switched.selectedRecording?.id, source.candidate.id);
           expect(restoredUi.state.song?.sourceVariantLabel, 'secondLyrics');

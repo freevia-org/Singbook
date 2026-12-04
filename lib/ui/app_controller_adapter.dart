@@ -1982,7 +1982,7 @@ class AppControllerAdapter extends VerseUiController {
     final savedId = app.savedResultId(source: result);
     final hasLyrics = _sourceHasLyrics(result, result.body);
     final lines = _sourceBodyLines(result, result.body);
-    final usable = hasLyrics || app.isUsableChordOnlySource(result);
+    final usable = _hasUsableBody(result);
     final isChecking =
         (result.body.length > _inlinePreviewLimit &&
             _knownSourceLyrics(result) == null) ||
