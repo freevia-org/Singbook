@@ -54,7 +54,7 @@ jobs:
           - language: swift
             local_runner: singbook-macmini
             hosted_runner: macos-15
-            build-mode: autobuild
+            build-mode: manual
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -63,7 +63,7 @@ jobs:
           persist-credentials: false
       - name: Set up Java for Java/Kotlin extraction
         if: matrix.language == 'java-kotlin'
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -143,7 +143,6 @@ jobs:
           test -f macos/Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage/Package.swift
           test -f macos/Runner.xcworkspace/contents.xcworkspacedata
           test -f macos/Runner.xcodeproj/project.xcworkspace/contents.xcworkspacedata
-          xcodebuild -resolvePackageDependencies -workspace macos/Runner.xcworkspace -scheme Runner
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
         timeout-minutes: 20
@@ -154,6 +153,18 @@ jobs:
         if: matrix.language == 'java-kotlin'
         timeout-minutes: 45
         run: flutter build apk --debug --no-pub
+      # Build exactly like build-macos.yml. A standalone
+      # `xcodebuild -resolvePackageDependencies` skips the scheme's Flutter
+      # `macos_assemble.sh prepare` pre-action, which provides the FlutterMacOS
+      # framework that the generated Swift packages resolve against.
+      - name: Build macOS app under CodeQL tracing
+        if: matrix.language == 'swift'
+        timeout-minutes: 60
+        run: >-
+          xcodebuild -workspace macos/Runner.xcworkspace -scheme Runner
+          -configuration Release -destination 'generic/platform=macOS'
+          -derivedDataPath build/macos CODE_SIGNING_ALLOWED=NO
+          COMPILER_INDEX_STORE_ENABLE=NO build
       - name: Perform CodeQL analysis
         uses: github/codeql-action/analyze@v4
         timeout-minutes: 120
