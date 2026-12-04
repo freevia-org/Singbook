@@ -787,6 +787,20 @@
       ],
       "endpoint": "https://pesna.org/",
       "reason": "2026-11-22 documentation-only discovery: Macedonian traditional lyrics and credited translations offer regional/language coverage; overlap with existing folk catalogs is unmeasured. Publisher FAQ claims public-domain folk lyrics/melodies and Creative Commons Attribution but also limits commercial exploitation/resale and invokes fair use. Translations have individual credits; audio recordings remain copyrighted. These mixed statements do not establish unambiguous persistent app storage/export rights. No public API, stable extraction identity, compatible adapter or two independent live canaries qualified. Defer pending clarified permitted access, per-work/translation rights and attribution. No song/audio download, credential request or provider activation."
+    },
+    {
+      "id": "max-hunter-collection",
+      "name": "Max Hunter Folk Song Collection",
+      "firstSeen": "2026-11-24",
+      "lastChecked": "2026-11-24",
+      "status": "deferred",
+      "documentation": [
+        "https://maxhunter.missouristate.edu/",
+        "https://maxhunter.missouristate.edu/restrictions.htm",
+        "https://maxhunter.missouristate.edu/indexsongtitle.aspx"
+      ],
+      "endpoint": "https://maxhunter.missouristate.edu/",
+      "reason": "Missouri State describes nearly 1,600 field-collected Ozark songs, searchable by title, singer or catalog number, with transcribed lyrics and source performer details. The university provides access for educational and research purposes and says rights must be assessed per item and necessary permissions obtained for distribution or reproduction. No general app-use license, documented machine API, native identity mapping, attribution implementation, or independent repository canaries have been established. Defer integration pending access/rights clarification, identity and overlap review, and two independently verified live extraction canaries. Indexed detail pages are not proof of supported automated access."
     }
   ]
 }
