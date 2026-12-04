@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 23,
-  "measuredAt": "2026-12-03T07:00:37.002591Z",
+  "measuredAt": "2026-12-04T07:02:58.708587Z",
   "offline": false,
   "summary": {
     "healthy": 24,
@@ -235,7 +235,7 @@
         {
           "id": "wonderwall-oasis-studio",
           "status": "healthy",
-          "candidateId": "sha256:0c8f8a79be304674",
+          "candidateId": "sha256:4c1b3fb69684070c",
           "providerId": "lyricsovh",
           "bodyCharacters": 1307,
           "metadataFields": [
@@ -1991,13 +1991,13 @@
         "databaseLag": {}
       },
       "musicbrainz.org": {
-        "requests": 9,
+        "requests": 7,
         "statuses": {
           "200": 6,
-          "503": 3
+          "503": 1
         },
         "retryAfterSeconds": {
-          "1": 3
+          "1": 1
         },
         "databaseLag": {}
       },
@@ -2133,10 +2133,9 @@
     "separateFileImportPhase": "passed: two host canaries; native picker untested"
   },
   "comparisonEvidence": {
-    "previousLocalMeasuredAt": "2026-12-02T07:03:59.404339Z",
+    "previousLocalMeasuredAt": "2026-12-03T07:00:37.002591Z",
     "previousLocalSummary": {
-      "identity_mismatch": 1,
-      "healthy": 23,
+      "healthy": 24,
       "coverage_gap": 1,
       "import_only": 1,
       "unavailable": 1,
@@ -2145,10 +2144,10 @@
       "transient_error": 1,
       "disabled": 2
     },
-    "latestCloudMeasuredAt": "2026-12-02T07:02:55.245171Z",
+    "latestCloudMeasuredAt": "2026-12-03T07:01:41.364662Z",
     "latestCloudSummary": {
-      "transient_error": 5,
-      "healthy": 21,
+      "transient_error": 6,
+      "healthy": 20,
       "coverage_gap": 1,
       "import_only": 1,
       "retired": 1,
@@ -2208,8 +2207,8 @@
     },
     {
       "affected": "MusicBrainz",
-      "reason": "Three HTTP 503 responses recovered",
-      "tried": "Scheduled bounded retries passed probes",
+      "reason": "One HTTP 503 response recovered",
+      "tried": "Scheduled bounded retry passed probes",
       "resolved": true,
       "action": "None"
     }
