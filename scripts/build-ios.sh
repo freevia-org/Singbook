@@ -62,3 +62,11 @@ case "$mode" in
   archive) flutter build ipa --release --build-number="$build_number" --no-codesign --no-pub "${defines[@]}" ;;
   ipa) flutter build ipa --release --build-number="$build_number" --no-pub --export-options-plist=ios/ExportOptions.plist "${defines[@]}" ;;
 esac
+if [[ "$mode" == archive || "$mode" == ipa ]]; then
+  commit="$(git rev-parse HEAD)"
+  if [[ -n "$(git status --porcelain)" ]]; then
+    echo "Warning: uncommitted changes are present; this build is not exactly commit $commit and must not be released or tagged." >&2
+  fi
+  echo "Commit: $commit"
+  echo "Tag:    after upload, gh workflow run tag-release.yml -f platform=ios -f commit=$commit -f expected_version=$version (docs/release-tags.md)"
+fi

@@ -74,3 +74,9 @@ ditto -c -k --sequesterRsrc --keepParent "$evidence/Singbook.app" "$evidence/Sin
 shasum -a 256 "$evidence/Singbook-preview.zip" > "$evidence/SHA256SUMS"
 echo "Build evidence: $evidence"
 echo 'Preview ZIP is local validation output; use signed export and notarization for publication.'
+if [[ "$mode" == app-store || "$mode" == developer-id ]]; then
+  if [[ -s "$evidence/source-status.txt" ]]; then
+    echo "Warning: uncommitted changes are recorded in $evidence/source-status.txt; this export must not be released or tagged." >&2
+  fi
+  echo "Tag: after publication, gh workflow run tag-release.yml -f platform=macos -f commit=$revision -f expected_version=$version (docs/release-tags.md)"
+fi

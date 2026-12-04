@@ -30,6 +30,9 @@ database names and `x_verse` ChordPro payloads, timing, and provenance compatibl
 - One release uses the same number for its APK, AAB, internal testing and
   production promotion. Retrying its build does not create a new release.
   Preserve published history and verified artifacts; never reset a build number.
+- Tag each platform release on its built commit as
+  `<platform>-v<MAJOR.MINOR.PATCH>-build<BUILD>` (`docs/release-tags.md`).
+  Never move or delete a release tag.
 
 ## Subagents and shared work
 
