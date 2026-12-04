@@ -801,6 +801,19 @@
       ],
       "endpoint": "https://maxhunter.missouristate.edu/",
       "reason": "Missouri State describes nearly 1,600 field-collected Ozark songs, searchable by title, singer or catalog number, with transcribed lyrics and source performer details. The university provides access for educational and research purposes and says rights must be assessed per item and necessary permissions obtained for distribution or reproduction. No general app-use license, documented machine API, native identity mapping, attribution implementation, or independent repository canaries have been established. Defer integration pending access/rights clarification, identity and overlap review, and two independently verified live extraction canaries. Indexed detail pages are not proof of supported automated access."
+    },
+    {
+      "id": "uark-ozark-folksong",
+      "name": "University of Arkansas Ozark Folksong Collection",
+      "firstSeen": "2026-11-25",
+      "lastChecked": "2026-11-25",
+      "status": "deferred",
+      "documentation": [
+        "https://digitalcollections.uark.edu/digital/collection/OzarkFolkSong",
+        "https://digitalcollections.uark.edu/digital/collection/OzarkFolkSong/id/2083/"
+      ],
+      "endpoint": "https://digitalcollections.uark.edu/digital/collection/OzarkFolkSong",
+      "reason": "University of Arkansas describes an Ozark regional folksong collection containing performances and transcriptions, including English, Scottish, African American and other language traditions. Item pages place rights assessment and securing permissions on the user. Public indexed items do not establish permission for automated app use, stable extraction, recording identity or rights of individual versions. Likely regional overlap with deferred Max Hunter archive is unmeasured. Defer pending access and item-specific rights review, identity/attribution mapping and two independent live extraction canaries; no adapter qualification has been performed."
     }
   ]
 }
