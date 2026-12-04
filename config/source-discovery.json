@@ -829,6 +829,20 @@
       ],
       "endpoint": "https://api.cdcat.net/v1",
       "reason": "Publisher documents a beta read-only JSON API for music catalog search, albums, artists and lyrics, without signup or API key. Catalog data is described as CC BY-SA 4.0 with attribution, but publisher explicitly excludes lyrics and artwork from that license and limits those to reference and identification. Public documentation specifies request pacing, identifying User-Agent and rate limits; changing API fields and merged IDs need handling. Defer lyrics integration pending clear permission for intended app use; assess a metadata-only candidate separately for attribution/share-alike, recording identity, overlap and two independent live extraction canaries. Documentation reviewed, but no API canaries or app qualification performed."
+    },
+    {
+      "id": "noise-song-catalog",
+      "name": "NØISE song catalogue",
+      "firstSeen": "2026-11-01",
+      "lastChecked": "2026-11-01",
+      "status": "deferred",
+      "documentation": [
+        "https://noise-app.com/docs/reference/api",
+        "https://noise-app.com/legal/terms",
+        "https://noise-app.com/legal/content-rules"
+      ],
+      "endpoint": "https://noise-app.com",
+      "reason": "Publisher documents an anonymous read-only catalog and structured chord charts with key, tempo, sections and public IDs, limited to120 requests per minute per IP with Retry-After. Its example total is illustrative, not an independently measured catalog size. Published terms grant users personal downloads for the NØISE app and do not establish Singbook storage/export permission; content rules exclude lyrics and melody. No song API/content, media, account or canary requests were made. Defer pending permission for intended use, stable arrangement identity, attribution, compatible chart extraction and two independent live canaries. No registration, activation or catalog change."
     }
   ]
 }
