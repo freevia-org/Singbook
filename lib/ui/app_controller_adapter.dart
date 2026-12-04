@@ -2006,12 +2006,18 @@ class AppControllerAdapter extends VerseUiController {
       title: candidate.title,
       artist: candidate.artist,
       sourceUrl: safeDiagnosticUrl(candidate.url),
-      metadata: {
-        ...diagnosticMetadata({
+      metadata: switch (_sourceVariantLabel(candidate)) {
+        final label? => Map.unmodifiable({
+          ...diagnosticMetadata({
+            ...candidate.metadata,
+            ...result.metadata,
+          }, providerId: candidate.providerId),
+          'sourceVariantLabel': label,
+        }),
+        null => diagnosticMetadata({
           ...candidate.metadata,
           ...result.metadata,
         }, providerId: candidate.providerId),
-        'sourceVariantLabel': ?_sourceVariantLabel(candidate),
       },
       album: display.album,
       durationSeconds: display.durationSeconds,
