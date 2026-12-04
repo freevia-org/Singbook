@@ -814,6 +814,18 @@
       ],
       "endpoint": "https://digitalcollections.uark.edu/digital/collection/OzarkFolkSong",
       "reason": "University of Arkansas describes an Ozark regional folksong collection containing performances and transcriptions, including English, Scottish, African American and other language traditions. Item pages place rights assessment and securing permissions on the user. Public indexed items do not establish permission for automated app use, stable extraction, recording identity or rights of individual versions. Likely regional overlap with deferred Max Hunter archive is unmeasured. Defer pending access and item-specific rights review, identity/attribution mapping and two independent live extraction canaries; no adapter qualification has been performed."
+    },
+    {
+      "id": "cdcat",
+      "name": "CDCat",
+      "firstSeen": "2026-11-27",
+      "lastChecked": "2026-11-27",
+      "status": "deferred",
+      "documentation": [
+        "https://cdcat.net/docs/api?lang=en"
+      ],
+      "endpoint": "https://api.cdcat.net/v1",
+      "reason": "Publisher documents a beta read-only JSON API for music catalog search, albums, artists and lyrics, without signup or API key. Catalog data is described as CC BY-SA 4.0 with attribution, but publisher explicitly excludes lyrics and artwork from that license and limits those to reference and identification. Public documentation specifies request pacing, identifying User-Agent and rate limits; changing API fields and merged IDs need handling. Defer lyrics integration pending clear permission for intended app use; assess a metadata-only candidate separately for attribution/share-alike, recording identity, overlap and two independent live extraction canaries. Documentation reviewed, but no API canaries or app qualification performed."
     }
   ]
 }
