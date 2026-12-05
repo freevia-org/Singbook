@@ -15,6 +15,7 @@ import '../domain/metadata_enrichment.dart'
     show DisplayMetadata, comparisonDisplayMetadata, displayMetadataFor;
 import '../domain/models.dart';
 import '../domain/search_grouping.dart';
+import '../domain/source_text_variant.dart';
 import '../domain/timing.dart' show timingOccurrenceMapForLyrics;
 import '../domain/source_contributions.dart';
 import 'format.dart';
@@ -1086,9 +1087,14 @@ class AppControllerAdapter extends VerseUiController {
     }
   }
 
-  bool _hasUsableBody(SourceResult result) =>
-      _sourceHasLyrics(result, result.body) ||
-      app.isUsableChordOnlySource(result);
+  bool _hasUsableBody(SourceResult result) {
+    if (result.candidate.providerId == 'mutopia' &&
+        result.hasPendingMatchCheck) {
+      return false;
+    }
+    return _sourceHasLyrics(result, result.body) ||
+        app.isUsableChordOnlySource(result);
+  }
 
   bool _hasUsableDocument(SongDocument document) =>
       app.preparedDocumentUsable(document) ??
@@ -1191,6 +1197,7 @@ class AppControllerAdapter extends VerseUiController {
     authored: song.sources.isEmpty,
     playCount: _opens[song.id] ?? 0,
     hasChords: song.hasChords,
+    sourceVariantLabel: _sourceVariantLabel(song.selectedRecording),
     isConflictCopy:
         song.id.startsWith('conflict-') || song.extra['syncConflict'] != null,
   );
@@ -1431,8 +1438,12 @@ class AppControllerAdapter extends VerseUiController {
       durationSeconds: display.durationSeconds,
       artworkUrl: display.artworkUrl,
       isHistoricalText: value.providerId == 'wikisource',
+      sourceVariantLabel: _sourceVariantLabel(value),
     );
   }
+
+  String? _sourceVariantLabel(SongCandidate? value) =>
+      sourceTextVariant(value)?.label;
 
   CatalogProjection? _wantedCatalog;
   ({CatalogProjection input, List<SearchRecordingGroup> groups})?
@@ -1577,6 +1588,7 @@ class AppControllerAdapter extends VerseUiController {
       artworkUrl: group.artworkUrl ?? app.artworkLookups[value.identity],
       isHistoricalText: value.providerId == 'wikisource',
       sourceNames: names,
+      sourceVariantLabel: _sourceVariantLabel(value),
     );
   }
 
@@ -1970,7 +1982,7 @@ class AppControllerAdapter extends VerseUiController {
     final savedId = app.savedResultId(source: result);
     final hasLyrics = _sourceHasLyrics(result, result.body);
     final lines = _sourceBodyLines(result, result.body);
-    final usable = hasLyrics || app.isUsableChordOnlySource(result);
+    final usable = _hasUsableBody(result);
     final isChecking =
         (result.body.length > _inlinePreviewLimit &&
             _knownSourceLyrics(result) == null) ||
@@ -1994,10 +2006,19 @@ class AppControllerAdapter extends VerseUiController {
       title: candidate.title,
       artist: candidate.artist,
       sourceUrl: safeDiagnosticUrl(candidate.url),
-      metadata: diagnosticMetadata({
-        ...candidate.metadata,
-        ...result.metadata,
-      }, providerId: candidate.providerId),
+      metadata: switch (_sourceVariantLabel(candidate)) {
+        final label? => Map.unmodifiable({
+          ...diagnosticMetadata({
+            ...candidate.metadata,
+            ...result.metadata,
+          }, providerId: candidate.providerId),
+          'sourceVariantLabel': label,
+        }),
+        null => diagnosticMetadata({
+          ...candidate.metadata,
+          ...result.metadata,
+        }, providerId: candidate.providerId),
+      },
       album: display.album,
       durationSeconds: display.durationSeconds,
       artworkUrl: display.artworkUrl,
@@ -2342,6 +2363,8 @@ class AppControllerAdapter extends VerseUiController {
   }
 
   String _subtitle(SongDocument song) => [
+    if (_sourceVariantLabel(song.selectedRecording) case final variant?)
+      formatSourceVariantLabel(variant),
     if (song.metadata['album'] is String) song.metadata['album'],
     if (validDurationSeconds(song.metadata['durationSeconds'])
         case final duration?)

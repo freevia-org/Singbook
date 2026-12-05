@@ -14,6 +14,7 @@ import '../domain/combine.dart';
 import '../domain/metadata_enrichment.dart' show displayMetadataFor;
 import '../domain/search_grouping.dart' show sameSearchRecording;
 import '../domain/song_identity.dart';
+import '../domain/source_text_variant.dart';
 import '../providers/provider.dart';
 import '../providers/core/core_providers.dart';
 import '../providers/extra/extra_providers.dart';
@@ -928,6 +929,9 @@ class AppController extends ChangeNotifier {
   void requestArtwork(Iterable<SongCandidate> rows) {
     if (_disposed || _artworkCatalogs.isEmpty) return;
     for (final row in rows) {
+      // A composition, historical text, or composer-credited score cannot
+      // identify the recording whose artwork an ordinary catalog returns.
+      if (!sameSearchRecording(row, row)) continue;
       if (artworkLookups.containsKey(row.identity) ||
           !_artworkQueued.add(row.identity)) {
         continue;
@@ -1750,8 +1754,17 @@ class AppController extends ChangeNotifier {
             identical(combined, preparedMerge?.document)
         ? preparedMerge?.document
         : null;
+    final explicitSource = source == null
+        ? null
+        : resultSnapshots.where((item) => item.id == source.id).firstOrNull;
+    // A Mutopia text stream is only saveable once its own match check is done.
+    if (explicitSource != null &&
+        explicitSource.candidate.providerId == 'mutopia' &&
+        explicitSource.hasPendingMatchCheck) {
+      return _tracked('save', () async => throw StateError('invalid_source'));
+    }
     final saveRequest = CombineRequest(
-      candidate: selected,
+      candidate: savedTextVariantReference(selected, explicitSource),
       results: resultSnapshots,
       historicalCacheUses: historicalUses,
     );
