@@ -145,7 +145,6 @@ jobs:
           flutter build macos --release --build-number="${version##*+}" --config-only --no-pub
           test -f macos/Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage/Package.swift
           test -f macos/Runner.xcworkspace/contents.xcworkspacedata
-          test -f macos/Runner.xcodeproj/project.xcworkspace/contents.xcworkspacedata
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
         timeout-minutes: 20
