@@ -12,8 +12,8 @@ environment:
 dependencies:
   archive: ^4.5.2
   characters: ^1.4.1
-  cronet_http: ^1.10.0
-  crypto: ^3.0.7
+  cronet_http: ^1.10.2
+  crypto: ^3.0.8
   ffi: ^2.2.0
   cupertino_http: ^3.1.0
   file_picker: ^13.1.0
@@ -35,7 +35,7 @@ dependencies:
   sqflite: ^2.4.4+2
   sqflite_common_ffi: ^2.4.4
   url_launcher: ^6.3.3
-  wakelock_plus: ^1.8.1
+  wakelock_plus: ^1.8.2
   xml: ^7.0.1
   yaml: ^3.1.4
 

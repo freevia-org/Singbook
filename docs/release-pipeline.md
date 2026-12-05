@@ -31,6 +31,10 @@ evidence, not a substitute for reviewing the diff and results.
 6. Submit once and record the returned submission/build identity. Separate
    submitted, in review, approved and publicly available states. Monitor only
    pending submissions; notify public availability once, then retire that poll.
+7. Tag the built commit once per platform as
+   `<platform>-v<MAJOR.MINOR.PATCH>-build<BUILD>`. Linux and Windows workflows
+   do this themselves; for Android, iOS and macOS dispatch `tag-release.yml`.
+   Tags are never moved. See [release tags](release-tags.md).
 
 ## Validation lanes
 
