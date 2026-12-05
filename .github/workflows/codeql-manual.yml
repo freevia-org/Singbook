@@ -137,6 +137,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Surface the failing command as a check annotation; job logs are not
+          # readable through every client that reviews these runs.
+          trap 'echo "::error title=Swift workspace preparation::Failed: ${BASH_COMMAND}"' ERR
           version="$(awk -F': *' '/^version:/ {print $2}' pubspec.yaml)"
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+\+[0-9]+$ ]]
           flutter build macos --release --build-number="${version##*+}" --config-only --no-pub
@@ -160,11 +163,23 @@ jobs:
       - name: Build macOS app under CodeQL tracing
         if: matrix.language == 'swift'
         timeout-minutes: 60
-        run: >-
-          xcodebuild -workspace macos/Runner.xcworkspace -scheme Runner
-          -configuration Release -destination 'generic/platform=macOS'
-          -derivedDataPath build/macos CODE_SIGNING_ALLOWED=NO
-          COMPILER_INDEX_STORE_ENABLE=NO build
+        shell: bash
+        run: |
+          set -uo pipefail
+          log="$RUNNER_TEMP/codeql-xcodebuild.log"
+          xcodebuild -version
+          if ! xcodebuild -workspace macos/Runner.xcworkspace -scheme Runner \
+            -configuration Release -destination 'generic/platform=macOS' \
+            -derivedDataPath build/macos CODE_SIGNING_ALLOWED=NO \
+            COMPILER_INDEX_STORE_ENABLE=NO build 2>&1 | tee "$log"; then
+            # Repeat the first errors as annotations so they are visible
+            # without the job log.
+            grep -E 'error:|fatal error|\*\* BUILD FAILED' "$log" | head -n 15 |
+              while IFS= read -r line; do
+                echo "::error title=xcodebuild::${line}"
+              done
+            exit 1
+          fi
       - name: Perform CodeQL analysis
         uses: github/codeql-action/analyze@v4
         timeout-minutes: 120
