@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "runtime": "host-flutter-test",
+  "recordedAt": "2026-12-05T07:10:00.072095+00:00",
+  "status": "incomplete",
+  "reason": "test remained at loading and was interrupted; no fresh import probe results",
+  "nativeFilePickerTested": false,
+  "userLibraryAccessed": false,
+  "httpCounts": "unavailable"
+}

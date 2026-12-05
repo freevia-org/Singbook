@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 23,
-  "measuredAt": "2026-12-04T07:02:58.708587Z",
+  "measuredAt": "2026-12-05T07:07:21.215458Z",
   "offline": false,
   "summary": {
     "healthy": 24,
@@ -235,7 +235,7 @@
         {
           "id": "wonderwall-oasis-studio",
           "status": "healthy",
-          "candidateId": "sha256:4c1b3fb69684070c",
+          "candidateId": "sha256:6a4068114bf88f13",
           "providerId": "lyricsovh",
           "bodyCharacters": 1307,
           "metadataFields": [
@@ -1991,13 +1991,13 @@
         "databaseLag": {}
       },
       "musicbrainz.org": {
-        "requests": 7,
+        "requests": 9,
         "statuses": {
           "200": 6,
-          "503": 1
+          "503": 3
         },
         "retryAfterSeconds": {
-          "1": 1
+          "1": 3
         },
         "databaseLag": {}
       },
@@ -2130,10 +2130,10 @@
     "dedicatedGeniusMaintenanceCredential": true,
     "userLibraryAccessed": false,
     "offlineStructuralCheck": "passed: compiled registry and v10 catalog match",
-    "separateFileImportPhase": "passed: two host canaries; native picker untested"
+    "separateFileImportPhase": "incomplete: Flutter test remained at loading and was interrupted; no fresh import result"
   },
   "comparisonEvidence": {
-    "previousLocalMeasuredAt": "2026-12-03T07:00:37.002591Z",
+    "previousLocalMeasuredAt": "2026-12-04T07:02:58.708587Z",
     "previousLocalSummary": {
       "healthy": 24,
       "coverage_gap": 1,
@@ -2144,18 +2144,33 @@
       "transient_error": 1,
       "disabled": 2
     },
-    "latestCloudMeasuredAt": "2026-12-03T07:01:41.364662Z",
-    "latestCloudSummary": {
-      "transient_error": 6,
-      "healthy": 20,
-      "coverage_gap": 1,
-      "import_only": 1,
-      "retired": 1,
-      "partial_coverage": 1,
-      "disabled": 2
+    "latestCloudObservedAt": "2026-12-05T06:58:05Z",
+    "latestCloudStatus": "environment_unavailable",
+    "latestCloudLive": {
+      "measuredAt": "2026-12-04T07:04:56.285323Z",
+      "baseSha": "08a8548711b4cc44225648417b0dac9904befc03",
+      "path": "reports/source-maintenance/2026-12-04T070456Z.json",
+      "summary": {
+        "transient_error": 5,
+        "healthy": 21,
+        "coverage_gap": 1,
+        "import_only": 1,
+        "retired": 1,
+        "partial_coverage": 1,
+        "disabled": 2
+      },
+      "runtime": "managed-cloud",
+      "historicalOnly": true
     }
   },
   "roadblocks": [
+    {
+      "affected": "Managed cloud maintenance",
+      "reason": "Environment unavailable; no current live probes",
+      "tried": "Cloud status reports failed executor configuration capability query",
+      "resolved": false,
+      "action": "Restore cloud runtime; prior Dec 4 cloud live report remains historical"
+    },
     {
       "affected": "LyricsPlus",
       "reason": "Both probes hit network errors; HTTP diagnostics include two 502 responses",
@@ -2186,10 +2201,10 @@
     },
     {
       "affected": "Ozbcoz",
-      "reason": "Native file picker unverified",
-      "tried": "Two host imports, saves, reopens and exports passed",
+      "reason": "Current host import check stalled at test loading; native file picker unverified",
+      "tried": "Started separate Flutter test; interrupted after sustained loading, no new import result; previous Dec 4 host imports passed",
       "resolved": false,
-      "action": "Native picker qualification remains"
+      "action": "Investigate test startup and repeat on next scheduled run; native picker qualification remains"
     },
     {
       "affected": "Pisni and OpenScore Lieder",
@@ -2207,8 +2222,8 @@
     },
     {
       "affected": "MusicBrainz",
-      "reason": "One HTTP 503 response recovered",
-      "tried": "Scheduled bounded retry passed probes",
+      "reason": "Three HTTP 503 responses recovered",
+      "tried": "Scheduled bounded retries passed probes",
       "resolved": true,
       "action": "None"
     }
