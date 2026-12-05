@@ -161,6 +161,15 @@ try {
         Write-Host "SHA-256: $hash  $aabName"
         Write-Host "Version: $versionName (versionCode $versionCode)"
         Write-Host "Next:    .\scripts\verify-release.ps1 -Path '$aabTarget'"
+        $sourceCommit = (git -C $workspace rev-parse HEAD 2>$null)
+        if ($LASTEXITCODE -eq 0 -and $sourceCommit) {
+            $sourceCommit = $sourceCommit.Trim()
+            if (git -C $workspace status --porcelain 2>$null) {
+                Write-Warning "Uncommitted changes are present; this bundle is not exactly commit $sourceCommit and must not be released or tagged."
+            }
+            Write-Host "Commit:  $sourceCommit"
+            Write-Host "Tag:     after verification and upload, gh workflow run tag-release.yml -f platform=android -f commit=$sourceCommit -f expected_version=$suffix -f note=`"Play versionCode $versionCode`" (docs/release-tags.md)"
+        }
     }
 } finally {
     foreach ($key in $environmentKeysToRestore) {

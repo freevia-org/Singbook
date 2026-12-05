@@ -10,6 +10,10 @@ name: Package and smoke test Microsoft Store release
 # dispatch time (29, 30) still require all five artifact inputs; releases with
 # frozen pins (32, 33, 34, 35, 36, 37, 38, 44, 45, 46, 49) reject overrides.
 #
+# After the package passes its smoke test, the `tag` job records the release
+# head as `windows-v<version>-build<build>` (see docs/release-tags.md). Re-running
+# an already tagged release confirms the tag and never moves it.
+#
 # Start this package and smoke test explicitly from the Actions tab.
 on:
   workflow_dispatch:
@@ -59,6 +63,7 @@ jobs:
     timeout-minutes: 25
     outputs:
       release: ${{ steps.resolve-pins.outputs.release }}
+      release_head_sha: ${{ steps.resolve-pins.outputs.release_head_sha }}
       release_source_tree: ${{ steps.resolve-pins.outputs.release_source_tree }}
       release_product_version: ${{ steps.resolve-pins.outputs.release_product_version }}
       portable_manifest_sha256: ${{ steps.resolve-pins.outputs.portable_manifest_sha256 }}
@@ -558,3 +563,17 @@ jobs:
             artifacts/windows-store-msix-smoke/${{ github.run_id }}/
           if-no-files-found: warn
           retention-days: 30
+
+  tag:
+    name: tag (release ${{ needs.package.outputs.release }})
+    needs: [package, smoke]
+    # The pinned head checks out to the verified source tree; tag that commit,
+    # not the synthetic merge commits some older CI runs compiled.
+    permissions:
+      contents: write
+    uses: ./.github/workflows/tag-release.yml
+    with:
+      platform: windows
+      commit: ${{ needs.package.outputs.release_head_sha }}
+      expected_version: ${{ needs.package.outputs.release_product_version }}
+      note: "Microsoft Store MSIX SHA-256 ${{ needs.package.outputs.msix_sha256 }} (workflow run ${{ github.run_id }})."

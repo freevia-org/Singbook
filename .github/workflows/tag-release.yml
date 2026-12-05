@@ -1,0 +1,144 @@
+name: Tag a platform release
+
+# Records which commit a platform's release build came from, as
+# `<platform>-v<MAJOR.MINOR.PATCH>-build<BUILD>` (for example
+# `android-v1.0.56-build56`). See docs/release-tags.md.
+#
+# The version is read from pubspec.yaml at the tagged commit, never typed in, so
+# a tag cannot name a version the commit does not build. Tagging is idempotent:
+# re-running for the same platform and commit succeeds without changes, while an
+# existing tag on a different commit is never moved.
+#
+# Store packaging workflows call this after their build is verified. Platforms
+# built outside GitHub Actions (Android, iOS, macOS) dispatch it once the signed
+# package has been verified, with the commit recorded at build time. It never
+# uploads anything to a store.
+on:
+  workflow_call:
+    inputs:
+      platform:
+        description: android, ios, macos or windows (Linux tags come from release-linux.yml)
+        required: true
+        type: string
+      commit:
+        description: Full 40-character SHA of the commit the release was built from
+        required: true
+        type: string
+      expected_version:
+        description: Optional MAJOR.MINOR.PATCH+BUILD the caller verified; must match pubspec.yaml at the commit
+        required: false
+        type: string
+        default: ''
+      note:
+        description: Optional extra line for the tag message, such as a store build ID
+        required: false
+        type: string
+        default: ''
+    outputs:
+      tag:
+        description: The release tag that now points at the commit
+        value: ${{ jobs.tag.outputs.tag }}
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Platform whose release build this commit produced
+        required: true
+        type: choice
+        options: [android, ios, macos, windows]
+      commit:
+        description: Full 40-character SHA the release was built from (for example from build evidence)
+        required: true
+        type: string
+      expected_version:
+        description: Optional MAJOR.MINOR.PATCH+BUILD of the verified package; must match pubspec.yaml at the commit
+        required: false
+        type: string
+      note:
+        description: Optional extra line for the tag message, such as the store build or versionCode
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  tag:
+    # Only reviewed workflow code from main may create release tags.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: singbook-release-tag-${{ inputs.platform }}
+      cancel-in-progress: false
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - name: Create or confirm the release tag
+        id: tag
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLATFORM: ${{ inputs.platform }}
+          COMMIT: ${{ inputs.commit }}
+          EXPECTED_VERSION: ${{ inputs.expected_version }}
+          NOTE: ${{ inputs.note }}
+        run: |
+          set -euo pipefail
+          case "$PLATFORM" in
+            android|ios|macos|windows) ;;
+            *) echo "::error::Unknown platform '$PLATFORM'." >&2; exit 1 ;;
+          esac
+          if [[ ! "$COMMIT" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::commit must be a full lowercase 40-character SHA." >&2
+            exit 1
+          fi
+          resolved="$(gh api "repos/$GITHUB_REPOSITORY/commits/$COMMIT" --jq '.sha')"
+          if [[ "$resolved" != "$COMMIT" ]]; then
+            echo "::error::Commit $COMMIT is not in $GITHUB_REPOSITORY." >&2
+            exit 1
+          fi
+
+          version="$(gh api "repos/$GITHUB_REPOSITORY/contents/pubspec.yaml?ref=$COMMIT" \
+            -H 'Accept: application/vnd.github.raw' |
+            awk -F': *' '/^version:/ {gsub(/["\047\r]/, "", $2); print $2; exit}')"
+          if [[ ! "$version" =~ ^([0-9]+\.[0-9]+\.[0-9]+)\+([0-9]+)$ ]]; then
+            echo "::error::pubspec.yaml at $COMMIT has no MAJOR.MINOR.PATCH+BUILD version (found '$version')." >&2
+            exit 1
+          fi
+          if [[ -n "$EXPECTED_VERSION" && "$EXPECTED_VERSION" != "$version" ]]; then
+            echo "::error::Verified package version $EXPECTED_VERSION differs from pubspec.yaml $version at $COMMIT." >&2
+            exit 1
+          fi
+          tag="${PLATFORM}-v${BASH_REMATCH[1]}-build${BASH_REMATCH[2]}"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+          # An existing tag is accepted only when it already names this commit.
+          if ref="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" 2>/dev/null)"; then
+            type="$(jq -r '.object.type' <<<"$ref")"
+            target="$(jq -r '.object.sha' <<<"$ref")"
+            if [[ "$type" == "tag" ]]; then
+              target="$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$target" --jq '.object.sha')"
+            fi
+            if [[ "$target" != "$COMMIT" ]]; then
+              echo "::error::$tag already points at $target, not $COMMIT. Release tags are never moved; check which build was released." >&2
+              exit 1
+            fi
+            echo "$tag already points at $COMMIT; nothing to do."
+            echo "### $tag already recorded at \`$COMMIT\`" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          message="Singbook $version $PLATFORM release"$'\n\n'"Built from $COMMIT."
+          message+=$'\n'"Tagged by $GITHUB_WORKFLOW run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID."
+          if [[ -n "$NOTE" ]]; then
+            message+=$'\n'"$NOTE"
+          fi
+          tag_object="$(jq -n --arg tag "$tag" --arg message "$message" --arg object "$COMMIT" \
+            '{tag: $tag, message: $message, object: $object, type: "commit"}' |
+            gh api "repos/$GITHUB_REPOSITORY/git/tags" --input - --jq '.sha')"
+          jq -n --arg ref "refs/tags/$tag" --arg sha "$tag_object" '{ref: $ref, sha: $sha}' |
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" --input - > /dev/null
+          echo "Created $tag at $COMMIT."
+          echo "### Created $tag at \`$COMMIT\`" >> "$GITHUB_STEP_SUMMARY"

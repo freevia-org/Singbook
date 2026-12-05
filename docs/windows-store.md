@@ -41,7 +41,10 @@ package version. The package version must be newer than the last submission.
    Frozen pins are reviewed in a PR, never passed at dispatch time.
 3. Run the workflow from the Actions tab for that release. It packages the
    exact CI bundle, round-trips the MSIX, and installs/launches/closes/reopens
-   it. It never contacts Partner Center.
+   it. It never contacts Partner Center. Its final `tag` job then records the
+   release head as `windows-v<version>-build<build>`
+   ([release tags](release-tags.md)); re-running a tagged release leaves the
+   tag untouched.
 4. Download the unsigned `.msix` and `package-provenance.json` artifacts.
 
 ## Owner-only steps
