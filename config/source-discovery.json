@@ -484,7 +484,7 @@
       "id": "lyricsplus",
       "name": "LyricsPlus / YouLy+ backend",
       "firstSeen": "2026-10-27",
-      "lastChecked": "2026-10-27",
+      "lastChecked": "2026-10-31",
       "status": "deferred",
       "documentation": [
         "https://github.com/ibratabian17/LyricsPlus/blob/gelato/docs/endpoints.md",
@@ -493,7 +493,7 @@
         "https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/LookupExamples.html"
       ],
       "endpoint": "https://lyricsplus.prjktla.my.id",
-      "reason": "Anonymous documented catalog/V2 reads locally qualified through a bounded native adapter on 2026-10-27 at16:54Z: Billie Jean / Michael Jackson and Creep / Radiohead both passed search, V2 extraction, independent official Apple ID lookup and exact source-facts/word-timing ChordPro round trips. Six HTTP200, zero retries or network failures; no credentials, cookies, forceReload or mirrors. Earlier research made four ordinary reads; a first native attempt made three HTTP200 but exposed background-word interleaving, reproduced/fixed offline before one justified selected rerun. The dedicated parser/identity suite and combined provider/domain/controller tests pass; retained real bytes independently replay. Catalog rows group into provider-local title/artist lyric-document identities, preserving all original rows as hints; query echoes/Deezer ISRCs are never recording evidence. Returned unsupplied Apple IDs1883770432/1097862231 were independently verified. Billie actual album is Michael: Songs From The Motion Picture, distinct from the catalog hint Michael Jackson's This Is It; that contradiction is preserved rather than silently relabelled. Creep resolves to Pablo Honey. Preserve61/38 lines and488/190 word segments, background/singer/part metadata, original milliseconds/overlaps/raw bytes and unknown per-work rights/upstream attribution. Timing remains unverified and identity arrangement-scoped, with no recording IDs. Initially supports independently verified Apple winners only; other winners fail explicitly. Native code licensing is not lyric licensing. Deferred only for public native integration, compatible catalog/app release, normal app/SQLite verification and cloud reachability; no activation, corpus count or incremental overlap is claimed. The ordinary maintenance CLI separately passed both prospective probes with complete extraction capability coverage and six HTTP200; the ignored28-entry candidate catalog validates offline. Current channel6 intentionally omits this new native ID, so a compatible future channel is still required to close catalog_entry_missing before activation."
+      "reason": "Anonymous documented catalog/V2 reads locally qualified through a bounded native adapter on 2026-10-27 at16:54Z: Billie Jean / Michael Jackson and Creep / Radiohead both passed search, V2 extraction, independent official Apple ID lookup and exact source-facts/word-timing ChordPro round trips. Six HTTP200, zero retries or network failures; no credentials, cookies, forceReload or mirrors. Earlier research made four ordinary reads; a first native attempt made three HTTP200 but exposed background-word interleaving, reproduced/fixed offline before one justified selected rerun. The dedicated parser/identity suite and combined provider/domain/controller tests pass; retained real bytes independently replay. Catalog rows group into provider-local title/artist lyric-document identities, preserving all original rows as hints; query echoes/Deezer ISRCs are never recording evidence. Returned unsupplied Apple IDs1883770432/1097862231 were independently verified. Billie actual album is Michael: Songs From The Motion Picture, distinct from the catalog hint Michael Jackson's This Is It; that contradiction is preserved rather than silently relabelled. Creep resolves to Pablo Honey. Preserve61/38 lines and488/190 word segments, background/singer/part metadata, original milliseconds/overlaps/raw bytes and unknown per-work rights/upstream attribution. Timing remains unverified and identity arrangement-scoped, with no recording IDs. Initially supports independently verified Apple winners only; other winners fail explicitly. Native code licensing is not lyric licensing. Deferred only for public native integration, compatible catalog/app release, normal app/SQLite verification and cloud reachability; no activation, corpus count or incremental overlap is claimed. The ordinary maintenance CLI separately passed both prospective probes with complete extraction capability coverage and six HTTP200; the ignored28-entry candidate catalog validates offline. Current channel6 intentionally omits this new native ID, so a compatible future channel is still required to close catalog_entry_missing before activation. Follow-up2026-10-31: public-main channel10 still contains the active native adapter, whose independently verified winner contract is Apple only. The single scheduled local suite returned HTTP200 for search/resolve but unavailable for both canaries. Two separately counted diagnostic GETs returned QQ Music winners with lyric rows; this is unsupported upstream identity, not empty lyrics or proof of schema corruption. The publisher-documented source=apple preference was checked once per canary without forceReload, returning2HTTP404 and no retries. Existing identity guards remain intact; no QQ ID is substituted for an Apple ID and no source is retired. Wider upstream support, independent identity, attribution/rights and compatible app qualification remain pending; raw lyrics are not published."
     },
     {
       "id": "songsterr",
@@ -702,6 +702,20 @@
       "reason": "Open score-edition source with publisher-displayed2124 total pieces; lyric/chord subset size and overlap are unmeasured. Four bounded ordinary local HTTPS reads on2026-10-29 returned200 with no retries: detail and LilyPond source for secular vocal editions2244 and2243. Both publisher records and source headers label Public Domain and retain separate composer, lyricist, arranger, source edition and revision identity. Files contain2/1 lyric-underlay blocks and no explicit chordmode blocks. This is field discovery, not full native extraction or recording identity proof. LilyPond is executable notation: a bounded inert parser must never execute Scheme/includes and must handle language/underlay/version semantics rather than flattening streams or inventing recording timing/chords. Defer pending compatible parser, search/identity, two full native extraction canaries, attribution/licensing, persistence/export/UI and cloud qualification. No source registered or activated."
     },
     {
+      "id": "abcnotation-index",
+      "name": "abc notation tune index",
+      "firstSeen": "2026-10-31",
+      "lastChecked": "2026-10-31",
+      "status": "deferred",
+      "documentation": [
+        "https://abcnotation.com/search",
+        "https://abcnotation.com/searchHelp",
+        "https://abcnotation.com/searchCopyright"
+      ],
+      "endpoint": "https://abcnotation.com",
+      "reason": "Primary search-index documentation describes a folk/traditional tune index, with around800000 tune records in390000 files; these are publisher figures, not unique songs or verified lyric/chord coverage. The help page describes upstream collections, variants, duplicates and monthly indexing. It explicitly disallows copying/grabbing the website. Its copyright policy includes composer consent for site display, which does not establish a license for app storage/export or all underlying works. Direct documentation opens on2026-10-31 returned403; stopped without alternate hosts, content/API requests or bypass. Indexed documentation is discovery evidence, not live extraction. No tune bodies, media, downloads, credentials or accounts were requested. Defer pending permitted machine access, per-work/transcription rights, stable arrangement identity, bounded ABC extraction, attribution and two independent live/native canaries. Regional breadth and overlap remain unmeasured. No registration, catalog changes or activation."
+    },
+    {
       "id": "secondhandsongs",
       "name": "SecondHandSongs",
       "firstSeen": "2026-10-29",
@@ -731,13 +745,16 @@
       "id": "freqblog",
       "name": "FreqBlog",
       "firstSeen": "2026-11-13",
-      "lastChecked": "2026-11-13",
+      "lastChecked": "2026-11-15",
       "status": "deferred",
       "documentation": [
-        "https://freqblog.com/"
+        "https://freqblog.com/",
+        "https://freqblog.com/changelog.html",
+        "https://freqblog.com/about.html",
+        "https://freqblog.com/terms.html"
       ],
       "endpoint": "https://freqblog.com/",
-      "reason": "Publisher website describes a recording metadata and audio-analysis API with title/artist or ISRC lookup, BPM, key, mood and genre, including multiple regional genres; it describes an API key and a free tier. Claims of coverage, fallback and field quality have not been independently verified. Documentation-only discovery on 2026-11-13 did not access credentials, request audio analysis, or run extraction canaries. Defer pending documented app-use, quota, attribution and persistence terms, recording identity and provenance checks, runtime compatibility and two independent extraction canaries. No lyrics are claimed and no source is activated."
+      "reason": "Publisher website describes a recording metadata and audio-analysis API with title/artist or ISRC lookup, BPM, key, mood and genre, including multiple regional genres; it describes an API key and a free tier. Claims of coverage, fallback and field quality have not been independently verified. Documentation-only discovery on 2026-11-13 did not access credentials, request audio analysis, or run extraction canaries. Defer pending documented app-use, quota, attribution and persistence terms, recording identity and provenance checks, runtime compatibility and two independent extraction canaries. No lyrics are claimed and no source is activated. Documentation follow-up on 2026-11-15: the homepage advertises 1,000 free requests/month and 50 requests/minute. The publisher's November 3 changelog clarifies Terms Section 6.2: free keys may store/cache values for non-commercial personal/hobby use, learning, research and evaluation; charging users, ads, or business/client use requires a paid plan. This corrects the earlier paid-plan-only persistence reading, which omitted Section 6.2. Eligibility of Singbook's intended integration and its persistence/export workflows still needs review against the complete terms and attribution requirements; no blanket paid-plan prerequisite is asserted. The about page describes features derived from a 30-second preview and AcousticBrainz fallback; those remain source estimates, not verified full-recording musical truth. No key request, terms acceptance, subscription, audio upload or API canary was made. Keep deferred pending permitted compatible access, identity/provenance, export conditions and two independent extraction canaries."
     },
     {
       "id": "maurisson_music_hub",
@@ -774,6 +791,102 @@
       ],
       "endpoint": "https://globalfolksongbook.com/",
       "reason": "Publisher page indexes international traditional songs by region and language and links external score sources. Documentation-only discovery on 2026-11-17; no song documents, API requests or extraction canaries were retrieved. Catalog size, structured data access, stable arrangement identity, lyrics and chord availability, provenance, jurisdiction-specific rights and attribution remain unverified. Defer pending documented application use, compatible adapter and two independent end-to-end extraction canaries; no provider activation."
+    },
+    {
+      "id": "pesna",
+      "name": "Pesna.org Macedonian Folk Songs",
+      "firstSeen": "2026-11-22",
+      "lastChecked": "2026-11-22",
+      "status": "deferred",
+      "documentation": [
+        "https://pesna.org/faqs",
+        "https://pesna.org/translator/1"
+      ],
+      "endpoint": "https://pesna.org/",
+      "reason": "2026-11-22 documentation-only discovery: Macedonian traditional lyrics and credited translations offer regional/language coverage; overlap with existing folk catalogs is unmeasured. Publisher FAQ claims public-domain folk lyrics/melodies and Creative Commons Attribution but also limits commercial exploitation/resale and invokes fair use. Translations have individual credits; audio recordings remain copyrighted. These mixed statements do not establish unambiguous persistent app storage/export rights. No public API, stable extraction identity, compatible adapter or two independent live canaries qualified. Defer pending clarified permitted access, per-work/translation rights and attribution. No song/audio download, credential request or provider activation."
+    },
+    {
+      "id": "max-hunter-collection",
+      "name": "Max Hunter Folk Song Collection",
+      "firstSeen": "2026-11-24",
+      "lastChecked": "2026-11-24",
+      "status": "deferred",
+      "documentation": [
+        "https://maxhunter.missouristate.edu/",
+        "https://maxhunter.missouristate.edu/restrictions.htm",
+        "https://maxhunter.missouristate.edu/indexsongtitle.aspx"
+      ],
+      "endpoint": "https://maxhunter.missouristate.edu/",
+      "reason": "Missouri State describes nearly 1,600 field-collected Ozark songs, searchable by title, singer or catalog number, with transcribed lyrics and source performer details. The university provides access for educational and research purposes and says rights must be assessed per item and necessary permissions obtained for distribution or reproduction. No general app-use license, documented machine API, native identity mapping, attribution implementation, or independent repository canaries have been established. Defer integration pending access/rights clarification, identity and overlap review, and two independently verified live extraction canaries. Indexed detail pages are not proof of supported automated access."
+    },
+    {
+      "id": "uark-ozark-folksong",
+      "name": "University of Arkansas Ozark Folksong Collection",
+      "firstSeen": "2026-11-25",
+      "lastChecked": "2026-11-25",
+      "status": "deferred",
+      "documentation": [
+        "https://digitalcollections.uark.edu/digital/collection/OzarkFolkSong",
+        "https://digitalcollections.uark.edu/digital/collection/OzarkFolkSong/id/2083/"
+      ],
+      "endpoint": "https://digitalcollections.uark.edu/digital/collection/OzarkFolkSong",
+      "reason": "University of Arkansas describes an Ozark regional folksong collection containing performances and transcriptions, including English, Scottish, African American and other language traditions. Item pages place rights assessment and securing permissions on the user. Public indexed items do not establish permission for automated app use, stable extraction, recording identity or rights of individual versions. Likely regional overlap with deferred Max Hunter archive is unmeasured. Defer pending access and item-specific rights review, identity/attribution mapping and two independent live extraction canaries; no adapter qualification has been performed."
+    },
+    {
+      "id": "cdcat",
+      "name": "CDCat",
+      "firstSeen": "2026-11-27",
+      "lastChecked": "2026-11-27",
+      "status": "deferred",
+      "documentation": [
+        "https://cdcat.net/docs/api?lang=en"
+      ],
+      "endpoint": "https://api.cdcat.net/v1",
+      "reason": "Publisher documents a beta read-only JSON API for music catalog search, albums, artists and lyrics, without signup or API key. Catalog data is described as CC BY-SA 4.0 with attribution, but publisher explicitly excludes lyrics and artwork from that license and limits those to reference and identification. Public documentation specifies request pacing, identifying User-Agent and rate limits; changing API fields and merged IDs need handling. Defer lyrics integration pending clear permission for intended app use; assess a metadata-only candidate separately for attribution/share-alike, recording identity, overlap and two independent live extraction canaries. Documentation reviewed, but no API canaries or app qualification performed."
+    },
+    {
+      "id": "noise-song-catalog",
+      "name": "NØISE song catalogue",
+      "firstSeen": "2026-11-01",
+      "lastChecked": "2026-11-01",
+      "status": "deferred",
+      "documentation": [
+        "https://noise-app.com/docs/reference/api",
+        "https://noise-app.com/legal/terms",
+        "https://noise-app.com/legal/content-rules"
+      ],
+      "endpoint": "https://noise-app.com",
+      "reason": "Publisher documents an anonymous read-only catalog and structured chord charts with key, tempo, sections and public IDs, limited to120 requests per minute per IP with Retry-After. Its example total is illustrative, not an independently measured catalog size. Published terms grant users personal downloads for the NØISE app and do not establish Singbook storage/export permission; content rules exclude lyrics and melody. No song API/content, media, account or canary requests were made. Defer pending permission for intended use, stable arrangement identity, attribution, compatible chart extraction and two independent live canaries. No registration, activation or catalog change."
+    },
+    {
+      "id": "kithara",
+      "name": "Kithara / Greek lyrics and chords",
+      "firstSeen": "2026-10-29",
+      "lastChecked": "2026-10-29",
+      "status": "deferred",
+      "documentation": [
+        "https://kithara.to/",
+        "https://kithara.to/fi",
+        "https://kithara.to/robots.txt",
+        "https://kithara.to/contact"
+      ],
+      "endpoint": "https://kithara.to",
+      "reason": "Greek-language song-sheet candidate: the publisher homepage displays 45,802 entries (updated 25 October 2026), not a measured unique lyric/chord count or overlap result. Its search guidance requires Greek letters and ignores accent differences; performer, creator and contributor navigation are distinct. The footer reserves rights; underlying song/arrangement rights and app reuse permission are unverified. Anonymous local access review on 29 October at 20:33 UTC used two HTTPS requests and zero retries: robots.txt returned HTTP 200 and permitted the public search page for the identifying maintenance agent, but /fi returned HTTP 403 with a Cloudflare Attention Required access-block page. No song extraction or download requests followed; no account or session was used. Browsable publisher pages are discovery evidence, not native app or cloud reachability proof. Defer pending a publisher-supported automated access path, bounded Greek search/identity/lyric/chord/credit extraction, two independent exact extraction canaries, attribution/persistence/export and compatible native/cloud qualification. No source is registered or activated."
+    },
+    {
+      "id": "chordwiki",
+      "name": "ChordWiki / Japanese ChordPro charts",
+      "firstSeen": "2026-10-29",
+      "lastChecked": "2026-10-29",
+      "status": "deferred",
+      "documentation": [
+        "https://ja.chordwiki.org/",
+        "https://ja.chordwiki.org/TermOfUse.html",
+        "https://ja.chordwiki.org/Guideline.html",
+        "https://ja.chordwiki.org/help.html"
+      ],
+      "endpoint": "https://ja.chordwiki.org",
+      "reason": "Japanese lyrics/chord-sheet candidate reviewed through primary documentation only. Publisher-indexed snapshots advertise roughly 27,000 charts, but the direct homepage reader omitted its dynamic count; current usable/unique size and overlap are unmeasured. Help describes ChordPro with local extensions; guidelines distinguish same-title songs by singer and request lyricist/composer/singer credits. Terms dated 26 June 2023 restrict JASRAC-managed lyrics to licensed website streaming and prohibit download/copy/print; remaining chart/source rights belong to contributors. The terms' API section concerns external YouTube services, not a verified public chart API. No chart bodies, machine extraction requests, credentials, accounts, age-gate interaction or canaries were requested. Defer automated app import/persistence/export pending explicit publisher-supported access and applicable rights, stable identity/attribution, compatible grammar and two independent live extractions plus native/cloud qualification. No source is registered or activated."
     }
   ]
 }
