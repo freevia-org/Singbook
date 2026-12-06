@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "reportType": "execution_blocker",
-  "observedAt": "2026-12-05T06:58:05Z",
+  "observedAt": "2026-12-06T07:00:21Z",
   "measuredAt": null,
   "status": "environment_unavailable",
   "execution": {
@@ -13,7 +13,8 @@
     "readinessCheck": {
       "tool": "wait_for_environment",
       "outcome": "failed_to_start",
-      "reason": "failed to query executor configuration capabilities"
+      "reason": "exec-server connection attempt failed: environment unavailable: managed environment was suspended before becoming ready",
+      "attachedEnvironmentError": "failed to query executor configuration capabilities"
     },
     "statusObservation": {
       "observedPhase": "starting",
@@ -46,7 +47,8 @@
       "disabled": 2
     },
     "runtime": "managed-cloud",
-    "historicalOnly": true
+    "historicalOnly": true,
+    "ageSecondsAtObservation": 172524.715
   },
   "limitations": [
     "Attached runtime unavailable; checkout, git status, current main, catalog, discovery and current local reports could not be inspected in the required runtime.",
@@ -57,5 +59,9 @@
   "persistence": {
     "branch": "codex/datasource-health",
     "kind": "sanitized status only; not a LIVE baseline"
+  },
+  "previousExecutionBlocker": {
+    "observedAt": "2026-12-05T06:58:05Z",
+    "path": "reports/source-maintenance/2026-12-05T065805Z-blocker.json"
   }
 }
