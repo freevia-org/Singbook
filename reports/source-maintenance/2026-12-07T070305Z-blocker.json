@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "reportType": "execution_blocker",
+  "observedAt": "2026-12-07T07:03:05Z",
+  "measuredAt": null,
+  "status": "environment_unavailable",
+  "execution": {
+    "runtime": "managed-cloud",
+    "environmentId": "ccarenv_b64_Y2NhcmVudl8zNTlhNzcxMDgzZjg4MTkxOTViMTY0OGM2YjNhZDg2NQ",
+    "baseSha": null,
+    "commandsExecuted": [],
+    "exitCode": null,
+    "readinessCheck": {
+      "tool": "wait_for_environment",
+      "outcome": "failed_to_start",
+      "reason": "failed to query executor configuration capabilities"
+    },
+    "statusObservation": {
+      "observedPhase": "starting",
+      "connectivity": "offline",
+      "observationsCurrent": true,
+      "specRevision": "8",
+      "capabilities": [],
+      "geniusBindingState": "ready",
+      "geniusAllowedDomains": [
+        "api.genius.com"
+      ]
+    }
+  },
+  "sources": [],
+  "coverage": {
+    "liveProbesExecuted": 0,
+    "sourceCapabilitiesVerified": 0
+  },
+  "priorLive": {
+    "measuredAt": "2026-12-04T07:04:56.285323Z",
+    "baseSha": "08a8548711b4cc44225648417b0dac9904befc03",
+    "path": "reports/source-maintenance/2026-12-04T070456Z.json",
+    "summary": {
+      "transient_error": 5,
+      "healthy": 21,
+      "coverage_gap": 1,
+      "import_only": 1,
+      "retired": 1,
+      "partial_coverage": 1,
+      "disabled": 2
+    },
+    "runtime": "managed-cloud",
+    "historicalOnly": true,
+    "ageSecondsAtObservation": 259088.715
+  },
+  "limitations": [
+    "Attached runtime unavailable; checkout, git status, current main, catalog, discovery and current local reports could not be inspected in the required runtime.",
+    "No live source measurements, tests, analyzer, extraction diagnosis or discovery qualification performed. No source health inferred from environment failure.",
+    "Genius binding readiness reported by environment status only; no credential values accessed and no Genius request executed.",
+    "No substitute runtime, local machine, paid API, schedules, source changes or review PR used."
+  ],
+  "persistence": {
+    "branch": "codex/datasource-health",
+    "kind": "sanitized status only; not a LIVE baseline"
+  },
+  "previousExecutionBlocker": {
+    "observedAt": "2026-12-06T07:00:21Z",
+    "path": "reports/source-maintenance/2026-12-06T070021Z-blocker.json"
+  }
+}
