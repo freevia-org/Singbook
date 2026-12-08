@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "reportType": "execution_blocker",
-  "observedAt": "2026-12-07T07:03:05Z",
+  "observedAt": "2026-12-08T06:58:12Z",
   "measuredAt": null,
   "status": "environment_unavailable",
   "execution": {
@@ -47,7 +47,7 @@
     },
     "runtime": "managed-cloud",
     "historicalOnly": true,
-    "ageSecondsAtObservation": 259088.715
+    "ageSecondsAtObservation": 345195.715
   },
   "limitations": [
     "Attached runtime unavailable; checkout, git status, current main, catalog, discovery and current local reports could not be inspected in the required runtime.",
@@ -60,7 +60,7 @@
     "kind": "sanitized status only; not a LIVE baseline"
   },
   "previousExecutionBlocker": {
-    "observedAt": "2026-12-06T07:00:21Z",
-    "path": "reports/source-maintenance/2026-12-06T070021Z-blocker.json"
+    "observedAt": "2026-12-07T07:03:05Z",
+    "path": "reports/source-maintenance/2026-12-07T070305Z-blocker.json"
   }
 }
