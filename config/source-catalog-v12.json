@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "extractionSchemaVersion": 1,
-  "revision": 26,
-  "publishedAt": "2026-12-09T22:42:30.545Z",
+  "revision": 27,
+  "publishedAt": "2026-12-09T23:53:16.356Z",
   "sources": [
     {
       "id": "genius",
@@ -1932,6 +1932,36 @@
         }
       ],
       "changeReason": "Unpublished metadata-only candidate; disabled and default off pending independent review, cloud and app qualification, release compatibility and CC BY-SA attribution/persistence review. Track IDs are release-track identities; no artwork, lyrics or automatic recording identity."
+    },
+    {
+      "id": "orchestrator",
+      "name": "Open Source Orchestrator",
+      "adapter": "builtin",
+      "status": "disabled",
+      "revision": 1,
+      "capabilities": ["catalog", "lyrics", "chords"],
+      "enabledByDefault": false,
+      "accessMode": "publicRepository",
+      "website": "https://github.com/ShakaLei/open-source-orchestrator",
+      "attribution": "Shaka Lei Kaumaka & the AI ʻohana and contributing artists",
+      "hosts": ["raw.githubusercontent.com"],
+      "probes": [
+        {
+          "id": "todo-es-posible",
+          "query": "Todo Es Posible",
+          "expectedTitle": "Todo Es Posible",
+          "expectedArtist": "Shaka Lei Kaumaka",
+          "requiredFields": ["body", "chords"]
+        },
+        {
+          "id": "a-planet-we-share-as-one",
+          "query": "A Planet We Share As One",
+          "expectedTitle": "A Planet We Share As One",
+          "expectedArtist": "Shaka Lei Kaumaka",
+          "requiredFields": ["body", "chords"]
+        }
+      ],
+      "changeReason": "Unpublished disabled candidate: per-work rights remain unverified; maker and third-party rights may differ from the project license. Retain guide/draft status and attribution. Independent release, installed-device and cloud review required before activation; no recording identity is inferred."
     }
   ]
 }

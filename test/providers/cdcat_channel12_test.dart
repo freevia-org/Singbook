@@ -32,9 +32,15 @@ void main() {
         rows.take((previous['sources'] as List).length).toList(),
         previous['sources'],
       );
-      expect(rows.length, (previous['sources'] as List).length + 1);
+      expect(
+        rows
+            .skip((previous['sources'] as List).length)
+            .map((r) => (r as Map)['id'])
+            .toSet(),
+        {'cdcat', 'orchestrator'},
+      );
       expect(next['revision'], greaterThan(previous['revision'] as int));
-      final row = rows.last as Map;
+      final row = rows.cast<Map>().singleWhere((r) => r['id'] == 'cdcat');
       expect(row['id'], 'cdcat');
       expect(row['status'], 'disabled');
       expect(row['enabledByDefault'], false);
@@ -82,10 +88,13 @@ void main() {
   test('v11 runtime rejects unknown v12 native ID without mutation', () {
     final transport = ProviderTransport();
     addTearDown(transport.close);
-    final compiled = [
-      ...createCoreProviders(transport: transport),
-      ...createExtraProviders(transport: transport),
-    ].where((p) => p.definition.id != 'cdcat').toList();
+    final compiled =
+        [
+              ...createCoreProviders(transport: transport),
+              ...createExtraProviders(transport: transport),
+            ]
+            .where((p) => !{'cdcat', 'orchestrator'}.contains(p.definition.id))
+            .toList();
     final runtime = SourceCatalogRuntime(
       builtins: compiled,
       createProvider: (e) => ConfigurableProvider(e, transport),
