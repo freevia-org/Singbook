@@ -901,6 +901,20 @@
       ],
       "endpoint": "https://ja.chordwiki.org",
       "reason": "Japanese lyrics/chord-sheet candidate reviewed through primary documentation only. Publisher-indexed snapshots advertise roughly 27,000 charts, but the direct homepage reader omitted its dynamic count; current usable/unique size and overlap are unmeasured. Help describes ChordPro with local extensions; guidelines distinguish same-title songs by singer and request lyricist/composer/singer credits. Terms dated 26 June 2023 restrict JASRAC-managed lyrics to licensed website streaming and prohibit download/copy/print; remaining chart/source rights belong to contributors. The terms' API section concerns external YouTube services, not a verified public chart API. No chart bodies, machine extraction requests, credentials, accounts, age-gate interaction or canaries were requested. Defer automated app import/persistence/export pending explicit publisher-supported access and applicable rights, stable identity/attribution, compatible grammar and two independent live extractions plus native/cloud qualification. No source is registered or activated."
+    },
+    {
+      "id": "chordhop",
+      "name": "ChordHop Public Domain Songbook",
+      "firstSeen": "2026-12-09",
+      "lastChecked": "2026-12-09",
+      "status": "deferred",
+      "documentation": [
+        "https://www.chordhop.com/",
+        "https://www.chordhop.com/about",
+        "https://www.chordhop.com/robots.txt"
+      ],
+      "endpoint": "https://www.chordhop.com",
+      "reason": "Publisher describes a collection of public-domain hymns, folk songs and carols with newly made arrangements and transposable chords. An indexed homepage snapshot advertises 206 songs and no login; this is not an independent current catalog count or registration guarantee for an undocumented API. The publisher describes the compositions as public domain in the United States and arrangements as newly made; this does not establish a license for Singbook to copy, store or export each arrangement, or song status in every jurisdiction. On 2026-12-09 UTC, three identified local read-only GETs without retries returned 200: robots.txt allowed the user agent, while two song URLs served HTML shells with no h1 and seven scripts each. These requests did not extract songs or prove search, identity, lyrics, chords or app support. Search-indexed song pages describe generated arrangements and exhibit chord placement inside words, requiring exact source-position handling rather than inferred word boundaries. No account, media, dynamic API, source code, raw song text or further requests were used or retained. Defer pending publisher-supported automated access and arrangement reuse permission, item/jurisdiction rights, robust lyric/chord alignment and identity, two independent complete live canaries, attribution and native persistence. No source registered or activated."
     }
   ]
 }
