@@ -34,6 +34,63 @@ class _CountedClient extends http.BaseClient {
 void main() {
   final enabled = Platform.environment['SINGBOOK_LIVE_CDCAT_CHECK'] == '1';
   test(
+    'full query fallback keeps qualified titles conservative',
+    () async {
+      final client = _CountedClient();
+      final transport = ProviderTransport(
+        client: client,
+        hostInterval: Duration.zero,
+        maxRetries: 0,
+      );
+      final provider = CdcatProvider(
+        transport,
+        interval: const Duration(seconds: 1),
+      );
+      final evidence = <Map<String, dynamic>>[];
+      try {
+        for (final sample in [
+          (query: 'Plastic Stars Tsubusare BOZZ', id: '1855', expected: false),
+          (query: '夜奏花 YURiKA', id: '3098', expected: true),
+        ]) {
+          final before = client.requests;
+          final rows = await provider.search(sample.query);
+          final found = rows.any(
+            (r) =>
+                r.id == sample.id &&
+                (sample.id != '3098' ||
+                    (r.title == '夜奏花' && r.artist == 'YURiKA')),
+          );
+          evidence.add({
+            'id': sample.id,
+            'expected': sample.expected,
+            'found': found,
+            'requests': client.requests - before,
+          });
+        }
+        final dir = Directory('artifacts/cdcat-qualification');
+        await dir.create(recursive: true);
+        await File('${dir.path}/full-query-fallback.json').writeAsString(
+          const JsonEncoder.withIndent('  ').convert({
+            'scope': 'candidate adapter; not production health',
+            'measuredAt': DateTime.now().toUtc().toIso8601String(),
+            'canaries': evidence,
+            'httpDiagnostics': {
+              'host': 'api.cdcat.net',
+              'requests': client.requests,
+              'statuses': client.statuses,
+              'networkFailures': client.failures,
+              'requestTimestamps': client.timestamps,
+            },
+          }),
+        );
+        expect(evidence.every((e) => e['found'] == e['expected']), isTrue);
+      } finally {
+        await transport.close();
+      }
+    },
+    skip: enabled ? false : 'opt-in live CDCat test',
+  );
+  test(
     'two independent release tracks retain safe metadata and attribution',
     () async {
       final client = _CountedClient();
