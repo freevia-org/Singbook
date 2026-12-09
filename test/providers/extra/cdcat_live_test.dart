@@ -1,17 +1,44 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
 import 'package:singbook/providers/extra/cdcat.dart';
 import 'package:singbook/providers/provider.dart';
 import '../../../tool/source_maintenance.dart' show DesktopMaintenanceClient;
+
+class _CountedClient extends http.BaseClient {
+  final _delegate = DesktopMaintenanceClient();
+  int requests = 0;
+  int failures = 0;
+  final statuses = <String, int>{};
+  final timestamps = <String>[];
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    requests++;
+    timestamps.add(DateTime.now().toUtc().toIso8601String());
+    try {
+      final response = await _delegate.send(request);
+      final code = '${response.statusCode}';
+      statuses[code] = (statuses[code] ?? 0) + 1;
+      return response;
+    } catch (_) {
+      failures++;
+      rethrow;
+    }
+  }
+
+  @override
+  void close() => _delegate.close();
+}
 
 void main() {
   final enabled = Platform.environment['SINGBOOK_LIVE_CDCAT_CHECK'] == '1';
   test(
     'two independent release tracks retain safe metadata and attribution',
     () async {
+      final client = _CountedClient();
       final transport = ProviderTransport(
-        client: DesktopMaintenanceClient(),
+        client: client,
         hostInterval: Duration.zero,
         maxRetries: 0,
       );
@@ -80,6 +107,13 @@ void main() {
             'runtime': 'windows-flutter-test-desktop-maintenance-client',
             'measuredAt': DateTime.now().toUtc().toIso8601String(),
             'scope': 'candidate adapter; not production health',
+            'httpDiagnostics': {
+              'host': 'api.cdcat.net',
+              'requests': client.requests,
+              'statuses': client.statuses,
+              'networkFailures': client.failures,
+              'requestTimestamps': client.timestamps,
+            },
             'canaries': evidence,
           }),
         );
