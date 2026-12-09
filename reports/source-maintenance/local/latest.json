@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 25,
-  "measuredAt": "2026-12-08T07:05:24.352196Z",
+  "measuredAt": "2026-12-09T07:02:24.238290Z",
   "offline": false,
   "summary": {
     "healthy": 24,
@@ -234,7 +234,7 @@
         {
           "id": "wonderwall-oasis-studio",
           "status": "healthy",
-          "candidateId": "sha256:956da9002c2d6348",
+          "candidateId": "sha256:91c3237aac68a470",
           "providerId": "lyricsovh",
           "bodyCharacters": 1307,
           "metadataFields": [
@@ -2201,18 +2201,17 @@
     "separateFileImportPhase": "passed: two host canaries; native picker untested"
   },
   "comparisonEvidence": {
-    "previousLocalMeasuredAt": "2026-12-07T07:04:48.564819Z",
+    "previousLocalMeasuredAt": "2026-12-08T07:05:24.352196Z",
     "previousLocalSummary": {
       "healthy": 24,
       "coverage_gap": 1,
       "import_only": 1,
-      "unavailable": 1,
+      "unavailable": 2,
       "retired": 1,
       "partial_coverage": 1,
-      "transient_error": 1,
       "disabled": 3
     },
-    "latestCloudObservedAt": "2026-12-08T06:58:12Z",
+    "latestCloudObservedAt": "2026-12-09T06:55:55Z",
     "latestCloudStatus": "environment_unavailable",
     "latestCloudLive": {
       "measuredAt": "2026-12-04T07:04:56.285323Z",
@@ -2229,14 +2228,14 @@
       },
       "runtime": "managed-cloud",
       "historicalOnly": true,
-      "ageSecondsAtObservation": 345195.715
+      "ageSecondsAtObservation": 431458.715
     }
   },
   "roadblocks": [
     {
       "affected": "Managed cloud maintenance",
       "reason": "Last cloud status: environment unavailable, no current live probes",
-      "tried": "Dec 8 cloud status reports failed executor configuration capability query",
+      "tried": "Dec 9 cloud status reports failed executor configuration capability query",
       "resolved": false,
       "action": "Restore cloud runtime; prior Dec 4 cloud live report remains historical"
     },
