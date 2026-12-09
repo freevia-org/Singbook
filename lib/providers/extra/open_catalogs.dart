@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:isolate';
 import 'dart:typed_data';
 import 'package:characters/characters.dart';
+import '../../domain/chordpro.dart';
 import '../../domain/models.dart';
 import '../provider.dart';
 import 'common.dart';
@@ -393,10 +394,28 @@ class SeanMcGrathProvider implements LyricsProvider {
         supplied.hasFragment) {
       throw const ProviderException('invalid_url');
     }
+    final id = Uri.tryParse(found.id);
+    if (id == null ||
+        id.hasScheme ||
+        id.hasAuthority ||
+        id.hasQuery ||
+        id.hasFragment ||
+        !RegExp(
+          r'^/(?:songs|songs_and_poems)/[a-z0-9-]+/$',
+        ).hasMatch(id.path) ||
+        id.pathSegments[1] != supplied.pathSegments[1] ||
+        normalized(found.artist) != 'sean mcgrath') {
+      throw const ProviderException('identity_mismatch');
+    }
     // Resolve saved pre-migration candidates at the publisher's current URL.
     final url = base.resolve('songs_and_poems/${supplied.pathSegments[1]}/');
     found = SongCandidate.fromJson({...found.toJson(), 'url': url.toString()});
     final page = parseHtml(await transport.getText(url, cancel: cancel));
+    final pageTitle = boundedText(page.querySelector('h1')?.text);
+    if (pageTitle.isNotEmpty &&
+        normalized(pageTitle) != normalized(found.title)) {
+      throw const ProviderException('identity_mismatch');
+    }
     final links = page
         .querySelectorAll('a[href]')
         .map((a) => resolvedUri(url, a.attributes['href']))
@@ -418,6 +437,14 @@ class SeanMcGrathProvider implements LyricsProvider {
       ),
     );
     requireSongText(original);
+    // Use the same BOM and header rules as the eventual import. Mid-song
+    // title directives remain body text rather than changing identity.
+    final fileTitle = ChordProCodec().decode(original).title;
+    if ((pageTitle.isEmpty && fileTitle.isEmpty) ||
+        (fileTitle.isNotEmpty &&
+            normalized(fileTitle) != normalized(found.title))) {
+      throw const ProviderException('identity_mismatch');
+    }
     final media = <JsonMap>[];
     for (final iframe in page.querySelectorAll('iframe[src]')) {
       final uri = Uri.tryParse(iframe.attributes['src']!);
