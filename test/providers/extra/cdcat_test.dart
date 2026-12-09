@@ -1,4 +1,9 @@
 import 'dart:convert';
+import 'dart:io';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'package:singbook/data/library_repository.dart';
+import 'package:singbook/domain/chordpro.dart';
+import 'package:singbook/domain/models.dart' show SongDocument;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -6,6 +11,8 @@ import 'package:singbook/providers/extra/cdcat.dart';
 import 'package:singbook/providers/provider.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  sqfliteFfiInit();
   late ProviderTransport transport;
   late CdcatProvider provider;
   late List<Uri> requests;
@@ -122,5 +129,155 @@ void main() {
       ),
     );
     expect(requests, isEmpty);
+  });
+
+  test(
+    'conflicting album or duration never enriches a different edition',
+    () async {
+      for (final other in [
+        const SongCandidate(
+          providerId: 'other',
+          id: 'a',
+          title: 'Song',
+          artist: 'Artist',
+          album: 'Different Album',
+        ),
+        const SongCandidate(
+          providerId: 'other',
+          id: 'a',
+          title: 'Song',
+          artist: 'Artist',
+          durationSeconds: 180,
+        ),
+      ]) {
+        await expectLater(
+          provider.resolve(other),
+          throwsA(
+            isA<ProviderException>().having(
+              (e) => e.code,
+              'code',
+              'identity_mismatch',
+            ),
+          ),
+        );
+      }
+    },
+  );
+  test('off-host redirect is refused before requesting target', () async {
+    final urls = <Uri>[];
+    final blocked = ProviderTransport(
+      hostInterval: Duration.zero,
+      maxRetries: 0,
+      client: MockClient((req) async {
+        urls.add(req.url);
+        return http.Response(
+          '',
+          302,
+          headers: {'location': 'https://evil.example/track'},
+        );
+      }),
+    );
+    try {
+      final p = CdcatProvider(blocked, interval: Duration.zero);
+      await expectLater(p.search('Song'), throwsA(isA<ProviderException>()));
+      expect(urls, hasLength(1));
+      expect(urls.single.host, 'api.cdcat.net');
+    } finally {
+      await blocked.close();
+    }
+  });
+  test(
+    'source credit and license survive SQLite and ChordPro round trips',
+    () async {
+      final result = await provider.resolve(
+        (await provider.search('Song')).single,
+      );
+      final dir = await Directory.systemTemp.createTemp('cdcat-fixture-');
+      final path = '${dir.path}/test.sqlite';
+      var repo = await LibraryRepository.open(
+        path: path,
+        factory: databaseFactoryFfi,
+      );
+      try {
+        final song = SongDocument(
+          id: 'test-cdcat',
+          title: 'Song',
+          artist: 'Artist',
+          body: 'A fixture lyric',
+          sources: [result],
+        );
+        await repo.saveSong(song);
+        await repo.close();
+        repo = await LibraryRepository.open(
+          path: path,
+          factory: databaseFactoryFfi,
+        );
+        final reopened = (await repo.listSongs()).single;
+        expect(reopened.sources.single.toJson(), result.toJson());
+        final portable = ChordProCodec().decode(
+          ChordProCodec().encode(reopened),
+        );
+        expect(portable.sources.single.toJson(), result.toJson());
+        final encoded = jsonEncode(portable.toJson());
+        expect(encoded, contains('CC BY-SA 4.0'));
+        expect(encoded, isNot(contains('excluded.example')));
+        expect(encoded, isNot(contains('excluded lyric content')));
+      } finally {
+        await repo.close();
+        await dir.delete(recursive: true);
+      }
+    },
+  );
+  test('two indistinguishable editions do not resolve arbitrarily', () async {
+    final ambiguous = ProviderTransport(
+      hostInterval: Duration.zero,
+      maxRetries: 0,
+      client: MockClient((req) async {
+        final isSearch = req.url.path.endsWith('/search');
+        final id = isSearch ? 0 : int.parse(req.url.pathSegments.last);
+        final data = isSearch
+            ? {
+                'results': [
+                  {'type': 'track', 'id': 42, 'title': 'Song'},
+                  {'type': 'track', 'id': 43, 'title': 'Song'},
+                ],
+              }
+            : {
+                'id': id,
+                'title': 'Song',
+                'album_id': 9,
+                'duration': 123,
+                'album': {'title': 'Album'},
+                'credits': [
+                  {
+                    'role': 'artist',
+                    'artist': {'name': 'Artist'},
+                  },
+                ],
+              };
+        return http.Response(jsonEncode({'success': true, 'data': data}), 200);
+      }),
+    );
+    try {
+      final p = CdcatProvider(ambiguous, interval: Duration.zero);
+      const selection = SongCandidate(
+        providerId: 'other',
+        id: 'a',
+        title: 'Song',
+        artist: 'Artist',
+      );
+      await expectLater(
+        p.resolve(selection),
+        throwsA(
+          isA<ProviderException>().having(
+            (e) => e.code,
+            'code',
+            'identity_mismatch',
+          ),
+        ),
+      );
+    } finally {
+      await ambiguous.close();
+    }
   });
 }
