@@ -311,7 +311,7 @@ void main() {
         );
         await app.refreshSources();
         expect(app.discovery.catalogClient!.lastErrorCode, isNull);
-        expect(seen.single.path, endsWith('/source-catalog-v11.json'));
+        expect(seen.single.path, endsWith('/source-catalog-v12.json'));
         expect(
           app.discovery.catalogClient!.runtime.catalog!.revision,
           nextRevision,
@@ -494,7 +494,7 @@ void main() {
     final transport = ProviderTransport(
       client: MockClient((request) async {
         calls++;
-        expect(request.url.path, endsWith('/source-catalog-v11.json'));
+        expect(request.url.path, endsWith('/source-catalog-v12.json'));
         return http.Response(
           jsonEncode(next),
           200,

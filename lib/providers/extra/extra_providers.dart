@@ -14,6 +14,7 @@ import 'pisni.dart';
 import 'openscore_lieder.dart';
 import 'acousticbrainz.dart';
 import 'wikibooks_liederbuch.dart';
+import 'cdcat.dart';
 
 export 'import_sources.dart';
 export 'metadata.dart';
@@ -30,6 +31,7 @@ export 'pisni.dart';
 export 'openscore_lieder.dart';
 export 'acousticbrainz.dart';
 export 'wikibooks_liederbuch.dart';
+export 'cdcat.dart';
 
 /// All sources in the architecture, including truthful file-import-only routes.
 List<LyricsProvider> createExtraProviders({ProviderTransport? transport}) {
@@ -59,5 +61,6 @@ List<LyricsProvider> createExtraProviders({ProviderTransport? transport}) {
     OpenScoreLiederProvider(http),
     AcousticBrainzProvider(http),
     WikibooksLiederbuchProvider(http),
+    CdcatProvider(http),
   ];
 }

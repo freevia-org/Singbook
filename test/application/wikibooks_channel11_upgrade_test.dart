@@ -75,7 +75,7 @@ void main() {
         client: MockClient((request) async {
           requests++;
           expect(request.url.host, 'raw.githubusercontent.com');
-          expect(request.url.path, endsWith('/source-catalog-v11.json'));
+          expect(request.url.path, endsWith('/source-catalog-v12.json'));
           return http.Response(
             jsonEncode(published),
             200,

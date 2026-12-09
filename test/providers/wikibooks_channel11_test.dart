@@ -17,7 +17,9 @@ String _bundle(int channel) =>
 
 List<LyricsProvider> _compiled(ProviderTransport transport) => [
   ...createCoreProviders(transport: transport),
-  ...createExtraProviders(transport: transport),
+  ...createExtraProviders(
+    transport: transport,
+  ).where((p) => p.definition.id != 'cdcat'),
 ];
 
 SourceCatalogRuntime _runtime(
@@ -53,9 +55,10 @@ void main() {
       expect(next['revision'], greaterThan(previous['revision'] as int));
       expect(
         SourceCatalogClient.bundledAsset,
-        'config/source-catalog-v11.json',
+        'config/source-catalog-v12.json',
       );
-      expect(SourceCatalogClient.cacheKey, 'sourceCatalog:v11');
+      expect(SourceCatalogClient.cacheKey, 'sourceCatalog:v12');
+      expect(SourceCatalogClient.channel11CacheKey, 'sourceCatalog:v11');
       expect(SourceCatalogClient.channel10CacheKey, 'sourceCatalog:v10');
       final row = rows.last as Map;
       expect(row['id'], 'wikibooksliederbuch');

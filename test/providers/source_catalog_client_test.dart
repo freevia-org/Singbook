@@ -156,8 +156,8 @@ void main() {
   });
 
   test('uses a separate channel11 cache while retaining prior cache names', () {
-    expect(SourceCatalogClient.bundledAsset, 'config/source-catalog-v11.json');
-    expect(SourceCatalogClient.cacheKey, 'sourceCatalog:v11');
+    expect(SourceCatalogClient.bundledAsset, 'config/source-catalog-v12.json');
+    expect(SourceCatalogClient.cacheKey, 'sourceCatalog:v12');
     expect(SourceCatalogClient.channel10CacheKey, 'sourceCatalog:v10');
     expect(SourceCatalogClient.channel9CacheKey, 'sourceCatalog:v9');
     expect(SourceCatalogClient.channel8CacheKey, 'sourceCatalog:v8');
@@ -170,7 +170,7 @@ void main() {
     expect(SourceCatalogClient.legacyCacheKey, 'sourceCatalog');
     expect(
       SourceCatalogClient.defaultEndpoint,
-      'https://raw.githubusercontent.com/freevia-org/Singbook/main/config/source-catalog-v11.json',
+      'https://raw.githubusercontent.com/freevia-org/Singbook/main/config/source-catalog-v12.json',
     );
   });
 

@@ -26,12 +26,13 @@ class SourceCatalogClient {
   static const defaultEndpoint = String.fromEnvironment(
     'SINGBOOK_SOURCE_CATALOG_URL',
     defaultValue:
-        'https://raw.githubusercontent.com/freevia-org/Singbook/main/config/source-catalog-v11.json',
+        'https://raw.githubusercontent.com/freevia-org/Singbook/main/config/source-catalog-v12.json',
   );
-  // Channel 11 adds a gated song-sheet adapter without changing catalogs consumed
-  // by earlier binaries. Keep each compatible channel in its own cache.
-  static const bundledAsset = 'config/source-catalog-v11.json';
-  static const cacheKey = 'sourceCatalog:v11';
+  // Candidate channel 12 keeps CDCat disabled until a compatible release.
+  // Earlier binaries retain their own published catalog and cache.
+  static const bundledAsset = 'config/source-catalog-v12.json';
+  static const cacheKey = 'sourceCatalog:v12';
+  static const channel11CacheKey = 'sourceCatalog:v11';
   static const channel10CacheKey = 'sourceCatalog:v10';
   static const channel9CacheKey = 'sourceCatalog:v9';
   static const channel8CacheKey = 'sourceCatalog:v8';
