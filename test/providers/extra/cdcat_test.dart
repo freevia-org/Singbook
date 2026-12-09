@@ -66,6 +66,106 @@ void main() {
   tearDown(() async => transport.close());
 
   test(
+    'fallback shares the five-detail budget with rejected primary rows',
+    () async {
+      final seen = <Uri>[];
+      final fixture = ProviderTransport(
+        hostInterval: Duration.zero,
+        maxRetries: 0,
+        client: MockClient((req) async {
+          seen.add(req.url);
+          final search = req.url.path.endsWith('/search');
+          final data = search
+              ? {
+                  'results': req.url.queryParameters['q'] == 'Song Artist'
+                      ? [
+                          for (var id = 1; id <= 5; id++)
+                            {'type': 'track', 'id': id, 'title': 'Other'},
+                        ]
+                      : [
+                          {'type': 'track', 'id': 6, 'title': 'Song'},
+                        ],
+                }
+              : {
+                  'id': int.parse(req.url.pathSegments.last),
+                  'title': 'Other',
+                  'credits': [],
+                };
+          return http.Response(
+            jsonEncode({'success': true, 'data': data}),
+            200,
+          );
+        }),
+      );
+      try {
+        final p = CdcatProvider(fixture, interval: Duration.zero);
+        expect(await p.search('Song Artist'), isEmpty);
+        expect(seen.where((u) => u.path.endsWith('/search')), hasLength(2));
+        expect(seen.where((u) => !u.path.endsWith('/search')), hasLength(5));
+      } finally {
+        await fixture.close();
+      }
+    },
+  );
+
+  test(
+    'fallback follows unusable primary rows and keeps bounded requests',
+    () async {
+      for (final pending in [true, false]) {
+        final seen = <Uri>[];
+        final fixture = ProviderTransport(
+          hostInterval: Duration.zero,
+          maxRetries: 0,
+          client: MockClient((req) async {
+            seen.add(req.url);
+            final isSearch = req.url.path.endsWith('/search');
+            final primary = req.url.queryParameters['q'] == 'Song Artist';
+            final data = isSearch
+                ? {
+                    'results': primary
+                        ? [
+                            {
+                              'type': 'track',
+                              'id': 42,
+                              'title': 'Other',
+                              'is_pending': pending,
+                            },
+                          ]
+                        : [
+                            {'type': 'track', 'id': 43, 'title': 'Song'},
+                          ],
+                  }
+                : {
+                    'id': req.url.path.endsWith('/42') ? 42 : 43,
+                    'title': req.url.path.endsWith('/42') ? 'Other' : 'Song',
+                    'credits': req.url.path.endsWith('/42')
+                        ? []
+                        : [
+                            {
+                              'role': 'artist',
+                              'artist': {'name': 'Artist'},
+                            },
+                          ],
+                  };
+            return http.Response(
+              jsonEncode({'success': true, 'data': data}),
+              200,
+            );
+          }),
+        );
+        try {
+          final p = CdcatProvider(fixture, interval: Duration.zero);
+          expect((await p.search('Song Artist')).single.id, '43');
+          expect(seen.where((u) => u.path.endsWith('/search')), hasLength(2));
+          expect(seen.length, pending ? 3 : 4);
+        } finally {
+          await fixture.close();
+        }
+      }
+    },
+  );
+
+  test(
     'contextual title lookup does not speculate on a missing title',
     () async {
       final seen = <Uri>[];

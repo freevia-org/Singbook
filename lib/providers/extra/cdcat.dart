@@ -196,7 +196,7 @@ class CdcatProvider implements LyricsProvider, ContextualLyricsSearch {
     }
 
     await collect(rows);
-    if (allowFallback && rows.isEmpty) {
+    if (allowFallback && result.isEmpty) {
       final words = trimmed.split(RegExp(r'\s+'));
       // At most two additional searches. Only a verified title + track-level
       // performer match can be returned from these speculative prefixes.
