@@ -10,7 +10,7 @@ environment:
   sdk: ^3.12.2
 
 dependencies:
-  archive: ^4.5.2
+  archive: ^4.7.1
   characters: ^1.4.1
   cronet_http: ^1.10.2
   crypto: ^3.0.8
