@@ -901,6 +901,20 @@
       ],
       "endpoint": "https://ja.chordwiki.org",
       "reason": "Japanese lyrics/chord-sheet candidate reviewed through primary documentation only. Publisher-indexed snapshots advertise roughly 27,000 charts, but the direct homepage reader omitted its dynamic count; current usable/unique size and overlap are unmeasured. Help describes ChordPro with local extensions; guidelines distinguish same-title songs by singer and request lyricist/composer/singer credits. Terms dated 26 June 2023 restrict JASRAC-managed lyrics to licensed website streaming and prohibit download/copy/print; remaining chart/source rights belong to contributors. The terms' API section concerns external YouTube services, not a verified public chart API. No chart bodies, machine extraction requests, credentials, accounts, age-gate interaction or canaries were requested. Defer automated app import/persistence/export pending explicit publisher-supported access and applicable rights, stable identity/attribution, compatible grammar and two independent live extractions plus native/cloud qualification. No source is registered or activated."
+    },
+    {
+      "id": "sean-mcgrath-music",
+      "name": "Sean McGrath Music original songs",
+      "firstSeen": "2026-12-09",
+      "lastChecked": "2026-12-09",
+      "status": "deferred",
+      "documentation": [
+        "https://seanmcgrathmusic.com/",
+        "https://seanmcgrathmusic.com/songs_and_poems/",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "endpoint": "https://seanmcgrathmusic.com",
+      "reason": "Single-artist original-song catalog. Publisher explicitly offers its songs and materials under CC BY 4.0, asks credit to @seanmcgrathmusic, and links individual ChordPro downloads; no sign-in was required for the two observed files. Scope is the publisher's original songs, not a blanket grant for covers or third-party assets. On 2026-12-09 UTC an identified local robots request returned404; this does not establish a robots permission. Two publisher-linked downloads returned200 without retries: be_here_soon.pro and aint_no_rush_on_me.pro. Their title and key matched the respective publisher pages; the files contained17 and13 chord tokens. For the distinct native-parser capability, two further GETs returned200 and public-main-equivalent ChordProCodec parsed both, preserving chord token order and exact decoded body/metadata across encode/decode; two tests passed. Neither file supplied an artist or copyright directive, so automatic attribution and CC BY license provenance cannot be inferred from the file alone and must be carried explicitly from the publisher. No song text or media retained. These are HTTP and parser observations, not live provider search/resolve, app save/reopen, device, timing or recording-identity qualification; corpus coverage and publisher-supported search interface remain unmeasured. Defer activation pending bounded search/identity contract, explicit attributable license provenance through persistence and export, two full provider canaries, native/cloud qualification, and review of individual rights. No source registered or activated."
     }
   ]
 }
