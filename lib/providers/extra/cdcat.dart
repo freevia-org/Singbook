@@ -145,29 +145,65 @@ class CdcatProvider implements LyricsProvider, ContextualLyricsSearch {
   Future<List<SongCandidate>> search(
     String query, {
     CancellationToken? cancel,
+  }) => _search(query, cancel: cancel, allowFallback: true);
+
+  Future<List<SongCandidate>> _search(
+    String query, {
+    CancellationToken? cancel,
+    required bool allowFallback,
   }) async {
     if (query.trim().isEmpty || query.length > 500) return [];
-    final data = await _get('/v1/search', {
-      'q': query.trim(),
-      'type': 'track',
-      'per_page': '5',
-    }, cancel);
-    final rows = data['results'];
-    if (rows is! List || rows.length > 5) {
-      throw const ProviderException('invalid_response');
+    final trimmed = query.trim();
+    Future<List<dynamic>> rowsFor(String term) async {
+      final data = await _get('/v1/search', {
+        'q': term,
+        'type': 'track',
+        'per_page': '5',
+      }, cancel);
+      final rows = data['results'];
+      if (rows is! List || rows.length > 5) {
+        throw const ProviderException('invalid_response');
+      }
+      return rows;
     }
+
+    final rows = await rowsFor(trimmed);
     final result = <SongCandidate>[];
-    for (final value in rows) {
-      final row = strictObject(value);
-      if (row['type'] != 'track' || row['is_pending'] == true) continue;
-      final id = _id(row['id']);
-      try {
-        final c = await _detail(id, cancel);
-        if (normalized(_text(row['title'])) == normalized(c.title)) {
-          result.add(c);
+    final checkedIds = <String>{};
+    Future<void> collect(List<dynamic> rows, {String? titleQuery}) async {
+      for (final value in rows) {
+        final row = strictObject(value);
+        if (row['type'] != 'track' || row['is_pending'] == true) continue;
+        final rowTitle = _text(row['title']);
+        if (titleQuery != null &&
+            normalized(rowTitle) != normalized(titleQuery)) {
+          continue;
         }
-      } on ProviderException catch (e) {
-        if (e.code != 'identity_mismatch') rethrow;
+        final id = _id(row['id']);
+        if (!checkedIds.add(id) || checkedIds.length > 5) continue;
+        try {
+          final c = await _detail(id, cancel);
+          if (normalized(rowTitle) == normalized(c.title) &&
+              (titleQuery == null ||
+                  normalized(trimmed) ==
+                      normalized('${c.title} ${c.artist}'))) {
+            result.add(c);
+          }
+        } on ProviderException catch (e) {
+          if (e.code != 'identity_mismatch') rethrow;
+        }
+      }
+    }
+
+    await collect(rows);
+    if (allowFallback && rows.isEmpty) {
+      final words = trimmed.split(RegExp(r'\s+'));
+      // At most two additional searches. Only a verified title + track-level
+      // performer match can be returned from these speculative prefixes.
+      for (var removed = 1; removed <= 2 && removed < words.length; removed++) {
+        final title = words.take(words.length - removed).join(' ');
+        await collect(await rowsFor(title), titleQuery: title);
+        if (result.isNotEmpty) break;
       }
     }
     return result;
@@ -202,9 +238,10 @@ class CdcatProvider implements LyricsProvider, ContextualLyricsSearch {
     SongCandidate selection, {
     required String fallbackQuery,
     CancellationToken? cancel,
-  }) async => (await search(
+  }) async => (await _search(
     selection.title,
     cancel: cancel,
+    allowFallback: false,
   )).where((c) => _matches(selection, c)).toList();
 
   @override

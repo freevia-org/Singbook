@@ -66,6 +66,148 @@ void main() {
   tearDown(() async => transport.close());
 
   test(
+    'contextual title lookup does not speculate on a missing title',
+    () async {
+      final seen = <Uri>[];
+      final fixture = ProviderTransport(
+        hostInterval: Duration.zero,
+        maxRetries: 0,
+        client: MockClient((req) async {
+          seen.add(req.url);
+          return http.Response(
+            jsonEncode({
+              'success': true,
+              'data': {'results': []},
+            }),
+            200,
+          );
+        }),
+      );
+      try {
+        final p = CdcatProvider(fixture, interval: Duration.zero);
+        expect(
+          await p.searchForSelection(
+            const SongCandidate(
+              providerId: 'other',
+              id: '1',
+              title: 'Unknown Title',
+              artist: 'Artist',
+            ),
+            fallbackQuery: 'Unknown Title Artist',
+          ),
+          isEmpty,
+        );
+        expect(seen, hasLength(1));
+      } finally {
+        await fixture.close();
+      }
+    },
+  );
+
+  test(
+    'fallback fails closed for a qualified title without proven alias',
+    () async {
+      final seen = <Uri>[];
+      final fixture = ProviderTransport(
+        hostInterval: Duration.zero,
+        maxRetries: 0,
+        client: MockClient((req) async {
+          seen.add(req.url);
+          return http.Response(
+            jsonEncode({
+              'success': true,
+              'data': {
+                'results': [
+                  if (req.url.queryParameters['q'] == 'Plastic Stars')
+                    {
+                      'type': 'track',
+                      'id': 1855,
+                      'title': 'Plastic Stars(feat. 初音ミク)',
+                    },
+                ],
+              },
+            }),
+            200,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          );
+        }),
+      );
+      try {
+        final p = CdcatProvider(fixture, interval: Duration.zero);
+        expect(await p.search('Plastic Stars Tsubusare BOZZ'), isEmpty);
+        expect(seen, hasLength(3));
+      } finally {
+        await fixture.close();
+      }
+    },
+  );
+
+  test(
+    'bounded title fallback requires the full track performer identity',
+    () async {
+      final seen = <Uri>[];
+      final fixture = ProviderTransport(
+        hostInterval: Duration.zero,
+        maxRetries: 0,
+        client: MockClient((req) async {
+          seen.add(req.url);
+          final search = req.url.path.endsWith('/search');
+          final title = req.url.queryParameters['q'];
+          final data = search
+              ? {
+                  'results': title == 'Plastic Stars'
+                      ? [
+                          {
+                            'type': 'track',
+                            'id': 1855,
+                            'title': 'Plastic Stars',
+                          },
+                        ]
+                      : [],
+                }
+              : {
+                  'id': 1855,
+                  'title': 'Plastic Stars',
+                  'credits': [
+                    {
+                      'role': 'artist',
+                      'artist': {'name': 'Tsubusare BOZZ'},
+                    },
+                  ],
+                };
+          return http.Response(
+            jsonEncode({'success': true, 'data': data}),
+            200,
+          );
+        }),
+      );
+      try {
+        final p = CdcatProvider(fixture, interval: Duration.zero);
+        expect(
+          (await p.search('Plastic Stars Tsubusare BOZZ')).single.id,
+          '1855',
+        );
+        expect(
+          seen
+              .where((u) => u.path.endsWith('/search'))
+              .map((u) => u.queryParameters['q']),
+          [
+            'Plastic Stars Tsubusare BOZZ',
+            'Plastic Stars Tsubusare',
+            'Plastic Stars',
+          ],
+        );
+        expect(seen.length, 4);
+        seen.clear();
+        expect(await p.search('Plastic Stars Wrong BOZZ'), isEmpty);
+        expect(seen.length, 4);
+      } finally {
+        await fixture.close();
+      }
+    },
+  );
+
+  test(
     'search resolves explicit track performer and retains only catalog facts',
     () async {
       final found = await provider.search('Song');
