@@ -280,4 +280,35 @@ void main() {
       await ambiguous.close();
     }
   });
+  test('same performer credited in two roles is deduplicated by ID', () async {
+    credits = [
+      {
+        'role': 'artist',
+        'artist': {'id': 12, 'name': 'Artist'},
+      },
+      {
+        'role': 'vocals',
+        'artist': {'id': 12, 'name': 'Artist'},
+      },
+    ];
+    final result = await provider.resolve(
+      (await provider.search('Song')).single,
+    );
+    expect(result.candidate.artist, 'Artist');
+    final entries = ((result.metadata['cdcat'] as Map)['credits'] as List);
+    expect(entries.map((e) => e['role']), ['artist', 'vocals']);
+  });
+  test('distinct IDs with equal names are not collapsed', () async {
+    credits = [
+      {
+        'role': 'artist',
+        'artist': {'id': 12, 'name': 'Artist'},
+      },
+      {
+        'role': 'vocals',
+        'artist': {'id': 13, 'name': 'Artist'},
+      },
+    ];
+    expect(await provider.search('Song'), isEmpty);
+  });
 }

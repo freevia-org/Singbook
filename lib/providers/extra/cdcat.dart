@@ -78,7 +78,7 @@ class CdcatProvider implements LyricsProvider, ContextualLyricsSearch {
     if (credits is! List || credits.length > 100) {
       throw const ProviderException('invalid_response');
     }
-    final names = <String>[];
+    final names = <String, String>{};
     final retained = <JsonMap>[];
     for (final entry in credits) {
       final c = strictObject(entry);
@@ -96,7 +96,15 @@ class CdcatProvider implements LyricsProvider, ContextualLyricsSearch {
       final artist = strictObject(c['artist']);
       final name = _text(artist['name']);
       retained.add({'role': role, 'name': name});
-      if (role == 'artist' || role == 'vocals') names.add(name);
+      if (role == 'artist' || role == 'vocals') {
+        final artistId = artist['id'];
+        final key = artistId == null ? 'name:$name' : 'id:${_id(artistId)}';
+        final existing = names[key];
+        if (existing != null && existing != name) {
+          throw const ProviderException('identity_mismatch');
+        }
+        names[key] = name;
+      }
     }
     // Do not turn instrumentalists, album publishers, or query text into singers.
     if (names.length != 1) throw const ProviderException('identity_mismatch');
@@ -125,7 +133,7 @@ class CdcatProvider implements LyricsProvider, ContextualLyricsSearch {
       providerId: definition.id,
       id: id,
       title: title,
-      artist: names.single,
+      artist: names.values.single,
       album: albumTitle,
       durationSeconds: (duration as num?)?.toDouble(),
       url: 'https://$_host/v1/tracks/$id',
