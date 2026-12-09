@@ -901,6 +901,20 @@
       ],
       "endpoint": "https://ja.chordwiki.org",
       "reason": "Japanese lyrics/chord-sheet candidate reviewed through primary documentation only. Publisher-indexed snapshots advertise roughly 27,000 charts, but the direct homepage reader omitted its dynamic count; current usable/unique size and overlap are unmeasured. Help describes ChordPro with local extensions; guidelines distinguish same-title songs by singer and request lyricist/composer/singer credits. Terms dated 26 June 2023 restrict JASRAC-managed lyrics to licensed website streaming and prohibit download/copy/print; remaining chart/source rights belong to contributors. The terms' API section concerns external YouTube services, not a verified public chart API. No chart bodies, machine extraction requests, credentials, accounts, age-gate interaction or canaries were requested. Defer automated app import/persistence/export pending explicit publisher-supported access and applicable rights, stable identity/attribution, compatible grammar and two independent live extractions plus native/cloud qualification. No source is registered or activated."
+    },
+    {
+      "id": "open-source-orchestrator",
+      "name": "Open Source Orchestrator community songbooks",
+      "firstSeen": "2026-12-09",
+      "lastChecked": "2026-12-09",
+      "status": "deferred",
+      "documentation": [
+        "https://github.com/ShakaLei/open-source-orchestrator/blob/ef8a5447a7610e9d4d7efcc4fb390032a29db8f7/README.md",
+        "https://github.com/ShakaLei/open-source-orchestrator/blob/ef8a5447a7610e9d4d7efcc4fb390032a29db8f7/NOTICE",
+        "https://github.com/ShakaLei/open-source-orchestrator/blob/ef8a5447a7610e9d4d7efcc4fb390032a29db8f7/catalog/index.json"
+      ],
+      "endpoint": "https://raw.githubusercontent.com/ShakaLei/open-source-orchestrator/ef8a5447a7610e9d4d7efcc4fb390032a29db8f7/catalog/index.json",
+      "reason": "Public repository songbook candidate, not present in the compiled public-main registry. Pinned upstream revision ef8a5447a7610e9d4d7efcc4fb390032a29db8f7 lists32 entries across3 artist directories; this is a small index snapshot, not verified coverage or unique recording count. Publisher states content CC BY-SA 4.0 with credit to Shaka Lei Kaumaka and the ohana, GPL-3.0 code, and earlier CC0 releases retain earlier rights; maker-specific terms and third-party carve-outs still apply. Stale repository description says CC0, so do not generalize it to current content. Index marks some chord loops artist-blessed but describes placement as a guide; other charts are unblessed machine drafts. On 2026-12-09 UTC two pinned public ChordPro file GETs returned200 without retries: Todo Es Posible and A Planet We Share As One, both title/artist matched their index entries, with12 and58 chord tokens. Two additional direct GETs exercised the distinct public-main-equivalent parser capability; both parsed, retained title/artist/key, preserved chord token order and round-tripped decoded body/metadata. No song content retained. Public reads required no account in these checks; no general API, native search/resolve, saved rights propagation, device/cloud behavior, per-file rights clearance, or actual chord timing correctness was proved. Catalog directory/file identity identifies a chart, not a recording. Defer pending bounded native search and identity checks, per-work attribution/license and draft provenance through save/export, two full provider canaries and device/cloud qualification. Do not copy upstream GPL code or elevate machine estimates to verified facts; no source registered or activated."
     }
   ]
 }
