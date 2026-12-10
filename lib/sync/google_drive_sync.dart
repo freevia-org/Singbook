@@ -1025,15 +1025,8 @@ class GoogleDriveSyncService {
         continue;
       }
       try {
-        final latest = await store.getFile(file.id);
-        if (latest == null ||
-            latest.version != file.version ||
-            latest.md5Checksum != remoteMd5) {
-          deferredItems.add(itemKey);
-          continue;
-        }
         _check(run);
-        await store.updateCheckedFile(latest, normalized, {
+        await store.updateCheckedFile(file, normalized, {
           'kind': identity.kind,
           'id': identity.id,
           'hash': syncHash(normalized),
@@ -1671,25 +1664,25 @@ class GoogleDriveSyncService {
           continue;
         }
       }
-      final latest = await _store.getFile(extra.id);
-      if (latest == null) continue;
-      if (latest.version != extra.version ||
-          latest.hash != extra.hash ||
-          latest.md5Checksum != extra.md5Checksum ||
-          _hasUnrefreshedEdit(latest)) {
-        run.skipCodes.add('remote_changed');
-        continue;
-      }
-      _check(run);
       final store = _store;
       if (store is DriveAppDataStore && store.folderId != null) {
+        _check(run);
         try {
-          await store.deleteCheckedFile(latest, checkRun: () => _check(run));
+          await store.deleteCheckedFile(extra, checkRun: () => _check(run));
         } on SyncException catch (error) {
           if (error.code != 'remote_changed') rethrow;
           run.skipCodes.add('remote_changed');
         }
       } else {
+        final latest = await store.getFile(extra.id);
+        if (latest == null) continue;
+        if (latest.version != extra.version ||
+            latest.hash != extra.hash ||
+            latest.md5Checksum != extra.md5Checksum) {
+          run.skipCodes.add('remote_changed');
+          continue;
+        }
+        _check(run);
         await store.deleteFile(extra.id);
       }
     }

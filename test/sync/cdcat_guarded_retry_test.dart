@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
@@ -29,6 +30,14 @@ String _chart(String body) => ChordProCodec().encode(
 String _md5(String content) => md5.convert(utf8.encode(content)).toString();
 
 class _RetryAuth extends RefreshableFakeAuth {
+  Future<void> Function()? beforeAccessToken;
+
+  @override
+  Future<String> accessToken() async {
+    await beforeAccessToken?.call();
+    return super.accessToken();
+  }
+
   @override
   Future<String> refreshAccessToken() async =>
       token = 'fresh-token-${++refreshes}';
@@ -71,7 +80,7 @@ class _RemoteFile {
 
 void main() {
   late Device device;
-  late RefreshableFakeAuth auth;
+  late _RetryAuth auth;
   late Map<String, _RemoteFile> files;
   late List<String> operations;
 
@@ -259,6 +268,53 @@ void main() {
     },
   );
 
+  for (final (error, missing) in [
+    ('cancelled', true),
+    ('account_changed', false),
+  ]) {
+    test(
+      'duplicate retry reports $error even when metadata verification fails',
+      () async {
+        final older = files['older'] = _RemoteFile(
+          'older',
+          1,
+          _chart(_original),
+        );
+        files['newer'] = _RemoteFile('newer', 2, _chart(_original));
+        var metadataReads = 0;
+        late final GoogleDriveSyncService sync;
+        sync = syncWith(
+          (request) {
+            expect(request.method, 'DELETE');
+            return http.Response('', 503);
+          },
+          onMetadata: (id) {
+            if (id != 'older' || ++metadataReads != 2) return;
+            if (missing) {
+              sync.cancel();
+              files.remove('older');
+            } else {
+              auth.id = 'person-b';
+              older.externalEdit(_secondEdit);
+            }
+          },
+          metadataResponse: (_) =>
+              missing && metadataReads == 2 ? http.Response('', 404) : null,
+        );
+
+        await expectLater(sync.sync(), throwsA(syncError(error)));
+
+        expect(metadataReads, 2);
+        expect(operations.where((op) => op.startsWith('DELETE')), [
+          'DELETE older',
+        ]);
+        expect(files['older']?.content, missing ? isNull : _chart(_secondEdit));
+        auth.id = 'person-a';
+        expect(await sync.lastSuccessfulSync(), isNull);
+      },
+    );
+  }
+
   test(
     'the mutation retry uses the bearer refreshed by retry validation',
     () async {
@@ -286,6 +342,58 @@ void main() {
       expect(await device.body(_songId), _firstEdit);
       expect(auth.refreshes, 2);
       expect(writeBearers, ['Bearer stale-token', 'Bearer fresh-token-2']);
+    },
+  );
+
+  test(
+    'no token lookup can block between retry validation and PATCH',
+    () async {
+      final file = files['chart'] = _RemoteFile('chart', 1, _chart(_original))
+        ..externalEdit(_firstEdit);
+      final staleUpload = file.content;
+      final tokenBlocked = Completer<void>();
+      final releaseToken = Completer<void>();
+      var awaitingRetryPatch = false;
+      var metadataReads = 0;
+      var attempts = 0;
+      auth.beforeAccessToken = () async {
+        if (!awaitingRetryPatch) return;
+        tokenBlocked.complete();
+        await releaseToken.future;
+      };
+      final sync = syncWith(
+        (request) {
+          expect(request.method, 'PATCH');
+          if (++attempts == 1) return http.Response('', 503);
+          awaitingRetryPatch = false;
+          file.content = staleUpload;
+          file.acceptNormalizedEdit();
+          return http.Response(jsonEncode(file.metadata), 200);
+        },
+        onMetadata: (id) {
+          if (id == 'chart' && ++metadataReads == 2) awaitingRetryPatch = true;
+        },
+      );
+
+      final syncing = sync.sync();
+      final blocked = await Future.any([
+        syncing.then((_) => false),
+        tokenBlocked.future.then((_) => true),
+      ]);
+      if (blocked) {
+        file.externalEdit(_secondEdit);
+        releaseToken.complete();
+      }
+      final report = await syncing;
+
+      expect(
+        blocked,
+        isFalse,
+        reason: 'Extra lookup lets a stale PATCH overwrite an external edit',
+      );
+      expect(report.skipCodes, isEmpty);
+      expect(attempts, 2);
+      expect(await device.body(_songId), _firstEdit);
     },
   );
 

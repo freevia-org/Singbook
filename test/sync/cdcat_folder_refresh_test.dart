@@ -103,7 +103,10 @@ class _VisibleStore extends DriveAppDataStore {
     String content,
     Map<String, String> properties, {
     required void Function() checkRun,
-  }) {
+  }) async {
+    if (!await _stillChecked(checked)) {
+      throw const SyncException('remote_file_missing');
+    }
     checkRun();
     return updateFile(checked.id, content, properties);
   }
@@ -112,9 +115,21 @@ class _VisibleStore extends DriveAppDataStore {
   Future<void> deleteCheckedFile(
     DriveFile checked, {
     required void Function() checkRun,
-  }) {
+  }) async {
+    if (!await _stillChecked(checked)) return;
     checkRun();
     return deleteFile(checked.id);
+  }
+
+  Future<bool> _stillChecked(DriveFile checked) async {
+    final latest = await getFile(checked.id);
+    if (latest == null) return false;
+    if (latest.version != checked.version ||
+        latest.hash != checked.hash ||
+        latest.md5Checksum != checked.md5Checksum) {
+      throw const SyncException('remote_changed');
+    }
+    return true;
   }
 }
 
