@@ -49,6 +49,12 @@ class AppMessage {
 /// The expected and persisted hashes for a successful setlist CAS write.
 typedef SetlistWriteHashes = ({String? expectedHash, String persistedHash});
 
+typedef _CdcatAcceptanceSnapshot = ({
+  String sourceId,
+  String projectionJson,
+  String projectionSha256,
+});
+
 typedef _MergeSnapshot = ({
   SongCandidate candidate,
   List<SourceResult> sources,
@@ -296,10 +302,12 @@ class AppController extends ChangeNotifier {
 
   /// Captures a bounded immutable proof only after its accepted result has
   /// reached current controller state and all withdrawals have drained.
-  /// This is qualification only; it is not persisted or an authenticity claim.
   @visibleForTesting
   ({String sourceId, String projectionJson, String projectionSha256})?
-  captureCdcatAcceptance() {
+  captureCdcatAcceptance() =>
+      _captureCdcatAcceptance();
+
+  _CdcatAcceptanceSnapshot? _captureCdcatAcceptance() {
     final accepted = _cdcatAcceptance;
     final currentSelection = selection;
     if (accepted == null) return null;
@@ -1796,6 +1804,22 @@ class AppController extends ChangeNotifier {
     bool allowRejectedSource = false,
     bool includeEvidence = true,
     void Function(SongDocument)? onChartPrepared,
+  }) => _saveResult(
+    source: source,
+    allowRejectedSource: allowRejectedSource,
+    includeEvidence: includeEvidence,
+    onChartPrepared: onChartPrepared,
+    cdcatAcceptance: source == null && selection?.providerId == 'cdcat'
+        ? _captureCdcatAcceptance()
+        : null,
+  );
+
+  Future<SongDocument> _saveResult({
+    required SourceResult? source,
+    required bool allowRejectedSource,
+    required bool includeEvidence,
+    required void Function(SongDocument)? onChartPrepared,
+    required _CdcatAcceptanceSnapshot? cdcatAcceptance,
   }) {
     final selected = selection;
     if (selected == null) {
@@ -1815,11 +1839,12 @@ class AppController extends ChangeNotifier {
         if (source == null && !await waitForPreparedCombined()) {
           throw StateError('no_result');
         }
-        return saveResult(
+        return _saveResult(
           source: source,
           allowRejectedSource: allowRejectedSource,
           includeEvidence: includeEvidence,
           onChartPrepared: onChartPrepared,
+          cdcatAcceptance: cdcatAcceptance,
         );
       });
     }
@@ -1935,9 +1960,21 @@ class AppController extends ChangeNotifier {
                 )
                 .firstOrNull
           : null;
+      final extra = {...document.extra}..remove('cdcatReleaseTrackMetadata');
+      if (cdcatAcceptance != null &&
+          document.selectedRecording?.identity == selected.identity &&
+          document.extensionError == null &&
+          document.preservedExtensions.isEmpty) {
+        extra['cdcatReleaseTrackMetadata'] = {
+          'version': 1,
+          'verification': 'unverified',
+          'projectionJson': cdcatAcceptance.projectionJson,
+          'projectionSha256': cdcatAcceptance.projectionSha256,
+        };
+      }
       final song = document.copyWith(
         extra: {
-          ...document.extra,
+          ...extra,
           if (source != null) 'savedSourceId': source.id,
           if (retainedExplicitSource != null)
             'savedSourceId': retainedExplicitSource.id,

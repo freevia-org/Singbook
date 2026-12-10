@@ -631,6 +631,8 @@ Future<void> showSongInfo(
                       source.attribution,
                     if (source.isCdcat && source.cdcatTrackId != null)
                       'CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/',
+                    if (source.cdcatMetadataUnverified)
+                      l10n.cdcatMetadataUnverified,
                     if (source.matchReason != null &&
                         source.matchReason!.isNotEmpty)
                       localizedMatchReason(l10n, source.matchReason),
@@ -655,7 +657,9 @@ Future<void> showSongInfo(
                 ListTile(
                   dense: true,
                   title: Text('${l10n.cdcatTrack} #${source.cdcatTrackId}'),
-                  subtitle: Text('${l10n.cdcatScope}\n${l10n.cdcatLicense}'),
+                  subtitle: Text(
+                    '${l10n.cdcatScope}\n${l10n.cdcatLicense}',
+                  ),
                 ),
                 for (final credit in source.cdcatCredits)
                   ListTile(

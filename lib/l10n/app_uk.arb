@@ -368,6 +368,7 @@
   "sourceAnalysisEstimatedTempo": "Орієнтовний темп (BPM)",
   "cdcatTrack": "Трек видання в CDCat",
   "cdcatScope": "Тотожність звукозапису не перевірено",
+  "cdcatMetadataUnverified": "Метадані треку видання не перевірено",
   "cdcatLicense": "Метадані: CC BY-SA 4.0 · учасники CDCat",
   "cdcatArtist": "Виконавець за джерелом",
   "cdcatVocals": "Вокал",

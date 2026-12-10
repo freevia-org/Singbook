@@ -232,7 +232,10 @@ void main() {
         ui = AppControllerAdapter(app);
         final info = (await ui.loadSongInfo(id))!;
         expect(info.linkedEvidenceOmitted, isTrue);
-        expect(info.sources.where((s) => s.isCdcat), isEmpty);
+        final track = info.sources.singleWhere((s) => s.isCdcat);
+        expect(track.cdcatTrackId, '42');
+        expect(track.cdcatMetadataUnverified, isTrue);
+        expect(track.cdcatCredits.any((credit) => credit.name == 'J. Composer'), isTrue);
         final earlier = ui.loadSongInfo(id);
         final later = ui.loadSongInfo(id);
         expect(await earlier, isNull);

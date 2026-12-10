@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:archive/archive.dart';
 import 'package:characters/characters.dart';
 import 'package:crypto/crypto.dart';
+import 'cdcat_release_track_metadata.dart';
 import 'models.dart';
 import 'arrangement.dart';
 import 'timing.dart' show maxCueUs, maxTimingCues;
@@ -58,7 +59,78 @@ class ChordProCodec {
     'copyright': 'copyright',
   };
 
-  String encode(SongDocument song) {
+  String encode(SongDocument song) => _encodeWithCdcatFallback(song);
+
+  /// Keep the ordinary document when it fits the wire limit. Otherwise try
+  /// compacting the CDCat envelope and, if needed, eligible archived evidence.
+  String encodeForSync(
+    SongDocument song, {
+    required int maxBytes,
+    String? storedDocument,
+  }) => _encodeWithCdcatFallback(
+    song,
+    maxBytes: maxBytes,
+    storedDocument: storedDocument,
+  );
+
+  String _encodeWithCdcatFallback(
+    SongDocument song, {
+    int? maxBytes,
+    String? storedDocument,
+  }) {
+    final envelope = song.extra[CdcatReleaseTrackMetadata.extraKey];
+    if (envelope == null) return storedDocument ?? _encode(song);
+
+    String? encodeCompact() {
+      final compact = CdcatReleaseTrackMetadata.compressEnvelope(envelope);
+      if (compact == null) return null;
+      String? compactDocument;
+      try {
+        compactDocument = _encode(song, compactCdcat: compact);
+        if (maxBytes == null ||
+            utf8.encode(compactDocument).length <= maxBytes) {
+          return compactDocument;
+        }
+      } on ChordProSizeException {
+        // Archiving eligible evidence can still bring the document under both limits.
+      }
+      final archived = _encode(
+        song,
+        compactCdcat: compact,
+        archiveEvidence: true,
+      );
+      return maxBytes == null || utf8.encode(archived).length <= maxBytes
+          ? archived
+          : compactDocument ?? archived;
+    }
+
+    final String ordinary;
+    try {
+      ordinary = storedDocument ?? _encode(song);
+    } on ChordProSizeException {
+      final compact = encodeCompact();
+      if (compact == null) rethrow;
+      return compact;
+    }
+    if (maxBytes == null || utf8.encode(ordinary).length <= maxBytes) {
+      return ordinary;
+    }
+    try {
+      final compact = encodeCompact();
+      if (compact != null && utf8.encode(compact).length <= maxBytes) {
+        return compact;
+      }
+    } on ChordProSizeException {
+      // The ordinary document is still valid for local use.
+    }
+    return ordinary;
+  }
+
+  String _encode(
+    SongDocument song, {
+    Map<String, Object>? compactCdcat,
+    bool archiveEvidence = false,
+  }) {
     final headers = <String>[
       '{title: ${_safe(song.title)}}',
       '{artist: ${_safe(song.artist)}}',
@@ -117,6 +189,7 @@ class ChordProCodec {
       }).toList();
       final data = <String, dynamic>{
         ...song.extra,
+        CdcatReleaseTrackMetadata.extraKey: ?compactCdcat,
         'schema': 'verse-chordpro',
         'schemaVersion': 1,
         'id': song.id,
@@ -148,8 +221,9 @@ class ChordProCodec {
       } else {
         data.remove('rawAssets');
       }
+      if (archiveEvidence) _compactEvidence(data);
       var bytes = utf8.encode(jsonEncode(data));
-      if (bytes.length > maxDecoded) {
+      if (!archiveEvidence && bytes.length > maxDecoded) {
         _compactEvidence(data);
         bytes = utf8.encode(jsonEncode(data));
       }
@@ -357,6 +431,12 @@ class ChordProCodec {
           'timingTracks',
         }.contains(k),
       );
+    final cdcatEnvelope = CdcatReleaseTrackMetadata.expandEnvelope(
+      extra[CdcatReleaseTrackMetadata.extraKey],
+    );
+    if (cdcatEnvelope != null) {
+      extra[CdcatReleaseTrackMetadata.extraKey] = cdcatEnvelope;
+    }
     final activeId = payload['activeTimingTrackId'] as String?;
     final activeUsable =
         activeId != null &&
@@ -385,7 +465,7 @@ class ChordProCodec {
   }
 
   /// Keep the v1 extension and its active fields readable by older apps.
-  /// Only archive evidence when the ordinary representation would exceed v1.
+  /// Archive eligible evidence when the ordinary representation exceeds a limit.
   void _compactEvidence(JsonMap data) {
     var remaining = _maxExpanded;
     void compact(JsonMap map) {

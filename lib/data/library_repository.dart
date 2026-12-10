@@ -13,6 +13,51 @@ import '../domain/arrangement.dart';
 import '../domain/song_identity.dart';
 import '../domain/combine.dart';
 import '../domain/source_result_merge.dart';
+import '../sync/sync_protocol.dart' show maxSyncFileBytes;
+
+const _cdcatReleaseTrackMetadataKey = 'cdcatReleaseTrackMetadata';
+const _maxSyncUploadBytes = maxSyncFileBytes - 8192;
+
+(SongDocument, String) _encodeChosenChart(SongDocument song) {
+  final codec = ChordProCodec();
+  if (!song.extra.containsKey(_cdcatReleaseTrackMetadataKey)) {
+    return (song, codec.encode(song));
+  }
+
+  final withoutCredits = song.copyWith(
+    extra: {...song.extra}..remove(_cdcatReleaseTrackMetadataKey),
+    revision: song.revision,
+    updatedAt: song.updatedAt,
+  );
+  final String document;
+  try {
+    document = codec.encode(song);
+  } on ChordProSizeException {
+    return (withoutCredits, codec.encode(withoutCredits));
+  }
+
+  // Drive reserves 8 KiB for the upload envelope. Match its UTF-8 limit.
+  if (utf8.encode(document).length <= _maxSyncUploadBytes) {
+    return (song, document);
+  }
+  final wire = codec.encodeForSync(
+    song,
+    maxBytes: _maxSyncUploadBytes,
+    storedDocument: document,
+  );
+  if (wire != document) return (song, document);
+  final String baseline;
+  try {
+    baseline = codec.encode(withoutCredits);
+  } on ChordProSizeException {
+    // The added metadata may have triggered the codec's evidence compaction.
+    // Keep the locally valid representation if removing it cannot help sync.
+    return (song, document);
+  }
+  return utf8.encode(baseline).length <= _maxSyncUploadBytes
+      ? (withoutCredits, baseline)
+      : (song, document);
+}
 
 Map<String, Object?> _songRow(SongDocument song, String document) {
   final fullDocument = song.extensionError == null
@@ -485,6 +530,7 @@ _buildChosenSongRow(
     'savedSourceId',
     'combinedSelection',
     'combinedFallbackSource',
+    _cdcatReleaseTrackMetadataKey,
     'fieldOrigins',
     'fieldContributors',
     'conflicts',
@@ -564,7 +610,7 @@ _buildChosenSongRow(
     extra: extra,
   );
   final split = _splitMergeDiagnostics(saved);
-  final playable = split.song;
+  var playable = split.song;
   final canCompare =
       prior != null &&
       !priorHasSources &&
@@ -586,12 +632,15 @@ _buildChosenSongRow(
 
   Map<String, Object?>? row;
   if (!sameChart(playable)) {
-    final codec = ChordProCodec();
-    final document = codec.encode(playable);
+    final (encodedSong, document) = _encodeChosenChart(playable);
+    final revertedToPrior =
+        !identical(playable, encodedSong) && sameChart(encodedSong);
+    playable = encodedSong;
     // Cold library reads normalize ChordPro headers and timing assets.
-    if (!canCompare ||
-        prior.body != playable.body ||
-        !sameChart(codec.decode(document))) {
+    if (!revertedToPrior &&
+        (!canCompare ||
+            prior.body != playable.body ||
+            !sameChart(ChordProCodec().decode(document)))) {
       row = _songRow(playable, document);
     }
   }
@@ -603,8 +652,14 @@ _buildChosenSongRow(
   );
 }
 
-Future<String> _encodeSyncSong(SongDocument song) =>
-    Isolate.run(() => ChordProCodec().encode(song));
+Future<String> _encodeSyncSong(SongDocument song, {String? storedDocument}) =>
+    Isolate.run(
+      () => ChordProCodec().encodeForSync(
+        song,
+        maxBytes: _maxSyncUploadBytes,
+        storedDocument: storedDocument,
+      ),
+    );
 
 Future<SongDocument> _decodeLargeSong(String document) =>
     Isolate.run(() => ChordProCodec().decode(document));
@@ -827,11 +882,10 @@ Future<(SongDocument, Map<String, Object?>)> _prepareChosenReplacement(
   SongDocument existing,
   SongDocument song,
 ) => Isolate.run(() {
-  final replacement = _replaceChosenSong(existing, song);
-  return (
-    replacement,
-    _songRow(replacement, ChordProCodec().encode(replacement)),
+  final (replacement, document) = _encodeChosenChart(
+    _replaceChosenSong(existing, song),
   );
+  return (replacement, _songRow(replacement, document));
 });
 
 SongDocument _replaceChosenSong(SongDocument existing, SongDocument song) {
@@ -975,6 +1029,7 @@ SongDocument _replaceChosenSong(SongDocument existing, SongDocument song) {
           'savedSourceId',
           'combinedSelection',
           'combinedFallbackSource',
+          _cdcatReleaseTrackMetadataKey,
           'fieldOrigins',
           'fieldContributors',
           'conflicts',
@@ -2044,12 +2099,15 @@ class LibraryRepository {
   /// and imported/version history are deliberately not hydrated: the evidence
   /// store does not pin each source payload to the saved chart. Callers must
   /// not represent omitted evidence as current source attribution.
-  Future<({
-    SongDocument song,
-    String editHash,
-    String contentHash,
-    bool linkedEvidenceOmitted,
-  })?> getSongInfoSnapshot(String id) => database.transaction((txn) async {
+  Future<
+    ({
+      SongDocument song,
+      String editHash,
+      String contentHash,
+      bool linkedEvidenceOmitted,
+    })?
+  >
+  getSongInfoSnapshot(String id) => database.transaction((txn) async {
     final state = await _validatedSongState(
       txn,
       id,
@@ -2072,7 +2130,8 @@ class LibraryRepository {
       song: song,
       editHash: editHash,
       contentHash: state.hash,
-      linkedEvidenceOmitted: state.linked ||
+      linkedEvidenceOmitted:
+          state.linked ||
           state.song.extra.containsKey('libraryEvidenceIdentity'),
     );
   });
@@ -2781,7 +2840,7 @@ class LibraryRepository {
         }
       }
       if (existing == null) {
-        return (await _importSong(txn, song, prepareInBackground: true)).song;
+        return (await _importSong(txn, song, chosenSave: true)).song;
       }
       if (existing.extensionError != null) {
         throw const FormatException('invalid_local_data');
@@ -2834,7 +2893,7 @@ class LibraryRepository {
   Future<({SongDocument song, bool forked})> _importSong(
     DatabaseExecutor txn,
     SongDocument song, {
-    bool prepareInBackground = false,
+    bool chosenSave = false,
   }) async {
     if (song.extra.containsKey(_mergeDiagnosticsKey)) {
       song = await _withoutForeignDiagnosticsPointer(txn, song);
@@ -2846,14 +2905,21 @@ class LibraryRepository {
       whereArgs: [song.id],
       limit: 1,
     );
-    var row = prepareInBackground ? await _prepareSongRow(song) : null;
+    Future<(SongDocument, Map<String, Object?>)> prepareChosenInsert(
+      SongDocument incoming,
+    ) => Isolate.run(() {
+      final (prepared, content) = _encodeChosenChart(incoming);
+      return (prepared, _songRow(prepared, content));
+    });
+    var prepared = chosenSave ? await prepareChosenInsert(song) : null;
+    var row = prepared?.$2;
     var document = row?['document'] as String? ?? _codec.encode(song);
     var forked = false;
     if (rows.isNotEmpty) {
       final hash = sha256.convert(utf8.encode(document)).toString();
       if ((rows.single['document_hash'] ?? rows.single['content_hash']) ==
           hash) {
-        return (song: song, forked: false);
+        return (song: prepared?.$1 ?? song, forked: false);
       }
       song = song.copyWith(
         id: newId(),
@@ -2863,7 +2929,8 @@ class LibraryRepository {
       if (song.extra.containsKey(_mergeDiagnosticsKey)) {
         song = await _withoutForeignDiagnosticsPointer(txn, song);
       }
-      row = prepareInBackground ? await _prepareSongRow(song) : null;
+      prepared = chosenSave ? await prepareChosenInsert(song) : null;
+      row = prepared?.$2;
       document = row?['document'] as String? ?? _codec.encode(song);
       forked = true;
     }
@@ -2873,7 +2940,7 @@ class LibraryRepository {
       await _upsertSongRow(txn, row);
     }
     await _queue(txn, song.id, 'song', 'save', song.revision);
-    return (song: song, forked: forked);
+    return (song: prepared?.$1 ?? song, forked: forked);
   }
 
   Future<void> deleteSong(String id) async {
@@ -3539,8 +3606,15 @@ class LibraryRepository {
     if (state == null) return null;
     // Encoding can be expensive even after the consistent database read.
     // Leave the transaction before the background codec builds the wire file.
-    final document = state.linked
-        ? await _encodeSyncSong(state.song)
+    final mayNeedCompactWire =
+        state.song.extra.containsKey(_cdcatReleaseTrackMetadataKey) &&
+        // A UTF-16 code unit contributes at most three UTF-8 bytes.
+        state.document.length * 3 > _maxSyncUploadBytes;
+    final document = state.linked || mayNeedCompactWire
+        ? await _encodeSyncSong(
+            state.song,
+            storedDocument: state.linked ? null : state.document,
+          )
         : state.document;
     return (document: document, hash: state.hash);
   }

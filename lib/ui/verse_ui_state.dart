@@ -253,11 +253,12 @@ class SongInfoSourceData {
     this.url,
     this.cdcatTrackId,
     this.isCdcat = false,
+    this.cdcatMetadataUnverified = false,
     this.cdcatCredits = const [],
   });
   final String providerName, attribution;
   final String? matchReason, url, cdcatTrackId;
-  final bool isCdcat;
+  final bool isCdcat, cdcatMetadataUnverified;
   final List<({String role, String name})> cdcatCredits;
 }
 

@@ -2135,6 +2135,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get cdcatScope => 'Тотожність звукозапису не перевірено';
 
   @override
+  String get cdcatMetadataUnverified => 'Метадані треку видання не перевірено';
+
+  @override
   String get cdcatLicense => 'Метадані: CC BY-SA 4.0 · учасники CDCat';
 
   @override

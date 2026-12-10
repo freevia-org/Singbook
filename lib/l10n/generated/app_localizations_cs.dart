@@ -2113,6 +2113,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get cdcatScope => 'Recording identity is not verified';
 
   @override
+  String get cdcatMetadataUnverified => 'Release-track metadata is unverified';
+
+  @override
   String get cdcatLicense => 'Metadata: CC BY-SA 4.0 · CDCat contributors';
 
   @override

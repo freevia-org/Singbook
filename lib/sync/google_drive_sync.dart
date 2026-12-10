@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math' as math;
 import '../data/library_repository.dart';
+import '../domain/cdcat_release_track_metadata.dart';
 import '../domain/chordpro.dart';
 import '../domain/models.dart';
 import 'drive_store.dart';
@@ -25,6 +26,33 @@ const _skippable = {
   'invalid_remote_data',
   'local_file_too_large',
 };
+
+bool _sameJsonValue(Object? a, Object? b) {
+  if (identical(a, b)) return true;
+  if (a is Map && b is Map) {
+    return a.length == b.length &&
+        a.entries.every(
+          (entry) =>
+              b.containsKey(entry.key) &&
+              _sameJsonValue(entry.value, b[entry.key]),
+        );
+  }
+  if (a is List && b is List) {
+    if (a.length != b.length) return false;
+    for (var index = 0; index < a.length; index++) {
+      if (!_sameJsonValue(a[index], b[index])) return false;
+    }
+    return true;
+  }
+  return switch (a) {
+    String value => b is String && value == b,
+    bool value => b is bool && value == b,
+    int value => b is int && value == b,
+    double value =>
+      b is double && value == b && value.isNegative == b.isNegative,
+    _ => false,
+  };
+}
 
 enum _Act { none, adopt, forget, pull, push, resolve, deleteLocal, deleteCloud }
 
@@ -1403,15 +1431,15 @@ class GoogleDriveSyncService {
       return;
     }
     final local = await _readLocal(it.kind, it.id);
+    _check(run);
     if (local == null || local.hash != it.local) {
       run.pending++; // edited again while we were looking
       return;
     }
-    if (syncHash(local.content) == cloud.hash) {
+    void rememberEquivalent() {
       // The local hash of a song with linked evidence is not the hash of its
-      // sync file, so equal content is only visible here. The file this
-      // device would upload is byte-identical to the cloud one: agree on it
-      // instead of keeping a conflict copy of the same song.
+      // sync file. Record the two snapshots compared, so an edit after the
+      // local read stays visible as changed against this baseline.
       run.put(
         SyncBaseline(
           kind: it.kind,
@@ -1420,26 +1448,39 @@ class GoogleDriveSyncService {
           localHash: local.hash,
         ),
       );
+    }
+
+    if (syncHash(local.content) == cloud.hash) {
+      rememberEquivalent();
       return;
     }
-    final copyId = conflictDocumentId(it.id, local.hash);
-    final Object copy;
+    final Object localDocument;
     try {
-      copy = it.kind == 'song'
-          ? _songCopy(
-              _codec.decode(local.content),
-              copyId,
-              cloud.hash!,
-              'concurrent_edit',
-            )
-          : _setlistCopy(
-              SetlistDocument.fromJson(jsonMap(jsonDecode(local.content))),
-              copyId,
-            );
+      localDocument = it.kind == 'song'
+          ? _codec.decode(local.content)
+          : SetlistDocument.fromJson(jsonMap(jsonDecode(local.content)));
     } on FormatException {
       // A damaged local document is a local problem, not remote data.
       throw const SyncException('invalid_local_data');
     }
+    if (document is SongDocument &&
+        localDocument is SongDocument &&
+        document.extensionError == null &&
+        localDocument.extensionError == null &&
+        CdcatReleaseTrackMetadata.tryParse(
+              document.extra[CdcatReleaseTrackMetadata.extraKey],
+            ) !=
+            null &&
+        _sameJsonValue(document.toJson(), localDocument.toJson())) {
+      // ChordPro expands supported representations of the CDCat envelope.
+      // Compare the entire song, including linked sources and their evidence.
+      rememberEquivalent();
+      return;
+    }
+    final copyId = conflictDocumentId(it.id, local.hash);
+    final copy = localDocument is SongDocument
+        ? _songCopy(localDocument, copyId, cloud.hash!, 'concurrent_edit')
+        : _setlistCopy(localDocument as SetlistDocument, copyId);
     final result = await _apply(
       run,
       it,

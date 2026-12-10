@@ -3678,6 +3678,12 @@ abstract class AppLocalizations {
   /// **'Recording identity is not verified'**
   String get cdcatScope;
 
+  /// No description provided for @cdcatMetadataUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'Release-track metadata is unverified'**
+  String get cdcatMetadataUnverified;
+
   /// No description provided for @cdcatLicense.
   ///
   /// In en, this message translates to:

@@ -32,6 +32,86 @@ void main() {
     timingTracks: tracks,
     extra: {'selectedSourceId': 'source:1'},
   );
+  test(
+    'replacing a chosen chart clears its old release-track annotation',
+    () async {
+      const candidate = SongCandidate(
+        providerId: 'cdcat',
+        id: '42',
+        title: 'Title',
+        artist: 'Artist',
+      );
+      final first = SongDocument(
+        id: 'cdcat-chart',
+        title: 'Title',
+        artist: 'Artist',
+        body: 'Old chart',
+        selectedRecording: candidate,
+        extra: const {
+          'cdcatReleaseTrackMetadata': {
+            'verification': 'unverified',
+            'trackId': '42',
+          },
+          'userNote': 'keep',
+        },
+      );
+      await repo.saveChosenSong(first);
+      final replacement = first.copyWith(body: 'New chart', extra: const {});
+      final saved = await repo.saveChosenSong(replacement);
+      final reopened = (await repo.getPlayableSong(saved.id))!;
+      expect(reopened.body, 'New chart');
+      expect(reopened.extra.containsKey('cdcatReleaseTrackMetadata'), isFalse);
+      expect(reopened.extra['userNote'], 'keep');
+    },
+  );
+
+  test('fast replacement clears its old release-track annotation', () async {
+    const candidate = SongCandidate(
+      providerId: 'cdcat',
+      id: '42',
+      title: 'Title',
+      artist: 'Artist',
+    );
+    await repo.beginDiscoverySession(
+      candidateIdentity: candidate.identity,
+      generation: 1,
+    );
+    final first = SongDocument(
+      id: 'fast-cdcat-chart',
+      title: 'Title',
+      artist: 'Artist',
+      body: 'Old chart',
+      selectedRecording: candidate,
+      extra: const {
+        'cdcatReleaseTrackMetadata': {
+          'verification': 'unverified',
+          'trackId': '42',
+        },
+        'userNote': 'keep',
+      },
+    );
+    final saved = await repo.saveChosenSongFast(
+      first,
+      candidateIdentity: candidate.identity,
+      discoveryGeneration: 1,
+      existingSongId: null,
+      expectedExistingHash: null,
+    );
+    final prior = (await repo.getPlayableSong(saved.song.id))!;
+    final replacement = first.copyWith(body: 'New chart', extra: const {});
+    final updated = await repo.saveChosenSongFast(
+      replacement,
+      candidateIdentity: candidate.identity,
+      discoveryGeneration: 1,
+      existingSongId: prior.id,
+      existingSnapshot: prior,
+      expectedExistingHash: saved.contentHash,
+    );
+    final reopened = (await repo.getPlayableSong(updated.song.id))!;
+    expect(reopened.body, 'New chart');
+    expect(reopened.extra.containsKey('cdcatReleaseTrackMetadata'), isFalse);
+    expect(reopened.extra['userNote'], 'keep');
+  });
   test('the final playable chart is available before Save commits', () async {
     const selection = SongCandidate(
       providerId: 'provider',

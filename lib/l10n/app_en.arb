@@ -649,6 +649,7 @@
   "sourceAnalysisEstimatedTempo": "Estimated tempo (BPM)",
   "cdcatTrack": "CDCat release track",
   "cdcatScope": "Recording identity is not verified",
+  "cdcatMetadataUnverified": "Release-track metadata is unverified",
   "cdcatLicense": "Metadata: CC BY-SA 4.0 · CDCat contributors",
   "cdcatArtist": "Artist credit",
   "cdcatVocals": "Vocals",

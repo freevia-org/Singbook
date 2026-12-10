@@ -2101,6 +2101,10 @@ class AppLocalizationsBg extends AppLocalizations {
   String get cdcatScope => 'Самоличността на звукозаписа не е проверена';
 
   @override
+  String get cdcatMetadataUnverified =>
+      'Метаданните за записа в изданието не са проверени';
+
+  @override
   String get cdcatLicense => 'Метаданни: CC BY-SA 4.0 · сътрудници на CDCat';
 
   @override
