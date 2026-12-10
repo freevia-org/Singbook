@@ -243,7 +243,7 @@ class OrchestratorProvider implements LyricsProvider {
     }
     if (!doc.hasChords) throw const ProviderException('extraction_failed');
     final attribution =
-        'Open Source Orchestrator — Shaka Lei Kaumaka & the AI ʻohana — ${actual.artist}; unverified chart, review draft status and chord placement; ${actual.url}';
+        'Open Source Orchestrator — Shaka Lei Kaumaka & the AI ʻohana — ${actual.artist}; unverified chart, review draft status and chord placement; project states CC BY-SA 4.0, per-work rights unverified; ${actual.url}';
     final cleanMetadata = <String, dynamic>{};
     for (final key in ['key', 'capo', 'tempo', 'timeSignature', 'tuning']) {
       final value = doc.metadata[key];
