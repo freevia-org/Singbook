@@ -901,6 +901,21 @@
       ],
       "endpoint": "https://ja.chordwiki.org",
       "reason": "Japanese lyrics/chord-sheet candidate reviewed through primary documentation only. Publisher-indexed snapshots advertise roughly 27,000 charts, but the direct homepage reader omitted its dynamic count; current usable/unique size and overlap are unmeasured. Help describes ChordPro with local extensions; guidelines distinguish same-title songs by singer and request lyricist/composer/singer credits. Terms dated 26 June 2023 restrict JASRAC-managed lyrics to licensed website streaming and prohibit download/copy/print; remaining chart/source rights belong to contributors. The terms' API section concerns external YouTube services, not a verified public chart API. No chart bodies, machine extraction requests, credentials, accounts, age-gate interaction or canaries were requested. Defer automated app import/persistence/export pending explicit publisher-supported access and applicable rights, stable identity/attribution, compatible grammar and two independent live extractions plus native/cloud qualification. No source is registered or activated."
+    },
+    {
+      "id": "europeana-search",
+      "name": "Europeana Search API",
+      "firstSeen": "2026-12-10",
+      "lastChecked": "2026-12-10",
+      "status": "deferred",
+      "documentation": [
+        "https://europeana.atlassian.net/wiki/spaces/EF/pages/2385739812",
+        "https://www.europeana.eu/en/how-to-register-for-and-manage-an-api-key",
+        "https://www.europeana.eu/en/rights/europeana-data-sources",
+        "https://www.europeana.eu/en/rights/terms-of-use"
+      ],
+      "endpoint": "https://api.europeana.eu/record/v2/search.json",
+      "reason": "European cultural heritage search candidate for sound and music-related descriptive metadata, not a documented lyrics, chords or timing source. Search records identify cultural objects and contributing institutions; recording identity, creator roles, regional coverage and source-to-song matching require qualification. Europeana states descriptive metadata is published under CC0 and encourages attribution and links to original providers; media, images and scores have separate item-level rights. An account and personal API key are needed for development; production project keys require an application and review. Documentation only: no registration, API requests, extraction canaries, credentials or app qualification. Defer pending project access, two independent live identity and metadata canaries, rights and attribution handling, compatible integration, and native/cloud validation."
     }
   ]
 }
