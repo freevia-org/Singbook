@@ -19,7 +19,7 @@ List<LyricsProvider> _compiled(ProviderTransport transport) => [
   ...createCoreProviders(transport: transport),
   ...createExtraProviders(
     transport: transport,
-  ).where((p) => p.definition.id != 'cdcat'),
+  ).where((p) => !{'cdcat', 'orchestrator'}.contains(p.definition.id)),
 ];
 
 SourceCatalogRuntime _runtime(

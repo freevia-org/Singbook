@@ -26,7 +26,8 @@ List<LyricsProvider> _providers(ProviderTransport transport) => [
     (p) =>
         p.definition.id != 'acousticbrainz' &&
         p.definition.id != 'wikibooksliederbuch' &&
-        p.definition.id != 'cdcat',
+        p.definition.id != 'cdcat' &&
+        p.definition.id != 'orchestrator',
   ),
 ];
 

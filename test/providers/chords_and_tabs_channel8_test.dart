@@ -127,7 +127,8 @@ void main() {
             provider.definition.id != 'openscorelieder' &&
             provider.definition.id != 'acousticbrainz' &&
             provider.definition.id != 'wikibooksliederbuch' &&
-            provider.definition.id != 'cdcat',
+            provider.definition.id != 'cdcat' &&
+            provider.definition.id != 'orchestrator',
       ),
     ];
     final native = providers.whereType<ChordsAndTabsProvider>().single;
@@ -189,7 +190,8 @@ void main() {
             provider.definition.id != 'openscorelieder' &&
             provider.definition.id != 'acousticbrainz' &&
             provider.definition.id != 'wikibooksliederbuch' &&
-            provider.definition.id != 'cdcat',
+            provider.definition.id != 'cdcat' &&
+            provider.definition.id != 'orchestrator',
       ),
     ];
     final catalog = SourceCatalog.parse(channel8File.readAsStringSync());
