@@ -3665,6 +3665,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Estimated tempo (BPM)'**
   String get sourceAnalysisEstimatedTempo;
+
+  /// No description provided for @cdcatTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'CDCat release track'**
+  String get cdcatTrack;
+
+  /// No description provided for @cdcatScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording identity is not verified'**
+  String get cdcatScope;
+
+  /// No description provided for @cdcatLicense.
+  ///
+  /// In en, this message translates to:
+  /// **'Metadata: CC BY-SA 4.0 · CDCat contributors'**
+  String get cdcatLicense;
+
+  /// No description provided for @cdcatArtist.
+  ///
+  /// In en, this message translates to:
+  /// **'Artist credit'**
+  String get cdcatArtist;
+
+  /// No description provided for @cdcatVocals.
+  ///
+  /// In en, this message translates to:
+  /// **'Vocals'**
+  String get cdcatVocals;
+
+  /// No description provided for @cdcatComposer.
+  ///
+  /// In en, this message translates to:
+  /// **'Composer'**
+  String get cdcatComposer;
+
+  /// No description provided for @cdcatLyricist.
+  ///
+  /// In en, this message translates to:
+  /// **'Lyricist'**
+  String get cdcatLyricist;
+
+  /// No description provided for @cdcatArranger.
+  ///
+  /// In en, this message translates to:
+  /// **'Arranger'**
+  String get cdcatArranger;
 }
 
 class _AppLocalizationsDelegate

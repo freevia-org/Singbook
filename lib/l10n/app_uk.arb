@@ -365,5 +365,13 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Орієнтовний темп (BPM)"
+  "sourceAnalysisEstimatedTempo": "Орієнтовний темп (BPM)",
+  "cdcatTrack": "Трек видання в CDCat",
+  "cdcatScope": "Тотожність звукозапису не перевірено",
+  "cdcatLicense": "Метадані: CC BY-SA 4.0 · учасники CDCat",
+  "cdcatArtist": "Виконавець за джерелом",
+  "cdcatVocals": "Вокал",
+  "cdcatComposer": "Композитор",
+  "cdcatLyricist": "Автор тексту",
+  "cdcatArranger": "Аранжувальник"
 }

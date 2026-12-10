@@ -4087,6 +4087,62 @@ class AppControllerAdapter extends VerseUiController {
     }
   }
 
+  ({String id, List<({String role, String name})> credits})? _cdcatInfo(
+    SourceResult source,
+  ) {
+    final candidate = source.candidate;
+    final id = candidate.id;
+    final metadata = candidate.metadata;
+    final cdcat = metadata['cdcat'];
+    final rights = source.extra['rights'];
+    if (candidate.providerId != 'cdcat' ||
+        !RegExp(r'^[1-9][0-9]{0,11}$').hasMatch(id) ||
+        candidate.url != 'https://api.cdcat.net/v1/tracks/$id' ||
+        metadata['identityScope'] != 'releaseTrack' ||
+        cdcat is! Map ||
+        cdcat['trackId'] != id ||
+        rights is! Map ||
+        rights['source'] != 'cdcat' ||
+        rights['sourceId'] != id ||
+        rights['sourceUrl'] != candidate.url ||
+        rights['licenseUrl'] !=
+            'https://creativecommons.org/licenses/by-sa/4.0/' ||
+        rights['license'] != 'CC BY-SA 4.0' ||
+        cdcat['credits'] is! List) {
+      return null;
+    }
+    final raw = cdcat['credits'] as List;
+    if (raw.length > 100) return null;
+    final credits = <({String role, String name})>[];
+    for (final item in raw) {
+      if (item is! Map || item['role'] is! String || item['name'] is! String) {
+        return null;
+      }
+      final role = item['role'] as String;
+      final name = (item['name'] as String).trim();
+      if (!const {
+            'artist',
+            'vocals',
+            'composer',
+            'lyricist',
+            'arranger',
+          }.contains(role) ||
+          name.isEmpty ||
+          name.length > 200 ||
+          name.contains('<') ||
+          name.contains('>') ||
+          RegExp(r'https?://', caseSensitive: false).hasMatch(name) ||
+          RegExp(
+            r'[\x00-\x1f\x7f-\x9f\u200e\u200f\u2028\u2029\u202a-\u202e\u2066-\u2069]',
+          ).hasMatch(name)) {
+        return null;
+      }
+      credits.add((role: role, name: name));
+    }
+    if (credits.isEmpty) return null;
+    return (id: id, credits: List.unmodifiable(credits));
+  }
+
   @override
   SongInfoData? songInfo(String id) {
     final song = app.findSong(id);
@@ -4118,7 +4174,14 @@ class AppControllerAdapter extends VerseUiController {
             providerName: _providerName(source.candidate.providerId),
             attribution: source.attribution ?? '',
             matchReason: source.matchReason,
-            url: source.candidate.url,
+            url:
+                source.candidate.providerId == 'cdcat' &&
+                    _cdcatInfo(source) == null
+                ? null
+                : source.candidate.url,
+            isCdcat: source.candidate.providerId == 'cdcat',
+            cdcatTrackId: _cdcatInfo(source)?.id,
+            cdcatCredits: _cdcatInfo(source)?.credits ?? const [],
           ),
       ],
     );

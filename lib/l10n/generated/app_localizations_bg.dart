@@ -2093,4 +2093,28 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => 'Ориентировъчно темпо (BPM)';
+
+  @override
+  String get cdcatTrack => 'Издание на запис в CDCat';
+
+  @override
+  String get cdcatScope => 'Самоличността на звукозаписа не е проверена';
+
+  @override
+  String get cdcatLicense => 'Метаданни: CC BY-SA 4.0 · сътрудници на CDCat';
+
+  @override
+  String get cdcatArtist => 'Изпълнител според източника';
+
+  @override
+  String get cdcatVocals => 'Вокали';
+
+  @override
+  String get cdcatComposer => 'Композитор';
+
+  @override
+  String get cdcatLyricist => 'Автор на текста';
+
+  @override
+  String get cdcatArranger => 'Аранжор';
 }

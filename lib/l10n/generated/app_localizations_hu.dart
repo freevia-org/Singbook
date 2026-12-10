@@ -2097,4 +2097,28 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => 'Becsült tempó (BPM)';
+
+  @override
+  String get cdcatTrack => 'CDCat release track';
+
+  @override
+  String get cdcatScope => 'Recording identity is not verified';
+
+  @override
+  String get cdcatLicense => 'Metadata: CC BY-SA 4.0 · CDCat contributors';
+
+  @override
+  String get cdcatArtist => 'Artist credit';
+
+  @override
+  String get cdcatVocals => 'Vocals';
+
+  @override
+  String get cdcatComposer => 'Composer';
+
+  @override
+  String get cdcatLyricist => 'Lyricist';
+
+  @override
+  String get cdcatArranger => 'Arranger';
 }

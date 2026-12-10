@@ -251,9 +251,14 @@ class SongInfoSourceData {
     this.attribution = '',
     this.matchReason,
     this.url,
+    this.cdcatTrackId,
+    this.isCdcat = false,
+    this.cdcatCredits = const [],
   });
   final String providerName, attribution;
-  final String? matchReason, url;
+  final String? matchReason, url, cdcatTrackId;
+  final bool isCdcat;
+  final List<({String role, String name})> cdcatCredits;
 }
 
 /// Read-only song details for the information sheet.

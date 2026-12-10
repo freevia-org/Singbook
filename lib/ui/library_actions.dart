@@ -613,15 +613,21 @@ Future<void> showSongInfo(
                 style: Theme.of(context).textTheme.titleSmall,
               ),
             ),
-            for (final source in info.sources)
+            for (final source in info.sources) ...[
               ListTile(
                 dense: true,
                 leading: const Icon(Icons.source_outlined),
                 title: Text(source.providerName),
                 subtitle: Text(
                   [
-                    source.attribution,
-                    if (source.matchReason != null &&
+                    if (source.isCdcat)
+                      'CDCat contributors'
+                    else
+                      source.attribution,
+                    if (source.isCdcat && source.cdcatTrackId != null)
+                      'CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/',
+                    if (!source.isCdcat &&
+                        source.matchReason != null &&
                         source.matchReason!.isNotEmpty)
                       localizedMatchReason(l10n, source.matchReason),
                   ].where((part) => part.isNotEmpty).join(' · '),
@@ -636,6 +642,32 @@ Future<void> showSongInfo(
                         mode: LaunchMode.externalApplication,
                       ),
               ),
+              if (source.cdcatTrackId != null &&
+                  const {
+                    'en',
+                    'bg',
+                    'uk',
+                  }.contains(l10n.localeName.split('_').first)) ...[
+                ListTile(
+                  dense: true,
+                  title: Text('${l10n.cdcatTrack} #${source.cdcatTrackId}'),
+                  subtitle: Text('${l10n.cdcatScope}\n${l10n.cdcatLicense}'),
+                ),
+                for (final credit in source.cdcatCredits)
+                  ListTile(
+                    dense: true,
+                    title: Text(switch (credit.role) {
+                      'artist' => l10n.cdcatArtist,
+                      'vocals' => l10n.cdcatVocals,
+                      'composer' => l10n.cdcatComposer,
+                      'lyricist' => l10n.cdcatLyricist,
+                      'arranger' => l10n.cdcatArranger,
+                      _ => '',
+                    }),
+                    subtitle: Text(credit.name),
+                  ),
+              ],
+            ],
           ],
         ],
       ),

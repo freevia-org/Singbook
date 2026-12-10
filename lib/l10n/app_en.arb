@@ -646,5 +646,13 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Estimated tempo (BPM)"
+  "sourceAnalysisEstimatedTempo": "Estimated tempo (BPM)",
+  "cdcatTrack": "CDCat release track",
+  "cdcatScope": "Recording identity is not verified",
+  "cdcatLicense": "Metadata: CC BY-SA 4.0 · CDCat contributors",
+  "cdcatArtist": "Artist credit",
+  "cdcatVocals": "Vocals",
+  "cdcatComposer": "Composer",
+  "cdcatLyricist": "Lyricist",
+  "cdcatArranger": "Arranger"
 }

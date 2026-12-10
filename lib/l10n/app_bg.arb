@@ -362,5 +362,13 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Ориентировъчно темпо (BPM)"
+  "sourceAnalysisEstimatedTempo": "Ориентировъчно темпо (BPM)",
+  "cdcatTrack": "Издание на запис в CDCat",
+  "cdcatScope": "Самоличността на звукозаписа не е проверена",
+  "cdcatLicense": "Метаданни: CC BY-SA 4.0 · сътрудници на CDCat",
+  "cdcatArtist": "Изпълнител според източника",
+  "cdcatVocals": "Вокали",
+  "cdcatComposer": "Композитор",
+  "cdcatLyricist": "Автор на текста",
+  "cdcatArranger": "Аранжор"
 }
