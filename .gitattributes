@@ -19,3 +19,5 @@ linux/flutter/generated_plugins.cmake text eol=lf
 *.png -text
 *.ttf -text
 *.jar -text
+# The generated NDL asset is verified by exact byte count and SHA-256.
+/assets/ndl/2026-02-02.json -text

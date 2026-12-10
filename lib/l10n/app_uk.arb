@@ -365,5 +365,26 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Орієнтовний темп (BPM)"
+  "sourceAnalysisEstimatedTempo": "Орієнтовний темп (BPM)",
+  "ndlArchiveTitle": "Архів звукозаписів NDL",
+  "ndlArchiveMetadataNotice": "Ця локальна копія містить бібліографічні метадані Національної парламентської бібліотеки Японії, що є суспільним надбанням. Історичні відомості про доступ і авторські права описують архівні записи й не надають чинних прав на доступ або повторне використання.",
+  "ndlArchiveTitleQuery": "Назва звукозапису",
+  "ndlArchiveSearch": "Пошук в архіві",
+  "ndlArchiveLoading": "Пошук в архіві…",
+  "ndlArchiveLoadError": "Не вдалося виконати пошук у локальному архіві.",
+  "ndlArchiveRetry": "Спробувати ще раз",
+  "ndlArchiveQueryTooLong": "Введіть назву завдовжки до 256 символів.",
+  "ndlArchiveNoMatches": "Звукозаписів за запитом не знайдено.",
+  "ndlArchiveResultCount": "{count, plural, one{Показано {count} результат} few{Показано {count} результати} many{Показано {count} результатів} other{Показано {count} результату}}",
+  "ndlArchiveSnapshot": "Локальна копія архіву {snapshotId}",
+  "ndlArchiveDocumentation": "Відкрити документацію NDL",
+  "ndlArchiveContributors": "Учасники",
+  "ndlArchivePublisher": "Видавець",
+  "ndlArchivePublicationDate": "Дата видання",
+  "ndlArchiveProductNumber": "Каталожний номер",
+  "ndlArchiveGenre": "Жанр",
+  "ndlArchiveHistoricalAccess": "Історичні відомості про доступ",
+  "ndlArchiveHistoricalCopyright": "Історичні відомості про авторські права",
+  "ndlArchiveOpenItem": "Відкрити запис {pid} у NDL",
+  "ndlArchiveLinkError": "Не вдалося відкрити посилання NDL."
 }

@@ -909,5 +909,26 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "推定テンポ (BPM)"
+  "sourceAnalysisEstimatedTempo": "推定テンポ (BPM)",
+  "ndlArchiveTitle": "国立国会図書館の歴史的音源",
+  "ndlArchiveMetadataNotice": "このスナップショットは、国立国会図書館が公開したパブリックドメインの書誌メタデータを収録しています。公開範囲と著作権に関する表示は当時の記載であり、現在のアクセスや再利用を許諾するものではありません。",
+  "ndlArchiveTitleQuery": "音源のタイトル",
+  "ndlArchiveSearch": "アーカイブを検索",
+  "ndlArchiveLoading": "アーカイブを検索中",
+  "ndlArchiveLoadError": "端末内のアーカイブを検索できませんでした。",
+  "ndlArchiveRetry": "再試行",
+  "ndlArchiveQueryTooLong": "タイトルは256文字以内で入力してください。",
+  "ndlArchiveNoMatches": "一致する音源が見つかりませんでした。",
+  "ndlArchiveResultCount": "{count} 件の検索結果を表示",
+  "ndlArchiveSnapshot": "アーカイブのスナップショット {snapshotId}",
+  "ndlArchiveDocumentation": "国立国会図書館のデータセット解説を開く",
+  "ndlArchiveContributors": "著者・演奏者など",
+  "ndlArchivePublisher": "出版者",
+  "ndlArchivePublicationDate": "出版日",
+  "ndlArchiveProductNumber": "商品番号",
+  "ndlArchiveGenre": "ジャンル",
+  "ndlArchiveHistoricalAccess": "当時の公開範囲",
+  "ndlArchiveHistoricalCopyright": "当時の著作権区分",
+  "ndlArchiveOpenItem": "国立国会図書館で資料 {pid} を開く",
+  "ndlArchiveLinkError": "国立国会図書館へのリンクを開けませんでした。"
 }

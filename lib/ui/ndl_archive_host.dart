@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -9,9 +11,11 @@ import 'ndl_archive_browser_screen.dart';
 
 /// Route-local host for a trusted, bundled JSON projection of the archive.
 ///
-/// [loadLocalBytes] must enforce its supplied byte cap while reading. The host
-/// calls it only after an explicit title search and verifies the returned bytes
-/// in a worker isolate on native Flutter targets.
+/// [loadLocalBytes] must enforce its supplied byte cap while reading, or load
+/// only a fixed packaged asset whose size is verified before packaging. The
+/// host checks the returned length and verifies its hash in a native worker
+/// isolate after an explicit title search. Flutter's packaged-asset API reads
+/// the complete resource before its runtime length check.
 class NdlArchiveHost extends StatefulWidget {
   const NdlArchiveHost({
     super.key,
@@ -31,11 +35,10 @@ class NdlArchiveHost extends StatefulWidget {
 }
 
 class _NdlArchiveHostState extends State<NdlArchiveHost> {
-  final _searchSlot = _SearchSlot();
   late _IsolateTitleBrowser _browser = _createBrowser();
 
   _IsolateTitleBrowser _createBrowser() =>
-      _IsolateTitleBrowser(widget.manifest, widget.loadLocalBytes, _searchSlot);
+      _IsolateTitleBrowser(widget.manifest, widget.loadLocalBytes);
 
   @override
   void didUpdateWidget(covariant NdlArchiveHost oldWidget) {
@@ -61,10 +64,30 @@ class _NdlArchiveHostState extends State<NdlArchiveHost> {
   );
 }
 
-// A retired browser can still be reading or running a bounded query. Keep
-// its slot occupied until that work finishes, even after a host update.
-class _SearchSlot {
-  Future<void>? active;
+// Archive routes share the native worker budget through the app UI isolate.
+// Closing a route cannot interrupt a dispatched read or worker.
+final _archiveSearchQueue = _ArchiveSearchQueue();
+
+class _ArchiveSearchQueue {
+  Future<void>? _tail;
+
+  Future<List<NdlHistoricalItem>> run({
+    required bool Function() isCurrent,
+    required Future<List<NdlHistoricalItem>> Function() search,
+  }) async {
+    final previous = _tail;
+    final finished = Completer<void>();
+    _tail = finished.future;
+    try {
+      if (previous != null) await previous;
+      if (!isCurrent()) return const [];
+      final items = await search();
+      return isCurrent() ? items : const [];
+    } finally {
+      if (identical(_tail, finished.future)) _tail = null;
+      finished.complete();
+    }
+  }
 }
 
 typedef _TitleSearch = ({
@@ -81,11 +104,10 @@ List<NdlHistoricalItem> _verifyAndSearch(_TitleSearch request) =>
     ).searchTitle(request.title, limit: request.limit);
 
 class _IsolateTitleBrowser implements NdlArchiveTitleBrowser {
-  _IsolateTitleBrowser(this._manifest, this._loadBounded, this._searchSlot);
+  _IsolateTitleBrowser(this._manifest, this._loadBounded);
 
   final NdlProjectedSnapshotManifest _manifest;
   final Future<Uint8List> Function(int maxBytes) _loadBounded;
-  final _SearchSlot _searchSlot;
   var _generation = 0;
   var _disposed = false;
 
@@ -115,21 +137,10 @@ class _IsolateTitleBrowser implements NdlArchiveTitleBrowser {
     }
 
     final generation = ++_generation;
-    final active = _searchSlot.active;
-    if (active != null) await active;
-    if (!_isCurrent(generation)) return const [];
-
-    final search = _search(title, limit, generation);
-    // Waiting requests need only wait for the worker slot. The original
-    // request still receives its result or failure.
-    final completion = search.then<void>((_) {}, onError: (Object _) {});
-    _searchSlot.active = completion;
-    try {
-      final items = await search;
-      return _isCurrent(generation) ? items : const [];
-    } finally {
-      if (identical(_searchSlot.active, completion)) _searchSlot.active = null;
-    }
+    return _archiveSearchQueue.run(
+      isCurrent: () => _isCurrent(generation),
+      search: () => _search(title, limit, generation),
+    );
   }
 
   Future<List<NdlHistoricalItem>> _search(

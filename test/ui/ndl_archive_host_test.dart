@@ -163,7 +163,7 @@ void main() {
     },
   );
 
-  testWidgets('closing the route discards an outstanding local read', (
+  testWidgets('reopened routes wait for a retired read and skip retired work', (
     tester,
   ) async {
     final pending = Completer<Uint8List>();
@@ -171,7 +171,7 @@ void main() {
     await tester.pumpWidget(
       _app((_) {
         loads++;
-        return pending.future;
+        return loads == 1 ? pending.future : Future.value(_snapshot);
       }, (_) => fail('Unexpected external link')),
     );
     await _open(tester);
@@ -181,15 +181,28 @@ void main() {
 
     await tester.pageBack();
     await tester.pumpAndSettle();
-    pending.complete(_snapshot);
-    await tester.pumpAndSettle();
-    expect(tester.takeException(), isNull);
     expect(find.text('Open archive'), findsOneWidget);
 
     await _open(tester);
     expect(find.text(_labels.title), findsOneWidget);
     expect(find.text('架空曲'), findsNothing);
     expect(loads, 1);
+    await tester.enterText(find.byType(TextField), 'retired query');
+    await _submit(tester);
+    expect(loads, 1);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await _open(tester);
+    await tester.enterText(find.byType(TextField), '架空曲');
+    await _submit(tester);
+    expect(loads, 1);
+
+    pending.completeError(StateError('Failure from the closed archive route'));
+    await _waitFor(tester, find.text(_labels.resultCount(1)));
+    expect(loads, 2);
+    expect(find.text(_labels.loadError), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('replaced loaders share one slot and skip superseded requests', (

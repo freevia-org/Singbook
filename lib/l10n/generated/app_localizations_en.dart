@@ -2073,4 +2073,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => 'Estimated tempo (BPM)';
+
+  @override
+  String get ndlArchiveTitle => 'NDL recording archive';
+
+  @override
+  String get ndlArchiveMetadataNotice =>
+      'This snapshot contains public-domain bibliographic metadata from the National Diet Library of Japan. Historical access and copyright statements describe the archived records and grant no current access or reuse rights.';
+
+  @override
+  String get ndlArchiveTitleQuery => 'Recording title';
+
+  @override
+  String get ndlArchiveSearch => 'Search archive';
+
+  @override
+  String get ndlArchiveLoading => 'Searching archive';
+
+  @override
+  String get ndlArchiveLoadError => 'Could not search the local archive.';
+
+  @override
+  String get ndlArchiveRetry => 'Retry';
+
+  @override
+  String get ndlArchiveQueryTooLong =>
+      'Enter a title of 256 characters or fewer.';
+
+  @override
+  String get ndlArchiveNoMatches => 'No matching recordings.';
+
+  @override
+  String ndlArchiveResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count results shown',
+      one: '1 result shown',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ndlArchiveSnapshot(String snapshotId) {
+    return 'Archive snapshot $snapshotId';
+  }
+
+  @override
+  String get ndlArchiveDocumentation => 'Open NDL dataset documentation';
+
+  @override
+  String get ndlArchiveContributors => 'Contributors';
+
+  @override
+  String get ndlArchivePublisher => 'Publisher';
+
+  @override
+  String get ndlArchivePublicationDate => 'Publication date';
+
+  @override
+  String get ndlArchiveProductNumber => 'Product number';
+
+  @override
+  String get ndlArchiveGenre => 'Genre';
+
+  @override
+  String get ndlArchiveHistoricalAccess => 'Historical access statement';
+
+  @override
+  String get ndlArchiveHistoricalCopyright => 'Historical copyright statement';
+
+  @override
+  String ndlArchiveOpenItem(String pid) {
+    return 'Open NDL record $pid';
+  }
+
+  @override
+  String get ndlArchiveLinkError => 'Could not open the NDL link.';
 }
