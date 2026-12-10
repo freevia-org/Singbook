@@ -54,6 +54,16 @@ bool _sameJsonValue(Object? a, Object? b) {
   };
 }
 
+bool _hasRepairedTiming(SongDocument song) {
+  bool wasRepaired(TimingTrack track) =>
+      track.status == TimingStatus.invalid &&
+      track.extra['parseError'] ==
+          'Timing cues are outside the supported bounds.';
+
+  return song.timingTracks.any(wasRepaired) ||
+      song.sources.any((source) => source.timingTracks.any(wasRepaired));
+}
+
 enum _Act { none, adopt, forget, pull, push, resolve, deleteLocal, deleteCloud }
 
 class _Item {
@@ -1474,6 +1484,11 @@ class GoogleDriveSyncService {
         _sameJsonValue(document.toJson(), localDocument.toJson())) {
       // ChordPro expands supported representations of the CDCat envelope.
       // Compare the entire song, including linked sources and their evidence.
+      // Repairing invalid timing can make different raw cue lists look equal.
+      // Keep both originals while the ambiguous item needs attention.
+      if (_hasRepairedTiming(document)) {
+        throw const SyncException('invalid_remote_data');
+      }
       rememberEquivalent();
       return;
     }

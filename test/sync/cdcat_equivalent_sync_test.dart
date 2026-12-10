@@ -205,6 +205,80 @@ void main() {
     );
   }
 
+  for (final sourceTiming in [false, true]) {
+    test(
+      'different invalid ${sourceTiming ? 'source' : 'chart'} cues stay unresolved',
+      () async {
+        final cloud = MemoryCloud();
+        final device = await Device.create(cloud);
+        addTearDown(device.close);
+        final codec = ChordProCodec();
+        final envelope = _envelope();
+        final timestamp = DateTime.utc(2026, 12, 10);
+
+        SongDocument chart(int startUs, Map<String, Object> metadata) {
+          final track = TimingTrack(
+            id: 'timing',
+            sourceDocumentId: 'chart',
+            sourceLyrics: 'A lyric',
+            format: 'lrc',
+            status: TimingStatus.usable,
+            cues: [
+              TimingCue(
+                id: 'cue',
+                occurrenceId: 'line:0',
+                text: 'A lyric',
+                startUs: startUs,
+              ),
+            ],
+          );
+          return SongDocument(
+            id: _id,
+            title: _candidate.title,
+            artist: _candidate.artist,
+            body: '[C]A lyric',
+            createdAt: timestamp,
+            updatedAt: timestamp,
+            selectedRecording: _candidate,
+            timingTracks: sourceTiming ? [] : [track],
+            sources: sourceTiming
+                ? [
+                    _evidence('local evidence').copyWith(timingTracks: [track]),
+                  ]
+                : [],
+            extra: {_key: metadata},
+          );
+        }
+
+        final local = chart(-1, envelope);
+        final localWire = codec.encode(local);
+        final remoteWire = codec.encode(
+          chart(-2, CdcatReleaseTrackMetadata.compressEnvelope(envelope)!),
+        );
+        expect(localWire, isNot(remoteWire));
+        expect(
+          codec.decode(localWire).toJson(),
+          codec.decode(remoteWire).toJson(),
+        );
+        await device.repo.saveSong(local);
+        cloud.put(_file, remoteWire);
+        cloud.resetCounters();
+
+        final report = await device.sync.sync();
+        expect(report.skipCodes, ['invalid_remote_data']);
+        expect(report.conflicts, 0);
+        expect(report.downloaded, 0);
+        expect(cloud.writes, 0);
+        expect(cloud.body(_file), remoteWire);
+        expect((await device.repo.getSongRaw(_id))!.document, localWire);
+        expect(
+          await device.repo.loadSyncBaselines(syncHash('person-a')),
+          isEmpty,
+        );
+      },
+    );
+  }
+
   test(
     'staging evidence during the download leaves the old baseline absent',
     () async {
