@@ -1428,7 +1428,10 @@ class GoogleDriveSyncService {
           ? _codec.encode(document)
           : jsonEncode((document as SetlistDocument).toJson()),
     );
-    if (normalized == it.local) {
+    final normalizedMatches = normalized == it.local;
+    final repairedTiming =
+        document is SongDocument && _hasRepairedTiming(document);
+    if (normalizedMatches && !repairedTiming) {
       // Same content, only spelled differently: nothing to merge.
       run.put(
         SyncBaseline(
@@ -1464,6 +1467,11 @@ class GoogleDriveSyncService {
       rememberEquivalent();
       return;
     }
+    if (normalizedMatches && repairedTiming) {
+      // The normalized hash matches only after the codec dropped timing cues.
+      // Exact wire equality was checked above, so keep both versions.
+      throw const SyncException('invalid_remote_data');
+    }
     final Object localDocument;
     try {
       localDocument = it.kind == 'song'
@@ -1486,7 +1494,7 @@ class GoogleDriveSyncService {
       // Compare the entire song, including linked sources and their evidence.
       // Repairing invalid timing can make different raw cue lists look equal.
       // Keep both originals while the ambiguous item needs attention.
-      if (_hasRepairedTiming(document)) {
+      if (repairedTiming) {
         throw const SyncException('invalid_remote_data');
       }
       rememberEquivalent();
