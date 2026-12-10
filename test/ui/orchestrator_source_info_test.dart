@@ -133,8 +133,9 @@ void main() {
     expect(find.textContaining('Test Artist;'), findsOneWidget);
     expect(
       find.textContaining('raw.githubusercontent.com/ShakaLei/'),
-      findsOneWidget,
+      findsNothing,
     );
+    expect(find.byIcon(Icons.open_in_new_rounded), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
