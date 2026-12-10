@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:isolate';
 import '../domain/acousticbrainz_analysis.dart';
 import '../providers/core/recording_context.dart';
 import '../providers/core/diagnostics.dart';
@@ -33,6 +34,9 @@ typedef AppAppearance = ({
   AppThemeMode themeMode,
   String? languageCode,
 });
+
+Future<Uint8List> _composeCreditsOffThread(SongDocument song) =>
+    Isolate.run(() => composeOrchestratorCreditsZip(song));
 
 typedef _ReaderTimingInput = ({
   String sourceLyrics,
@@ -213,6 +217,7 @@ class AppControllerAdapter extends VerseUiController {
     this.onSignOut,
     this.onSavePlayerPreferences,
     this.catalogProjector,
+    this.creditsZipWorker,
   }) {
     _observedSearchCatalogId = app.searchCatalogId;
     _observedSourceCatalogRevision =
@@ -226,6 +231,9 @@ class AppControllerAdapter extends VerseUiController {
   final Map<PreparedCreditsShare, ({Uint8List bytes, String title})>
   _preparedCredits = Map.identity();
   int _creditsPreparationEpoch = 0;
+  bool _creditsPreparationBusy = false;
+  @visibleForTesting
+  final Future<Uint8List> Function(SongDocument song)? creditsZipWorker;
   final Future<void> Function(SongDocument song)? onShareSongPdf;
   final Future<void> Function(SongDocument song)? onCopySong;
   final Future<void> Function(SongDocument song)? onPrintSong;
@@ -3416,7 +3424,12 @@ class AppControllerAdapter extends VerseUiController {
 
   @override
   Future<PreparedCreditsShare?> prepareSongWithCredits(String id) async {
-    if (_disposed || onSharePreparedCredits == null) return null;
+    // One admitted preparation includes both hydration and compression. Do not
+    // queue further large snapshots while an earlier operation is still live.
+    if (_disposed || onSharePreparedCredits == null || _creditsPreparationBusy) {
+      return null;
+    }
+    _creditsPreparationBusy = true;
     final epoch = ++_creditsPreparationEpoch;
     _preparedCredits.clear();
     try {
@@ -3426,7 +3439,8 @@ class AppControllerAdapter extends VerseUiController {
         postNotice(UiNotice.creditsUnavailable);
         return null;
       }
-      final bytes = composeOrchestratorCreditsZip(song);
+      final bytes = await (creditsZipWorker ?? _composeCreditsOffThread)(song);
+      if (_disposed || epoch != _creditsPreparationEpoch) return null;
       final token = PreparedCreditsShare();
       _preparedCredits[token] = (bytes: bytes, title: song.title);
       return token;
@@ -3442,6 +3456,8 @@ class AppControllerAdapter extends VerseUiController {
       if (!_disposed && epoch == _creditsPreparationEpoch) {
         postNotice(UiNotice.exportFailed);
       }
+    } finally {
+      _creditsPreparationBusy = false;
     }
     return null;
   }
