@@ -931,6 +931,21 @@
       ],
       "endpoint": "https://jam-jam.org/developers/",
       "reason": "Updates the existing Jam Jam assessment in docs/source-discovery-review-20261027.md. The developer guide describes scoped conversion of supplied files, text or URLs, personal songbook access, and songs on a specified public profile; it does not establish a globally searchable lyrics or chords catalog or permission to reuse public songs. A free account and API key are required for these account and conversion features; the formats endpoint is public. Free usage is quota-limited and shared with the account, with some features requiring Premium; exact allowances and intended commercial integration terms need confirmation. The privacy policy distinguishes conversion input deletion and up-to-24-hour result availability from queued audio retention and longer-lived audio-analysis results; optional online searches may transmit song information and short lyric excerpts to external services. Whether API flows can disable those searches needs confirmation. Terms place content rights responsibility on users; public access alone does not grant redistribution rights. Defer as a catalog source; assess any user-initiated conversion or personal notebook integration separately, including informed consent, credentials, quotas, privacy, rights, identity and two independent rights-cleared canaries. Documentation only: no API requests, song content, uploads, signup, credentials or canaries. No source registered or activated."
+    },
+    {
+      "id": "national-jukebox",
+      "name": "Library of Congress National Jukebox",
+      "firstSeen": "2026-12-10",
+      "lastChecked": "2026-12-10",
+      "status": "deferred",
+      "documentation": [
+        "https://data.labs.loc.gov/jukebox/",
+        "https://data.labs.loc.gov/jukebox/README.html",
+        "https://www.loc.gov/apis/json-and-yaml/",
+        "https://www.loc.gov/apis/json-and-yaml/working-within-limits/"
+      ],
+      "endpoint": "https://www.loc.gov/collections/national-jukebox/",
+      "reason": "Metadata-only historical recording candidate. The LC Labs package describes 5,882 1900–1922 recording records drawn from a scoped 2022 extraction, not the entire or current National Jukebox; titles, contributors, dates, matrix, take and catalog numbers are recording-level information and contributor roles must not be conflated with composers, performances or independent recordings. The publisher assumes recordings within this limited dataset public domain in the United States; composition, image, other jurisdiction and wider collection rights remain separate. The documented loc.gov JSON/YAML API requires no key or authentication and states a 20 requests/minute limit that may decrease, with blocking or CAPTCHA under load; this is distinct from the Congress.gov API. On 2026-12-10 at 02:35:44 UTC, one local metadata search returned HTTP 403 text/html; the cause is unknown, no retry or further search or detail request was made, and no credentials, audio or images were requested. No live extraction, item identity, overlap or cloud reachability has been qualified. Defer pending restored documented access, metadata-use and attribution review, correct recording/take identity and contributor roles, compatible app boundaries and two independent live search/detail canaries. No source registered or activated."
     }
   ]
 }
