@@ -56,6 +56,10 @@ void main() {
     expect(song.accessRestriction, 'インターネット公開');
     expect(song.copyrightStatus, '保護期間満了');
     expect(song.archivePage, Uri.https('dl.ndl.go.jp', '/pid/8266886'));
+
+    final peace = dataset.searchTitle('怎様実現平和 1', limit: 1).single;
+    expect(peace.pid, 'info:ndljp/pid/1316680');
+    expect(peace.title, '怎様実現平和　１');
   });
 
   test('wrong requested cap fails before the bundle is read', () async {

@@ -56,6 +56,7 @@ class NdlHistoricalDataset {
   static final _pid = RegExp(r'^info:ndljp/pid/[1-9][0-9]{0,15}$');
   static final _invalidField = RegExp(r'[\x00-\x1f\x7f-\x9f\ufeff]');
   static final _searchWhitespace = RegExp(r'[\s\u3000]+');
+  static final _fullwidthAscii = RegExp(r'[\uFF01-\uFF5E]');
 
   final Map<String, NdlHistoricalItem> _items;
 
@@ -116,9 +117,10 @@ class NdlHistoricalDataset {
 
   NdlHistoricalItem? lookupPid(String pid) => _items[pid];
 
-  /// Literal title discovery with case and whitespace normalization on each
-  /// title variant. Exact variant matches precede substring matches, each
-  /// group in source order. Each archive item appears at most once.
+  /// Literal title discovery with case, whitespace, and fullwidth ASCII
+  /// normalization on each title variant. Exact variant matches precede
+  /// substring matches, each group in source order. Each archive item appears
+  /// at most once.
   List<NdlHistoricalItem> searchTitle(String title, {int limit = maxResults}) {
     if (title.length > 256 || limit <= 0) return const [];
     final query = _searchKey(title);
@@ -142,6 +144,12 @@ class NdlHistoricalDataset {
 
   static String? _nonempty(String value) => value.trim().isEmpty ? null : value;
 
-  static String _searchKey(String value) =>
-      value.toLowerCase().replaceAll(_searchWhitespace, ' ').trim();
+  static String _searchKey(String value) => value
+      .replaceAllMapped(
+        _fullwidthAscii,
+        (match) => String.fromCharCode(match[0]!.codeUnitAt(0) - 0xFEE0),
+      )
+      .toLowerCase()
+      .replaceAll(_searchWhitespace, ' ')
+      .trim();
 }

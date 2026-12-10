@@ -115,7 +115,9 @@ def main(pin: Snapshot = PIN) -> None:
                 raw_tsv = source.read(pin.tsv_bytes + 1)
         projection = build_snapshot(raw_tsv, pin)
         if args.check:
-            if output_path.read_bytes() != projection:
+            with output_path.open("rb") as existing:
+                matches = existing.read(len(projection) + 1) == projection
+            if not matches:
                 raise ValueError("Existing JSON differs from the verified projection")
         elif output_path is None:
             sys.stdout.buffer.write(projection)

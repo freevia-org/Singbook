@@ -86,6 +86,22 @@ void main() {
     expect(dataset.searchTitle('架空曲 星の架空曲'), isEmpty);
   });
 
+  test('folds fullwidth ASCII within individual title variants', () {
+    const rawTitle = '前奏　ＡｂＣ－１２|| Finale 3！';
+    final dataset = _dataset([
+      _first.replaceFirst('星の架空曲', '序曲 前奏 ABC-12'),
+      _second.replaceFirst('星の架空曲', rawTitle),
+    ]);
+    final match = dataset.searchTitle('前奏 abc-12', limit: 1).single;
+    expect(match.pid, 'info:ndljp/pid/1002');
+    expect(match.title, rawTitle);
+    expect(dataset.searchTitle('ＦＩＮＡＬＥ　３!').single, same(match));
+    expect(dataset.searchTitle('１２||Ｆｉｎａｌｅ'), isEmpty);
+    expect(dataset.searchTitle('１２｜｜Ｆｉｎａｌｅ'), isEmpty);
+    expect(dataset.searchTitle('Ａ' * 257), isEmpty);
+    expect(dataset.searchTitle('ＦＩＮＡＬＥ', limit: 0), isEmpty);
+  });
+
   test('rejects invalid encoding, headers, rows and repeated PIDs', () {
     expect(
       () => NdlHistoricalDataset.fromTsv(Uint8List.fromList([0xff])),
