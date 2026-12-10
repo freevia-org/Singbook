@@ -916,6 +916,21 @@
       ],
       "endpoint": "https://api.europeana.eu/record/v2/search.json",
       "reason": "European cultural heritage search candidate for sound and music-related descriptive metadata, not a documented lyrics, chords or timing source. Search records identify cultural objects and contributing institutions; recording identity, creator roles, regional coverage and source-to-song matching require qualification. Europeana states descriptive metadata is published under CC0 and encourages attribution and links to original providers; media, images and scores have separate item-level rights. An account and personal API key are needed for development; production project keys require an application and review. Documentation only: no registration, API requests, extraction canaries, credentials or app qualification. Defer pending project access, two independent live identity and metadata canaries, rights and attribution handling, compatible integration, and native/cloud validation."
+    },
+    {
+      "id": "ndl-search-historical-recordings",
+      "name": "National Diet Library Search / Historical Recordings",
+      "firstSeen": "2026-12-10",
+      "lastChecked": "2026-12-10",
+      "status": "deferred",
+      "documentation": [
+        "https://ndlsearch.ndl.go.jp/en/help/api/",
+        "https://ndlsearch.ndl.go.jp/help/api/specifications",
+        "https://ndlsearch.ndl.go.jp/help/api/provider",
+        "https://www.ndl.go.jp/en/dlib/standards/opendataset"
+      ],
+      "endpoint": "https://ndlsearch.ndl.go.jp/api/sru",
+      "reason": "Japanese historical recording-reference metadata candidate. NDL documents SRU XML and OpenSearch RSS; official request examples do not show an API key. Its Historical Recordings dataset lists title, lyricist, composer, performer, label, release date, product number, genre and digital persistent ID, but the collection also includes non-music recordings. NDL describes that downloadable dataset as public domain; this does not establish a license for all API providers or referenced media. Commercial users generally must apply except for licensed provider metadata, and the thumbnail API has separate requirements; attribution and access conditions apply. Provider-specific licensed coverage, API fields, release and recording identity and item rights remain unverified. Documentation only: no API requests, registration, extraction canaries, or app qualification. Defer pending applicable access, two independent live identity and metadata canaries, attribution and rights handling, compatible integration, and native/cloud validation."
     }
   ]
 }
