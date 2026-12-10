@@ -50,6 +50,12 @@ Future<SourceResult> findMatchingSource(
   int maxAttempts = 3,
 }) async {
   cancel?.throwIfCancelled();
+  // Composition-only Open Opus and recording providers never cross-match.
+  // Check provider identity rather than mutable candidate scope.
+  if (provider.definition.id == 'openopus' ||
+      selection.providerId == 'openopus') {
+    throw const ProviderException('identity_mismatch');
+  }
   bool arrangementMatches(SongCandidate candidate) =>
       sameArrangement(selection, candidate, provider) ||
       (allowContextualArrangements &&

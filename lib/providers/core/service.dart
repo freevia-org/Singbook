@@ -179,6 +179,8 @@ class SourceDiscoveryService {
         .where(
           (p) =>
               p.definition.configured &&
+              p.definition.id != 'openopus' &&
+              selection.providerId != 'openopus' &&
               (enabledIds?.contains(p.definition.id) ??
                   p.definition.enabledByDefault),
         )
@@ -2095,4 +2097,3 @@ class SourceDiscoveryService {
     }
   }
 }
-
