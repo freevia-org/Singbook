@@ -191,6 +191,15 @@ void main() {
       expect(result.attribution, contains('Shaka Lei Kaumaka & the AI ʻohana'));
       expect(result.attribution, contains('Test Artist'));
       expect(
+        result.attribution,
+        contains('project states CC BY-SA 4.0, per-work rights unverified'),
+      );
+      expect(
+        result.attribution,
+        contains('review draft status and chord placement'),
+      );
+      expect(result.attribution, contains(result.candidate.url));
+      expect(
         result.extra['orchestrator']['artistNote'],
         'Guide draft; ask the maker.',
       );
@@ -220,6 +229,17 @@ void main() {
         );
         final loaded = (await repo.listSongs()).single;
         final portable = ChordProCodec().decode(ChordProCodec().encode(loaded));
+        for (final source in [loaded.sources.single, portable.sources.single]) {
+          expect(
+            source.attribution,
+            contains('project states CC BY-SA 4.0, per-work rights unverified'),
+          );
+          expect(
+            source.attribution,
+            contains('Shaka Lei Kaumaka & the AI ʻohana'),
+          );
+          expect(source.attribution, contains('Test Artist'));
+        }
         expect(portable.sources.single.toJson(), result.toJson());
       } finally {
         await repo.close();
