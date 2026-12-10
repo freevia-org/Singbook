@@ -901,6 +901,21 @@
       ],
       "endpoint": "https://ja.chordwiki.org",
       "reason": "Japanese lyrics/chord-sheet candidate reviewed through primary documentation only. Publisher-indexed snapshots advertise roughly 27,000 charts, but the direct homepage reader omitted its dynamic count; current usable/unique size and overlap are unmeasured. Help describes ChordPro with local extensions; guidelines distinguish same-title songs by singer and request lyricist/composer/singer credits. Terms dated 26 June 2023 restrict JASRAC-managed lyrics to licensed website streaming and prohibit download/copy/print; remaining chart/source rights belong to contributors. The terms' API section concerns external YouTube services, not a verified public chart API. No chart bodies, machine extraction requests, credentials, accounts, age-gate interaction or canaries were requested. Defer automated app import/persistence/export pending explicit publisher-supported access and applicable rights, stable identity/attribution, compatible grammar and two independent live extractions plus native/cloud qualification. No source is registered or activated."
+    },
+    {
+      "id": "openopus",
+      "name": "Open Opus classical work metadata",
+      "firstSeen": "2026-12-10",
+      "lastChecked": "2026-12-10",
+      "status": "deferred",
+      "documentation": [
+        "https://openopus.org/",
+        "https://github.com/openopus-org/openopus_api/blob/master/USAGE.md",
+        "https://github.com/openopus-org/openopus_api/blob/master/STYLE.md",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "endpoint": "https://api.openopus.org",
+      "reason": "Publisher documents a free anonymous API requiring no registration and links its metadata to CC0; project code has a separate GPL license. This is a classical composer/work catalog, not a lyrics, album-art or recording source: publisher explicitly says recordings are not included and its style guide groups some arrangements/editions as works. Composer portraits and third-party media rights are not established and must be excluded until separately verified. On 2026-12-10 UTC four identified local direct-work GETs returned HTTP200 JSON without retries, split between initial work-field and separate composer-identity checks: work15076 was Fantasy in C major op.17 by Robert Schumann, composer ID129; work16406 was Symphony no.5 in C minor op.67 by Ludwig van Beethoven, composer ID145. Both reported API success true, genre and work IDs; status must be checked inside JSON since docs say errors can use HTTP200. No portraits, lyrics, audio, authentication, bulk download or source documents were retained. These are HTTP field and identity observations, not two native provider/search/persistence canaries, recording identity, independent musical accuracy or coverage/overlap proof. Numerical quota, error/retry behavior, optional attribution and cloud reachability remain unverified. Defer pending bounded work-level native search/resolve, explicit composer-role and edition semantics, exact IDs, provenance, source-level attribution, persistence/export and independent device/cloud qualification. Do not copy GPL code or infer performer, recording, lyrics, art or playback timing. No registration or source activation."
     }
   ]
 }
