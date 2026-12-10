@@ -137,16 +137,24 @@ class SourceDiscoveryService {
     CancellationToken? cancel,
   }) async {
     cancel?.throwIfCancelled();
+    // Composition works use the controller's bound, read-only work path.
+    // Generic song catalog search must not expose them, including when a
+    // failed catalog bootstrap leaves the compiled fallback roster visible.
+    if (providerId == 'openopus') {
+      throw const ProviderException('not_configured');
+    }
     final matches = providers.where((p) => p.definition.id == providerId);
     if (matches.isEmpty) throw const ProviderException('not_configured');
     final rows = await matches.single.search(query, cancel: cancel);
     cancel?.throwIfCancelled();
-    return rows;
+    return rows.any((row) => row.providerId == 'openopus')
+        ? rows.where((row) => row.providerId != 'openopus').toList()
+        : rows;
   }
 
   /// Queries each eligible catalog once while retaining the preferred catalog's
-  /// identities and rank. Exact provider search remains available to adapters
-  /// and maintenance probes, and test overrides participate through [search].
+  /// identities and rank. Composition-only Open Opus is excluded and uses its
+  /// dedicated controller path. Test overrides participate through [search].
   Future<List<SongCandidate>> searchAcrossCatalogs(
     String query, {
     required String primaryProviderId,
@@ -157,7 +165,7 @@ class SourceDiscoveryService {
     void Function(String providerId, String state, String? code)? onStatus,
   }) => searchCatalogsTogether(
     query,
-    definitions: definitions,
+    definitions: definitions.where((d) => d.id != 'openopus').toList(),
     primaryProviderId: primaryProviderId,
     enabledIds: enabledIds,
     search: (id, token) => search(query, providerId: id, cancel: token),

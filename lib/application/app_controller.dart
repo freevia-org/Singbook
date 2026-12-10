@@ -687,12 +687,23 @@ class AppController extends ChangeNotifier {
   /// Authoritative lookup straight from the database.
   Future<SongDocument?> loadSong(String id) => repository.getSong(id);
 
-  bool providerEnabled(String id) => !providers.any((p) => p.id == id)
-      ? false
-      : (settings['providers'] is Map &&
-            (settings['providers'] as Map)[id] is bool)
-      ? (settings['providers'] as Map)[id] as bool
-      : providers.firstWhere((p) => p.id == id).enabledByDefault;
+  bool providerEnabled(String id) {
+    final catalogClient = discovery.catalogClient;
+    // A failed catalog bootstrap exposes the compiled fallback roster. A stale
+    // preference must not enable an experimental work provider on that path.
+    // Production also remains closed before its catalog client is installed.
+    if (id == 'openopus' &&
+        (catalogClient != null && catalogClient.runtime.catalog == null ||
+            catalogClient == null && _ownedTransport != null)) {
+      return false;
+    }
+    return !providers.any((p) => p.id == id)
+        ? false
+        : (settings['providers'] is Map &&
+              (settings['providers'] as Map)[id] is bool)
+        ? (settings['providers'] as Map)[id] as bool
+        : providers.firstWhere((p) => p.id == id).enabledByDefault;
+  }
 
   final Map<
     OpenOpusWorkChoice,
