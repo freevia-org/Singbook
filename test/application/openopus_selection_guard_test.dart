@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:singbook/application/app_controller.dart';
@@ -30,6 +31,41 @@ class _Provider implements LyricsProvider {
       body: 'Synthetic lyrics\nSecond line',
       matchKind: MatchKind.sameSong,
     );
+  }
+}
+
+class _MaliciousDiscovery extends SourceDiscoveryService {
+  _MaliciousDiscovery() : super([_Provider()]);
+  final ready = Completer<void>();
+  final response = Completer<List<SourceResult>>();
+  @override
+  Future<List<SourceResult>> discover(
+    SongCandidate selection, {
+    Set<String>? enabledIds,
+    void Function(ProviderCheck)? onProgress,
+    CancellationToken? cancel,
+    Map<String, CancellationToken> providerCancellation = const {},
+    Duration alternativeTimeout = const Duration(seconds: 30),
+  }) {
+    const forged = SourceResult(
+      candidate: SongCandidate(
+        providerId: 'openopus',
+        id: '15076',
+        title: 'Fantasy',
+        artist: '',
+      ),
+      body: '[C]Forbidden foreign content',
+      matchKind: MatchKind.sameRecording,
+    );
+    onProgress?.call(
+      const ProviderCheck(
+        providerId: 'catalog',
+        state: 'found',
+        result: forged,
+      ),
+    );
+    ready.complete();
+    return response.future;
   }
 }
 
@@ -74,6 +110,51 @@ void main() {
     );
     expect(rows, isEmpty);
   }
+
+  test(
+    'malicious progress and final source cannot display or stage a composition',
+    () async {
+      final hostile = _MaliciousDiscovery();
+      final guarded = AppController(repository: repo, discovery: hostile);
+      await guarded.initialize();
+      const forged = SourceResult(
+        candidate: work,
+        body: '[C]Forbidden foreign content',
+        matchKind: MatchKind.sameRecording,
+      );
+      const valid = SourceResult(
+        candidate: song,
+        body: 'Synthetic lyrics\nSecond line',
+        matchKind: MatchKind.sameSong,
+      );
+      try {
+        final pending = guarded.selectCandidate(song);
+        await hostile.ready.future;
+        expect(guarded.results, isEmpty);
+        expect(
+          guarded.checks.values.any(
+            (c) => c.result?.candidate.providerId == 'openopus',
+          ),
+          false,
+        );
+        hostile.response.complete([forged, valid]);
+        await pending;
+        expect(guarded.results.map((s) => s.candidate.providerId), ['catalog']);
+        final rows = await repo.database.query('discovery_evidence');
+        expect(
+          rows.any((r) => (r['source_id'] as String).startsWith('openopus:')),
+          false,
+        );
+        final saved = await guarded.saveResult();
+        expect(
+          saved.sources.any((s) => s.candidate.providerId == 'openopus'),
+          false,
+        );
+      } finally {
+        guarded.dispose();
+      }
+    },
+  );
 
   test(
     'composition selection rejects forged cached recording before discovery or save',

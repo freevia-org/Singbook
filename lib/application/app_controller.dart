@@ -1249,6 +1249,7 @@ class AppController extends ChangeNotifier {
     Future<void>? sourceBatch;
     bool current() => epoch == _discoveryEpoch && !_disposed;
     bool eligible(SourceResult source) =>
+        !_isOpenOpusSource(source) &&
         providerCancellations[source.candidate.providerId]?.isCancelled ==
             false &&
         providerEnabled(source.candidate.providerId);
@@ -1331,6 +1332,7 @@ class AppController extends ChangeNotifier {
     }
 
     void updateSource(SourceResult source) {
+      if (!current() || !eligible(source)) return;
       if (identical(lastProgress[source.id], source)) return;
       lastProgress[source.id] = source;
       if (sourceBatch == null && results.any((old) => identical(old, source))) {
@@ -1375,6 +1377,10 @@ class AppController extends ChangeNotifier {
             return;
           }
           final result = check.result;
+          if (check.providerId == 'openopus' ||
+              (result != null && _isOpenOpusSource(result))) {
+            return;
+          }
           if (result != null) {
             if (check.hasLyrics case final hasLyrics?) {
               _preparedLyricPresence[result] = hasLyrics;
