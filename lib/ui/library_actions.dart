@@ -537,8 +537,8 @@ Future<void> showSongInfo(
   VerseUiController controller,
   String id,
 ) async {
-  final info = controller.songInfo(id);
-  if (info == null) return;
+  final info = await controller.loadSongInfo(id);
+  if (!context.mounted || info == null) return;
   final l10n = AppLocalizations.of(context);
   final labels = <(String, String)>[
     ('album', l10n.editorAlbumField),
@@ -604,6 +604,11 @@ Future<void> showSongInfo(
               title: Text(field.$1),
               subtitle: Text('${field.$2}'),
             ),
+          if (info.linkedEvidenceOmitted)
+            ListTile(
+              key: const ValueKey('song-info-evidence-omitted'),
+              title: Text(l10n.songInfoEvidenceOmitted),
+            ),
           if (info.sources.isNotEmpty) ...[
             const Divider(),
             Padding(
@@ -626,8 +631,7 @@ Future<void> showSongInfo(
                       source.attribution,
                     if (source.isCdcat && source.cdcatTrackId != null)
                       'CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/',
-                    if (!source.isCdcat &&
-                        source.matchReason != null &&
+                    if (source.matchReason != null &&
                         source.matchReason!.isNotEmpty)
                       localizedMatchReason(l10n, source.matchReason),
                   ].where((part) => part.isNotEmpty).join(' · '),

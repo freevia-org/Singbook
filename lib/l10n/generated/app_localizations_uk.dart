@@ -2151,4 +2151,8 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get cdcatArranger => 'Аранжувальник';
+
+  @override
+  String get songInfoEvidenceOmitted =>
+      'Додаткові збережені відомості про джерела тут не показано.';
 }

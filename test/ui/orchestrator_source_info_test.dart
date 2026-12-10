@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -13,7 +14,23 @@ import 'package:singbook/providers/provider.dart';
 import 'package:singbook/providers/core/service.dart';
 import 'package:singbook/ui/app_controller_adapter.dart';
 import 'package:singbook/ui/library_actions.dart';
+import 'package:singbook/ui/verse_ui_state.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+class _ObservedAdapter extends AppControllerAdapter {
+  _ObservedAdapter(super.app);
+
+  final hydrated = Completer<void>.sync();
+
+  @override
+  Future<SongInfoData?> loadSongInfo(String id) async {
+    try {
+      return await super.loadSongInfo(id);
+    } finally {
+      if (!hydrated.isCompleted) hydrated.complete();
+    }
+  }
+}
 
 void main() {
   sqfliteFfiInit();
@@ -88,7 +105,7 @@ void main() {
       await app.initialize();
       return (app: app, repository: repository);
     });
-    final controller = AppControllerAdapter(setup!.app);
+    final controller = _ObservedAdapter(setup!.app);
     addTearDown(() async {
       controller.dispose();
       setup.app.dispose();
@@ -113,7 +130,10 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.text('Open details'));
+    await tester.runAsync(() async {
+      await tester.tap(find.text('Open details'));
+      await controller.hydrated.future;
+    });
     await tester.pumpAndSettle();
     expect(
       find.textContaining(

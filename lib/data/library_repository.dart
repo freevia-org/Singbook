@@ -2038,6 +2038,45 @@ class LibraryRepository {
   /// this hydrated representation; player/library reads stay small.
   Future<SongDocument?> getSongWithEvidence(String id) => _readSavedSong(id);
 
+  /// Returns the current stored chart and both hashes from one transaction.
+  ///
+  /// Sources are only those embedded in the current document. Linked discovery
+  /// and imported/version history are deliberately not hydrated: the evidence
+  /// store does not pin each source payload to the saved chart. Callers must
+  /// not represent omitted evidence as current source attribution.
+  Future<({
+    SongDocument song,
+    String editHash,
+    String contentHash,
+    bool linkedEvidenceOmitted,
+  })?> getSongInfoSnapshot(String id) => database.transaction((txn) async {
+    final state = await _validatedSongState(
+      txn,
+      id,
+      requireSyncRepresentation: false,
+      hydrateEvidence: false,
+    );
+    if (state == null) return null;
+    final rows = await txn.query(
+      'songs',
+      columns: _songSnapshotColumns,
+      where: 'id = ?',
+      whereArgs: [id],
+      limit: 1,
+    );
+    if (rows.isEmpty) return null;
+    final row = rows.single;
+    final editHash = (row['document_hash'] ?? row['content_hash']) as String;
+    final song = await _readSong(txn, {...row, 'content_hash': editHash});
+    return (
+      song: song,
+      editHash: editHash,
+      contentHash: state.hash,
+      linkedEvidenceOmitted: state.linked ||
+          state.song.extra.containsKey('libraryEvidenceIdentity'),
+    );
+  });
+
   Future<SongDocument?> getSongForComparison(String id) =>
       _readSavedSong(id, latestSourcesOnly: true);
 

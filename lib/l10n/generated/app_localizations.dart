@@ -3713,6 +3713,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Arranger'**
   String get cdcatArranger;
+
+  /// No description provided for @songInfoEvidenceOmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional saved source evidence is not shown here.'**
+  String get songInfoEvidenceOmitted;
 }
 
 class _AppLocalizationsDelegate

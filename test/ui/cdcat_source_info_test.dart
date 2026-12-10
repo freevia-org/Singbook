@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -14,7 +15,23 @@ import 'package:singbook/providers/extra/cdcat.dart';
 import 'package:singbook/providers/provider.dart';
 import 'package:singbook/ui/app_controller_adapter.dart';
 import 'package:singbook/ui/library_actions.dart';
+import 'package:singbook/ui/verse_ui_state.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+class _ObservedAdapter extends AppControllerAdapter {
+  _ObservedAdapter(super.app);
+
+  Completer<void> hydrated = Completer<void>.sync();
+
+  @override
+  Future<SongInfoData?> loadSongInfo(String id) async {
+    try {
+      return await super.loadSongInfo(id);
+    } finally {
+      if (!hydrated.isCompleted) hydrated.complete();
+    }
+  }
+}
 
 void main() {
   sqfliteFfiInit();
@@ -133,13 +150,15 @@ void main() {
       await app.initialize();
       return (app: app, repo: repo);
     }))!;
-    final controller = AppControllerAdapter(setup.app);
+    final controller = _ObservedAdapter(setup.app);
     addTearDown(() async {
       controller.dispose();
       setup.app.dispose();
       await setup.repo.close();
     });
-    final projected = controller.songInfo('test')!.sources;
+    final projected = (await tester.runAsync(
+      () => controller.loadSongInfo('test'),
+    ))!.sources;
     final first = projected.singleWhere((s) => s.cdcatTrackId == '42');
     final second = projected.singleWhere((s) => s.cdcatTrackId == '43');
     expect(
@@ -151,7 +170,9 @@ void main() {
       'Other Composer',
     );
     expect(projected.any((s) => s.cdcatTrackId == '44'), isFalse);
-    final restored = setup.app.findSong('test')!;
+    final restored = (await tester.runAsync(
+      () => setup.repo.getSongWithEvidence('test'),
+    ))!;
     expect(restored.sources.map((s) => s.candidate.id), ['42', '43', '44']);
     for (final source in restored.sources) {
       expect(source.body, isEmpty);
@@ -180,7 +201,11 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.text('Open details'));
+    controller.hydrated = Completer<void>.sync();
+    await tester.runAsync(() async {
+      await tester.tap(find.text('Open details'));
+      await controller.hydrated.future;
+    });
     await tester.pumpAndSettle();
     expect(find.textContaining('First Composer'), findsOneWidget);
     await tester.drag(find.byType(ListView).last, const Offset(0, -900));
@@ -218,7 +243,11 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.text('Open German details'));
+    controller.hydrated = Completer<void>.sync();
+    await tester.runAsync(() async {
+      await tester.tap(find.text('Open German details'));
+      await controller.hydrated.future;
+    });
     await tester.pumpAndSettle();
     expect(
       find.textContaining('CDCat contributors', skipOffstage: false),

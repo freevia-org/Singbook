@@ -2140,4 +2140,8 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get cdcatArranger => 'Arranger';
+
+  @override
+  String get songInfoEvidenceOmitted =>
+      'Additional saved source evidence is not shown here.';
 }

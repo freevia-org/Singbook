@@ -2117,4 +2117,8 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get cdcatArranger => 'Аранжор';
+
+  @override
+  String get songInfoEvidenceOmitted =>
+      'Допълнителните запазени данни за източниците не се показват тук.';
 }

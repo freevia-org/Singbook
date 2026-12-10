@@ -370,5 +370,6 @@
   "cdcatVocals": "Вокали",
   "cdcatComposer": "Композитор",
   "cdcatLyricist": "Автор на текста",
-  "cdcatArranger": "Аранжор"
+  "cdcatArranger": "Аранжор",
+  "songInfoEvidenceOmitted": "Допълнителните запазени данни за източниците не се показват тук."
 }

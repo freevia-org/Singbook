@@ -211,6 +211,7 @@ class AppControllerAdapter extends VerseUiController {
     this.onSignOut,
     this.onSavePlayerPreferences,
     this.catalogProjector,
+    this.songInfoAfterSnapshot,
   }) {
     _observedSearchCatalogId = app.searchCatalogId;
     _observedSourceCatalogRevision =
@@ -219,6 +220,8 @@ class AppControllerAdapter extends VerseUiController {
   }
 
   final AppController app;
+  @visibleForTesting
+  final Future<void> Function()? songInfoAfterSnapshot;
   final Future<void> Function(SongDocument song)? onShareSong;
   final Future<void> Function(SongDocument song)? onShareSongPdf;
   final Future<void> Function(SongDocument song)? onCopySong;
@@ -4095,7 +4098,11 @@ class AppControllerAdapter extends VerseUiController {
     final metadata = candidate.metadata;
     final cdcat = metadata['cdcat'];
     final rights = source.extra['rights'];
-    if (candidate.providerId != 'cdcat' ||
+    if (source.matchKind == MatchKind.rejected ||
+        source.extra['archivedSourceVersion'] == true ||
+        source.extra['retainedPayloadView'] == true ||
+        source.extra['searchEvidenceOnly'] == true ||
+        candidate.providerId != 'cdcat' ||
         !RegExp(r'^[1-9][0-9]{0,11}$').hasMatch(id) ||
         candidate.url != 'https://api.cdcat.net/v1/tracks/$id' ||
         metadata['identityScope'] != 'releaseTrack' ||
@@ -4143,10 +4150,57 @@ class AppControllerAdapter extends VerseUiController {
     return (id: id, credits: List.unmodifiable(credits));
   }
 
+  int _songInfoEpoch = 0;
+
+  @override
+  Future<SongInfoData?> loadSongInfo(String id) async {
+    if (_disposed) return null;
+    final epoch = ++_songInfoEpoch;
+    if (app.findSong(id) == null) return null;
+    final hash = app.songHash(id);
+    final navigationIntent = _navigationIntentRevision;
+    try {
+      final snapshot = await app.repository.getSongInfoSnapshot(id);
+      if (snapshot == null) return null;
+      await songInfoAfterSnapshot?.call();
+      final afterContent = await app.repository.getSongHash(id);
+      final afterEdit = await app.repository.getSongEditHash(id);
+      if (_disposed ||
+          epoch != _songInfoEpoch ||
+          navigationIntent != _navigationIntentRevision ||
+          snapshot.editHash != hash ||
+          afterContent != snapshot.contentHash ||
+          afterEdit != snapshot.editHash ||
+          app.findSong(id) == null ||
+          app.songHash(id) != hash) {
+        return null;
+      }
+      return _songInfoProjection(
+        snapshot.song,
+        linkedEvidenceOmitted: snapshot.linkedEvidenceOmitted,
+      );
+    } catch (_) {
+      if (!_disposed &&
+          epoch == _songInfoEpoch &&
+          navigationIntent == _navigationIntentRevision) {
+        postNotice(UiNotice.genericError);
+      }
+      return null;
+    }
+  }
+
   @override
   SongInfoData? songInfo(String id) {
     final song = app.findSong(id);
     if (song == null) return null;
+    return _songInfoProjection(song);
+  }
+
+  SongInfoData _songInfoProjection(
+    SongDocument song, {
+    bool linkedEvidenceOmitted = false,
+  }) {
+    final id = song.id;
     const names = [
       'album',
       'capo',
@@ -4164,6 +4218,7 @@ class AppControllerAdapter extends VerseUiController {
     return SongInfoData(
       title: song.title,
       artist: song.artist,
+      linkedEvidenceOmitted: linkedEvidenceOmitted,
       fields: {
         'key': id == _songId ? displayedKey : song.metadata['key'],
         for (final name in names) name: song.metadata[name],
@@ -4428,6 +4483,7 @@ class AppControllerAdapter extends VerseUiController {
   @override
   void dispose() {
     _disposed = true;
+    _songInfoEpoch++;
     _beginNavigationIntent();
     _searchDebounce?.cancel();
     _playerTimer?.cancel();
