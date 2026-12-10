@@ -1084,6 +1084,9 @@ class AppController extends ChangeNotifier {
   Set<String> _cachedDiscoverySourceIds = const {};
   List<HistoricalCacheUse> _historicalCacheUses = const [];
 
+  static bool _isOpenOpusSource(SourceResult source) =>
+      source.candidate.providerId == 'openopus';
+
   /// Only a repository read grants permission to reuse legacy historical
   /// sources. Arbitrary cachedResults passed to selectCandidate never do.
   Future<void> compareSavedSong(
@@ -1110,13 +1113,19 @@ class AppController extends ChangeNotifier {
       if (loaded == null || loaded.extensionError != null) {
         throw const FormatException('invalid_local_data');
       }
+      if (loaded.selectedRecording?.providerId == 'openopus' ||
+          loaded.sources.any(_isOpenOpusSource)) {
+        throw const FormatException('invalid_local_data');
+      }
       final prepared = await prepareSavedComparison(loaded, expectedReference);
       if (_disposed ||
           epoch != _discoveryEpoch ||
           searchEpoch != _searchEpoch) {
         return;
       }
-      if (prepared.reference.providerId == 'openopus') {
+      if (prepared.reference.providerId == 'openopus' ||
+          prepared.sources.any(_isOpenOpusSource) ||
+          (prepared.savedCombined?.sources.any(_isOpenOpusSource) ?? false)) {
         throw const FormatException('invalid_local_data');
       }
       await _selectCandidate(
@@ -1160,7 +1169,11 @@ class AppController extends ChangeNotifier {
     // Composition works are not recording selections. Until a separate
     // read-only work route exists, fail before staging cached data or starting
     // discovery, and leave the current song state untouched.
-    if (candidate.providerId == 'openopus') {
+    if (candidate.providerId == 'openopus' ||
+        cachedResults.any(_isOpenOpusSource) ||
+        (preparedComparison?.sources.any(_isOpenOpusSource) ?? false) ||
+        (preparedComparison?.savedCombined?.sources.any(_isOpenOpusSource) ??
+            false)) {
       throw const ProviderException('invalid_selection');
     }
     ++_searchEpoch;
@@ -1711,6 +1724,12 @@ class AppController extends ChangeNotifier {
     bool includeEvidence = true,
     void Function(SongDocument)? onChartPrepared,
   }) {
+    if (selection?.providerId == 'openopus' ||
+        results.any(_isOpenOpusSource) ||
+        (combined?.sources.any(_isOpenOpusSource) ?? false) ||
+        (source != null && _isOpenOpusSource(source))) {
+      return _tracked('save', () async => throw StateError('invalid_source'));
+    }
     final selected = selection;
     if (selected == null) {
       return _tracked('save', () async => throw StateError('no_result'));

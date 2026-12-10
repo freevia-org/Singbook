@@ -184,4 +184,74 @@ void main() {
       expect((await repo.listSongs()).single.id, 'saved-work');
     },
   );
+  test(
+    'recording rejects cached composition before discovery and staging',
+    () async {
+      const opus = SourceResult(
+        candidate: work,
+        body: '',
+        metadata: {'composer': 'Composer'},
+      );
+      await expectLater(
+        app.selectCandidate(song, cachedResults: [opus]),
+        throwsA(
+          isA<ProviderException>().having(
+            (e) => e.code,
+            'code',
+            'invalid_selection',
+          ),
+        ),
+      );
+      expect(provider.resolutions, 0);
+      expect(app.selection, isNull);
+      expect(app.results, isEmpty);
+      expect(await repo.database.query('discovery_sessions'), isEmpty);
+      await expectLater(app.saveResult(), throwsA(anything));
+      expect(await repo.listSongs(), isEmpty);
+    },
+  );
+  test(
+    'saved recording with composition provenance fails closed without data loss',
+    () async {
+      const opus = SourceResult(
+        candidate: work,
+        body: '',
+        metadata: {'composer': 'Composer'},
+      );
+      final stored = SongDocument(
+        id: 'mixed',
+        title: 'Song',
+        artist: 'Artist',
+        body: 'Old lyric',
+        selectedRecording: song,
+        sources: const [opus],
+        extra: {'combinedSelection': 'catalog:1'},
+      );
+      await repo.saveSong(stored);
+      await app.compareSavedSong('mixed', expectedReference: song);
+      expect(app.errorCode, 'invalid_local_data');
+      expect(provider.resolutions, 0);
+      expect(app.selection, isNull);
+      expect(app.results, isEmpty);
+      expect(app.combined, isNull);
+      expect(await repo.database.query('discovery_sessions'), isEmpty);
+      await expectLater(app.saveResult(), throwsA(anything));
+      final reopened = (await repo.listSongs()).single;
+      expect(reopened.body, 'Old lyric');
+      expect(reopened.sources.single.candidate.identity, work.identity);
+    },
+  );
+  test(
+    'save rejects a known composition injected after a recording selection',
+    () async {
+      await app.selectCandidate(song);
+      await app.flushCombine();
+      app.results = [
+        ...app.results,
+        const SourceResult(candidate: work, body: ''),
+      ];
+      await expectLater(app.saveResult(), throwsA(isA<StateError>()));
+      expect(await repo.listSongs(), isEmpty);
+    },
+  );
 }
