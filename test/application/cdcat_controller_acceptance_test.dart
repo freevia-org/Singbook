@@ -41,6 +41,69 @@ SourceCatalog catalog(int revision) => SourceCatalog.fromJson({
   ],
 });
 
+SourceCatalog catalogWithDelayedProvider(int revision) =>
+    SourceCatalog.fromJson({
+      'schemaVersion': 1,
+      'extractionSchemaVersion': 1,
+      'revision': revision,
+      'publishedAt': '2026-12-10T00:00:00Z',
+      'sources': [
+        {
+          'id': 'cdcat',
+          'name': 'CDCat',
+          'adapter': 'builtin',
+          'status': 'active',
+          'revision': revision,
+          'capabilities': ['catalog', 'metadata'],
+          'enabledByDefault': true,
+          'accessMode': 'publicApi',
+          'website': 'https://cdcat.net/',
+          'hosts': ['api.cdcat.net'],
+        },
+        {
+          'id': 'delayed',
+          'name': 'Delayed fixture',
+          'adapter': 'builtin',
+          'status': 'active',
+          'revision': revision,
+          'capabilities': ['catalog'],
+          'enabledByDefault': true,
+          'accessMode': 'publicApi',
+          'website': 'https://github.com/',
+          'hosts': ['api.github.com'],
+        },
+      ],
+    });
+
+class DelayedEmptyProvider implements LyricsProvider {
+  final entered = Completer<void>();
+  final release = Completer<void>();
+
+  @override
+  final definition = const ProviderDefinition(
+    id: 'delayed',
+    name: 'Delayed fixture',
+    capabilities: {'catalog'},
+  );
+
+  @override
+  Future<List<SongCandidate>> search(
+    String query, {
+    CancellationToken? cancel,
+  }) async {
+    if (!entered.isCompleted) entered.complete();
+    await release.future;
+    cancel?.throwIfCancelled();
+    return [];
+  }
+
+  @override
+  Future<SourceResult> resolve(
+    SongCandidate candidate, {
+    CancellationToken? cancel,
+  }) async => throw StateError('search returned no candidates');
+}
+
 class OverrideDiscovery extends SourceDiscoveryService {
   OverrideDiscovery(super.providers);
   int calls = 0;
@@ -143,6 +206,62 @@ void main() {
           'Changed';
       expect(app.captureCdcatAcceptance(), isNull);
       expect(proof.projectionJson, contains('Fixture composer'));
+    },
+  );
+  test(
+    'real CDCat acceptance is withheld until another provider settles',
+    () async {
+      final delayed = DelayedEmptyProvider();
+      final delayedRuntime = SourceCatalogRuntime(
+        builtins: [provider, delayed],
+        createProvider: (_) => throw StateError('unexpected'),
+      )..apply(catalogWithDelayedProvider(2));
+      final delayedClient = SourceCatalogClient(
+        runtime: delayedRuntime,
+        transport: transport,
+        loadBundled: () async => '',
+        readCache: () async => null,
+        writeCache: (_) async {},
+      );
+      service = SourceDiscoveryService(
+        [provider, delayed],
+        providerTimeout: const Duration(seconds: 5),
+      )..catalogClient = delayedClient;
+      app.dispose();
+      app = AppController(repository: repo, discovery: service);
+      await app.initialize();
+      app.settings = {
+        ...app.settings,
+        'providers': {'cdcat': true, 'delayed': true},
+      };
+
+      final cdcatVisible = Completer<void>();
+      void observe() {
+        if (!cdcatVisible.isCompleted &&
+            app.results.any((r) => r.candidate.providerId == 'cdcat')) {
+          cdcatVisible.complete();
+        }
+      }
+
+      app.addListener(observe);
+      try {
+        final discovery = app.selectCandidate(selected);
+        await delayed.entered.future;
+        await cdcatVisible.future;
+
+        expect(app.discovering, isTrue);
+        expect(app.captureCdcatAcceptance(), isNull);
+
+        delayed.release.complete();
+        await discovery;
+
+        expect(app.discovering, isFalse);
+        expect(app.captureCdcatAcceptance(), isNotNull);
+        expect(app.captureCdcatAcceptance()!.sourceId, 'cdcat:42');
+      } finally {
+        app.removeListener(observe);
+        if (!delayed.release.isCompleted) delayed.release.complete();
+      }
     },
   );
   test('cancel, disable and catalog replacement revoke capture', () async {
