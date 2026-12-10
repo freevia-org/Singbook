@@ -18,6 +18,7 @@ import '../domain/source_text_variant.dart';
 import '../providers/provider.dart';
 import '../providers/core/core_providers.dart';
 import '../providers/extra/extra_providers.dart';
+import '../providers/extra/openopus.dart' show OpenOpusProvider;
 import '../providers/source_catalog.dart';
 import '../providers/source_catalog_client.dart';
 import '../providers/configurable_provider.dart';
@@ -44,6 +45,29 @@ class AppMessage {
   final bool isError;
   @override
   String toString() => 'AppMessage($operation:$code)';
+}
+
+/// Controller-issued, single-use capability for a publisher search result.
+/// The private constructor and controller-owned identity map prevent callers
+/// from constructing or modifying the work identity used for resolution.
+final class OpenOpusWorkChoice {
+  const OpenOpusWorkChoice._(this.id, this.title, this.composer);
+  final String id, title, composer;
+}
+
+/// Read-only composition details; never a recording or a saveable source.
+final class OpenOpusWorkDetails {
+  const OpenOpusWorkDetails._(
+    this.id,
+    this.title,
+    this.composer,
+    this.subtitle,
+    this.genre,
+    this.sourceUrl,
+  );
+  final String id, title, composer, subtitle, genre, sourceUrl;
+  String get attribution =>
+      'Open Opus contributors — composition metadata, CC0 1.0; composer is not a performer';
 }
 
 /// The expected and persisted hashes for a successful setlist CAS write.
@@ -670,6 +694,122 @@ class AppController extends ChangeNotifier {
       ? (settings['providers'] as Map)[id] as bool
       : providers.firstWhere((p) => p.id == id).enabledByDefault;
 
+  final Map<OpenOpusWorkChoice, SongCandidate> _openOpusChoices =
+      Map.identity();
+  CancellationToken? _openOpusCancel;
+  int _openOpusEpoch = 0;
+
+  /// Invalidates all issued work choices and interrupts the current request.
+  void cancelOpenOpusWork() {
+    _openOpusEpoch++;
+    _openOpusCancel?.cancel();
+    _openOpusCancel = null;
+    _openOpusChoices.clear();
+  }
+
+  OpenOpusProvider _trustedOpenOpus() {
+    if (_disposed || !providerEnabled('openopus')) {
+      throw const ProviderException('not_configured');
+    }
+    final matches = discovery.providers
+        .where((p) => p.definition.id == 'openopus')
+        .toList();
+    if (matches.length != 1 ||
+        matches.single.runtimeType != OpenOpusProvider ||
+        !matches.single.definition.configured) {
+      throw const ProviderException('not_configured');
+    }
+    return matches.single as OpenOpusProvider;
+  }
+
+  /// Search only the concrete trusted provider. Choices are not recordings,
+  /// are never installed as controller selection, and are not serializable.
+  Future<List<OpenOpusWorkChoice>> searchOpenOpusWorks(String query) async {
+    cancelOpenOpusWork();
+    final provider = _trustedOpenOpus();
+    final epoch = _openOpusEpoch;
+    final token = _openOpusCancel = CancellationToken();
+    final rows = await provider.search(query, cancel: token);
+    token.throwIfCancelled();
+    if (epoch != _openOpusEpoch || !identical(provider, _trustedOpenOpus())) {
+      throw const ProviderException('cancelled');
+    }
+    final choices = <OpenOpusWorkChoice>[];
+    for (final row in rows) {
+      final composer = row.metadata['composer'];
+      final composerId = row.metadata['openOpusComposerId'];
+      final subtitle = row.metadata['subtitle'];
+      if (row.providerId != 'openopus' ||
+          row.artist.isNotEmpty ||
+          row.recordingIds.isNotEmpty ||
+          row.album != null ||
+          row.durationSeconds != null ||
+          composer is! String ||
+          composer.trim().isEmpty ||
+          composerId is! String ||
+          (subtitle != null && subtitle is! String)) {
+        cancelOpenOpusWork();
+        throw const ProviderException('invalid_response');
+      }
+      final choice = OpenOpusWorkChoice._(row.id, row.title, composer);
+      _openOpusChoices[choice] = SongCandidate(
+        providerId: 'openopus',
+        id: row.id,
+        title: row.title,
+        artist: '',
+        url: row.url,
+        metadata: {
+          'composer': composer,
+          'openOpusComposerId': composerId,
+          'subtitle': ?subtitle,
+        },
+      );
+      choices.add(choice);
+    }
+    return List.unmodifiable(choices);
+  }
+
+  /// Consumes an issued choice and resolves its work without recording
+  /// discovery, library staging, cached snapshots, combination, or saving.
+  Future<OpenOpusWorkDetails> resolveOpenOpusWork(
+    OpenOpusWorkChoice choice,
+  ) async {
+    final provider = _trustedOpenOpus();
+    final row = _openOpusChoices.remove(choice);
+    if (row == null) throw const ProviderException('invalid_selection');
+    // Consuming one choice invalidates the rest and prevents replay.
+    _openOpusChoices.clear();
+    _openOpusCancel?.cancel();
+    final token = _openOpusCancel = CancellationToken();
+    final epoch = ++_openOpusEpoch;
+    final result = await provider.resolve(row, cancel: token);
+    token.throwIfCancelled();
+    if (epoch != _openOpusEpoch || !identical(provider, _trustedOpenOpus())) {
+      throw const ProviderException('cancelled');
+    }
+    final actual = result.candidate;
+    if (actual.providerId != 'openopus' ||
+        actual.id != row.id ||
+        actual.title != row.title ||
+        actual.artist.isNotEmpty ||
+        actual.recordingIds.isNotEmpty ||
+        result.body.isNotEmpty ||
+        result.timingTracks.isNotEmpty ||
+        result.matchKind != MatchKind.unverified ||
+        actual.url == null ||
+        actual.metadata['composer'] != choice.composer) {
+      throw const ProviderException('identity_mismatch');
+    }
+    return OpenOpusWorkDetails._(
+      actual.id,
+      actual.title,
+      choice.composer,
+      actual.metadata['subtitle'] as String? ?? '',
+      actual.metadata['genre'] as String? ?? '',
+      actual.url!,
+    );
+  }
+
   Future<void> _initializeSourceCatalog() async {
     final transport = _ownedTransport;
     if (discovery.catalogClient == null && transport != null) {
@@ -736,6 +876,7 @@ class AppController extends ChangeNotifier {
     if (_disposed) return false;
     final client = discovery.catalogClient;
     if (client == null) return false;
+    cancelOpenOpusWork();
     sourcesRefreshing = true;
     sourceRefreshError = null;
     _emit();
@@ -758,6 +899,7 @@ class AppController extends ChangeNotifier {
   }
 
   Future<void> setProviderEnabled(String id, bool enabled) async {
+    if (id == 'openopus' && !enabled) cancelOpenOpusWork();
     final previousCatalog = searchCatalogId;
     if (providerEnabled(id) != enabled) {
       // Artwork lookups use a separate queue from catalog search. Retire all
@@ -800,6 +942,7 @@ class AppController extends ChangeNotifier {
   }
 
   Future<void> setSetting(String key, dynamic value) async {
+    if (key == 'providers') cancelOpenOpusWork();
     settings = {...settings, key: value};
     if (_queuedSettingsWrites == 0) {
       // Preserve normal immediate dispatch, including unawaited navigation
@@ -814,6 +957,7 @@ class AppController extends ChangeNotifier {
   }
 
   Future<void> search(String value) async {
+    cancelOpenOpusWork();
     final epoch = ++_searchEpoch;
     _cancelCatalogSearch();
     _cancelArtworkLookups();
@@ -994,6 +1138,7 @@ class AppController extends ChangeNotifier {
   }
 
   void cancelSearch() {
+    cancelOpenOpusWork();
     ++_searchEpoch;
     _cancelCatalogSearch();
     _cancelArtworkLookups();
@@ -1097,6 +1242,7 @@ class AppController extends ChangeNotifier {
     if (expectedReference.providerId == 'openopus') {
       throw const ProviderException('invalid_selection');
     }
+    cancelOpenOpusWork();
     final searchEpoch = ++_searchEpoch;
     _cancelCatalogSearch();
     searching = false;
@@ -1176,6 +1322,7 @@ class AppController extends ChangeNotifier {
             false)) {
       throw const ProviderException('invalid_selection');
     }
+    cancelOpenOpusWork();
     ++_searchEpoch;
     _cancelCatalogSearch();
     _searchProviderId = null;
@@ -3090,6 +3237,7 @@ class AppController extends ChangeNotifier {
 
   @override
   void dispose() {
+    cancelOpenOpusWork();
     _disposed = true;
     _discoveryTraceNotification?.cancel();
     preferredArrangementPreparer.clear();
