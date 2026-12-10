@@ -198,7 +198,9 @@ void main() {
         result.attribution,
         contains('review draft status and chord placement'),
       );
-      expect(result.attribution, contains(result.candidate.url));
+      expect(result.attribution, isNot(contains('raw.githubusercontent.com')));
+      expect(result.candidate.url, contains('raw.githubusercontent.com'));
+      expect(result.extra['rights']['sourceUrl'], result.candidate.url);
       expect(
         result.extra['orchestrator']['artistNote'],
         'Guide draft; ask the maker.',
@@ -230,6 +232,12 @@ void main() {
         final loaded = (await repo.listSongs()).single;
         final portable = ChordProCodec().decode(ChordProCodec().encode(loaded));
         for (final source in [loaded.sources.single, portable.sources.single]) {
+          expect(source.candidate.url, result.candidate.url);
+          expect(source.extra['rights']['sourceUrl'], result.candidate.url);
+          expect(
+            source.attribution,
+            isNot(contains('raw.githubusercontent.com')),
+          );
           expect(
             source.attribution,
             contains('project states CC BY-SA 4.0, per-work rights unverified'),
