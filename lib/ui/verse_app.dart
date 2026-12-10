@@ -75,6 +75,7 @@ class _VerseAppState extends State<VerseApp> {
     _controller = AppControllerAdapter(
       _app,
       onShareSong: _files.shareSong,
+      onSharePreparedCredits: _files.sharePreparedCreditsZip,
       onShareSongPdf: _files.shareSongPdf,
       onCopySong: _files.copySong,
       onPrintSong: _files.printSong,

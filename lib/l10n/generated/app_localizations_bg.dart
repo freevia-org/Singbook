@@ -2093,4 +2093,22 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => 'Ориентировъчно темпо (BPM)';
+
+  @override
+  String get shareCreditsZipAction => 'Споделяне на песен с признание (ZIP)';
+
+  @override
+  String get shareCreditsZipDisclosure =>
+      'ZIP файлът съдържа пълния файл ChordPro и запазените данни за източниците. Те може да включват лични или подписани URL адреси и други запазени метаданни. Признанието обхваща само установените източници на Open Source Orchestrator. За други източници и отделни произведения може да е нужно отделно разрешение.';
+
+  @override
+  String get shareCreditsZipConfirm => 'Споделяне на ZIP';
+
+  @override
+  String get shareCreditsZipUnavailable =>
+      'Признанието не може да бъде създадено: данните за източника липсват или са несъгласувани. Песента не е променена.';
+
+  @override
+  String get shareCreditsZipScrollNotice =>
+      'Превъртете, за да прочетете цялото съобщение.';
 }

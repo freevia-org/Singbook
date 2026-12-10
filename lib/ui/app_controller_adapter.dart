@@ -7,6 +7,7 @@ import '../providers/core/service.dart' show ProviderCheck;
 import 'package:flutter/foundation.dart';
 
 import '../application/app_controller.dart';
+import '../application/orchestrator_credits_zip.dart';
 import '../sync/sync_provider.dart';
 import '../domain/arrangement.dart' as arrangement;
 import '../domain/chordpro.dart';
@@ -198,6 +199,7 @@ class AppControllerAdapter extends VerseUiController {
   AppControllerAdapter(
     this.app, {
     this.onShareSong,
+    this.onSharePreparedCredits,
     this.onShareSongPdf,
     this.onCopySong,
     this.onPrintSong,
@@ -220,6 +222,10 @@ class AppControllerAdapter extends VerseUiController {
 
   final AppController app;
   final Future<void> Function(SongDocument song)? onShareSong;
+  final Future<void> Function(Uint8List bytes, String title)? onSharePreparedCredits;
+  final Map<PreparedCreditsShare, ({Uint8List bytes, String title})>
+  _preparedCredits = Map.identity();
+  int _creditsPreparationEpoch = 0;
   final Future<void> Function(SongDocument song)? onShareSongPdf;
   final Future<void> Function(SongDocument song)? onCopySong;
   final Future<void> Function(SongDocument song)? onPrintSong;
@@ -3409,6 +3415,55 @@ class AppControllerAdapter extends VerseUiController {
   Future<void> shareSong(String id) => _export(app.findSong(id), onShareSong);
 
   @override
+  Future<PreparedCreditsShare?> prepareSongWithCredits(String id) async {
+    if (_disposed || onSharePreparedCredits == null) return null;
+    final epoch = ++_creditsPreparationEpoch;
+    _preparedCredits.clear();
+    try {
+      final song = await app.repository.getSongWithEvidence(id);
+      if (_disposed || epoch != _creditsPreparationEpoch) return null;
+      if (song == null) {
+        postNotice(UiNotice.creditsUnavailable);
+        return null;
+      }
+      final bytes = composeOrchestratorCreditsZip(song);
+      final token = PreparedCreditsShare();
+      _preparedCredits[token] = (bytes: bytes, title: song.title);
+      return token;
+    } on ChordProSizeException {
+      if (!_disposed && epoch == _creditsPreparationEpoch) {
+        postNotice(UiNotice.exportFailed);
+      }
+    } on FormatException {
+      if (!_disposed && epoch == _creditsPreparationEpoch) {
+        postNotice(UiNotice.creditsUnavailable);
+      }
+    } catch (_) {
+      if (!_disposed && epoch == _creditsPreparationEpoch) {
+        postNotice(UiNotice.exportFailed);
+      }
+    }
+    return null;
+  }
+
+  @override
+  Future<void> sharePreparedCredits(PreparedCreditsShare token) async {
+    final prepared = _preparedCredits.remove(token);
+    final share = onSharePreparedCredits;
+    if (_disposed || prepared == null || share == null) return;
+    try {
+      await share(prepared.bytes, prepared.title);
+    } catch (_) {
+      postNotice(UiNotice.exportFailed);
+    }
+  }
+
+  @override
+  void discardPreparedCredits(PreparedCreditsShare token) {
+    _preparedCredits.remove(token);
+  }
+
+  @override
   Future<void> shareSongPdf(String id) =>
       _export(_readerPdfSong(id), onShareSongPdf);
 
@@ -4365,6 +4420,8 @@ class AppControllerAdapter extends VerseUiController {
   @override
   void dispose() {
     _disposed = true;
+    _creditsPreparationEpoch++;
+    _preparedCredits.clear();
     _beginNavigationIntent();
     _searchDebounce?.cancel();
     _playerTimer?.cancel();

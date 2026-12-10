@@ -29,6 +29,7 @@ enum UiNotice {
   importUnsupported,
   importTooLarge,
   exportFailed,
+  creditsUnavailable,
   exportPdfTooLarge,
   timingTooLarge,
   importDuplicateSongId,
@@ -43,6 +44,12 @@ enum UiNotice {
   signedIn,
   signedOut,
   genericError,
+}
+
+/// Opaque identity for one prepared credits package. The adapter verifies its
+/// own issuance and consumes it once; it contains no package bytes.
+final class PreparedCreditsShare {
+  PreparedCreditsShare();
 }
 
 /// Playback position, published separately from [VerseUiState] so one-second
@@ -769,6 +776,9 @@ abstract class VerseUiController extends ChangeNotifier {
   Future<void> createSetlist({String? name, String? songId});
   Future<void> duplicateSetlist(String id, {String? copyName});
   Future<void> shareSong(String id);
+  Future<PreparedCreditsShare?> prepareSongWithCredits(String id);
+  Future<void> sharePreparedCredits(PreparedCreditsShare token);
+  void discardPreparedCredits(PreparedCreditsShare token);
   Future<void> shareSongPdf(String id);
   Future<void> copySongChordPro(String id);
   Future<void> printSong(String id);

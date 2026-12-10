@@ -80,6 +80,7 @@ String noticeMessage(AppLocalizations l10n, UiNotice notice) =>
       UiNotice.importUnsupported => l10n.settingsImportUnsupported,
       UiNotice.importTooLarge => l10n.settingsImportTooLarge,
       UiNotice.exportFailed => l10n.settingsExportFailed,
+      UiNotice.creditsUnavailable => l10n.shareCreditsZipUnavailable,
       UiNotice.exportPdfTooLarge => l10n.settingsExportPdfTooLarge,
       UiNotice.timingTooLarge => l10n.settingsTimingTooLarge,
       UiNotice.importDuplicateSongId => l10n.settingsImportDuplicateSongId,

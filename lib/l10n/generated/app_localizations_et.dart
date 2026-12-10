@@ -2090,4 +2090,21 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => 'Hinnanguline tempo (BPM)';
+
+  @override
+  String get shareCreditsZipAction => 'Share chart with credits (ZIP)';
+
+  @override
+  String get shareCreditsZipDisclosure =>
+      'The ZIP contains the complete ChordPro file and its saved source evidence. It may include private or signed URLs and other saved metadata. Credits cover identified Open Source Orchestrator sources only. Other sources and individual works may require separate permission.';
+
+  @override
+  String get shareCreditsZipConfirm => 'Share ZIP';
+
+  @override
+  String get shareCreditsZipUnavailable =>
+      'Cannot create credits: source attribution is missing or inconsistent. The song was not changed.';
+
+  @override
+  String get shareCreditsZipScrollNotice => 'Scroll to read the full notice.';
 }
