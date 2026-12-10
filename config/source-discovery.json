@@ -901,6 +901,21 @@
       ],
       "endpoint": "https://ja.chordwiki.org",
       "reason": "Japanese lyrics/chord-sheet candidate reviewed through primary documentation only. Publisher-indexed snapshots advertise roughly 27,000 charts, but the direct homepage reader omitted its dynamic count; current usable/unique size and overlap are unmeasured. Help describes ChordPro with local extensions; guidelines distinguish same-title songs by singer and request lyricist/composer/singer credits. Terms dated 26 June 2023 restrict JASRAC-managed lyrics to licensed website streaming and prohibit download/copy/print; remaining chart/source rights belong to contributors. The terms' API section concerns external YouTube services, not a verified public chart API. No chart bodies, machine extraction requests, credentials, accounts, age-gate interaction or canaries were requested. Defer automated app import/persistence/export pending explicit publisher-supported access and applicable rights, stable identity/attribution, compatible grammar and two independent live extractions plus native/cloud qualification. No source is registered or activated."
+    },
+    {
+      "id": "strumsheets",
+      "name": "Strum Sheets",
+      "firstSeen": "2026-12-10",
+      "lastChecked": "2026-12-10",
+      "status": "deferred",
+      "documentation": [
+        "https://strumsheets.com/",
+        "https://strumsheets.com/about",
+        "https://strumsheets.com/terms",
+        "https://data.labs.loc.gov/jukebox/"
+      ],
+      "endpoint": "https://strumsheets.com",
+      "reason": "Primary homepage and about page describe 104 song entries with attribution and at most the first verse; six entries have attribution only, and the publisher says words and attributions are not reverified. Song chord arrangements were removed in October 2026 after source review; separate chord diagrams are not song-specific chord charts. Terms describe personal non-commercial reference use, reading and printing, and prohibit scraping that degrades service; they do not establish permission for Singbook automation, storage, export or commercial use. Public API documentation and registration or credential requirements were not found and remain unknown. The recordings section attributes its metadata to the Library of Congress National Jukebox data package, which requires separate provenance, identity and rights qualification; its presence does not establish a new independent recording source. Older indexed pages describing arrangements conflict with current publisher pages and are not current capability evidence. No song or chart bodies, API calls, extraction canaries, accounts or credentials were requested. Defer pending documented access and reuse permissions, item-specific and jurisdictional rights, stable identities, attribution, compatible capability and two independent live extraction canaries. No source registered or activated."
     }
   ]
 }
