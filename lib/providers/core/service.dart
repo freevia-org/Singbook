@@ -1,7 +1,9 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:isolate';
 import 'diagnostics.dart';
 import 'dart:math' as math;
+import 'package:crypto/crypto.dart' show sha256;
 import '../../domain/arrangement.dart'
     show containsChords, plainLyrics, transposeBody, transposeChord;
 import '../../domain/chord_key_estimate.dart' show estimateChordKey;
@@ -25,6 +27,8 @@ import '../../domain/models.dart';
 import '../../domain/lyrics_variants.dart';
 import '../../domain/edition_identity.dart';
 import '../provider.dart';
+import '../extra/cdcat.dart';
+import '../source_catalog.dart';
 import '../source_catalog_client.dart';
 import '../catalog_search.dart';
 import 'recording_key.dart';
@@ -104,6 +108,353 @@ class ProviderCheck {
   final List<ProviderOperation> operations;
 }
 
+/// Internal discovery-path evidence, not proof of publisher authenticity.
+/// Only this library can issue one. Consumers must additionally bind it to
+/// their own discovery epoch before using it for a save.
+final class CdcatAcceptedCapability {
+  CdcatAcceptedCapability._({
+    required this._issuer,
+    required this._binding,
+    required this._delegate,
+    required SongCandidate selection,
+    required this._cancel,
+    required this._providerCancel,
+    required this.projectionJson,
+  }) : _selectionId = selection.id,
+       _selectionTitle = selection.title,
+       _selectionArtist = selection.artist,
+       _selectionAlbum = selection.album,
+       _selectionDuration = selection.durationSeconds,
+       _selectionUrl = selection.url,
+       projectionSha256 = sha256
+           .convert(utf8.encode(projectionJson))
+           .toString();
+
+  final SourceDiscoveryService _issuer;
+  final LyricsProvider _binding;
+  final CdcatProvider _delegate;
+  final String _selectionId, _selectionTitle, _selectionArtist;
+  final String? _selectionAlbum, _selectionUrl;
+  final double? _selectionDuration;
+  final CancellationToken? _cancel, _providerCancel;
+
+  /// Canonical bounded projection, not the complete upstream response.
+  final String projectionJson;
+  final String projectionSha256;
+  String get sourceId => 'cdcat:$_selectionId';
+
+  /// Checks issuer, binding, cancellation and exact projection. It does not
+  /// substitute for the calling controller's current epoch/generation check.
+  bool appliesTo(
+    SourceDiscoveryService service,
+    SongCandidate selection,
+    SourceResult result,
+  ) {
+    if (!identical(service, _issuer) ||
+        _cancel?.isCancelled == true ||
+        _providerCancel?.isCancelled == true ||
+        selection.providerId != 'cdcat' ||
+        selection.id != _selectionId ||
+        selection.title != _selectionTitle ||
+        selection.artist != _selectionArtist ||
+        selection.album != _selectionAlbum ||
+        selection.durationSeconds != _selectionDuration ||
+        selection.url != _selectionUrl ||
+        selection.recordingIds.isNotEmpty ||
+        !_trustedCdcatBinding(service, _binding, _delegate)) {
+      return false;
+    }
+    return _validatedCdcatProjection(selection, result) == projectionJson;
+  }
+}
+
+bool _trustedCdcatBinding(
+  SourceDiscoveryService service,
+  LyricsProvider binding,
+  CdcatProvider delegate,
+) {
+  final runtime = service.catalogClient?.runtime;
+  if (service.runtimeType != SourceDiscoveryService ||
+      runtime == null ||
+      runtime.catalog == null ||
+      binding is! ConfiguredBuiltinProvider ||
+      delegate.runtimeType != CdcatProvider ||
+      !identical(binding.delegate, delegate) ||
+      binding.entry.id != 'cdcat' ||
+      binding.entry.adapter != 'builtin' ||
+      !binding.entry.isActive ||
+      !binding.definition.configured ||
+      !runtime.providers.any((item) => identical(item, binding)) ||
+      !runtime.catalog!.sources.any((item) => identical(item, binding.entry))) {
+    return false;
+  }
+  return true;
+}
+
+bool _onlyKeys(Map value, Set<String> allowed) =>
+    value.keys.every((key) => key is String && allowed.contains(key));
+
+bool _safeCdcatText(Object? value, {int limit = 500}) =>
+    value is String &&
+    value.isNotEmpty &&
+    value.length <= limit &&
+    value.trim() == value &&
+    !RegExp(
+      r'[\x00-\x1f\x7f-\x9f\u200e\u200f\u2028\u2029\u202a-\u202e\u2066-\u2069<>]',
+    ).hasMatch(value) &&
+    !RegExp(r'https?://', caseSensitive: false).hasMatch(value);
+
+/// Validates the complete nested metadata shape before constructing a small
+/// deterministic projection. Unknown/sensitive fields fail closed.
+JsonMap? _cdcatMetadata(Object? value, String id) {
+  if (value is! Map ||
+      !_onlyKeys(value, {'identityScope', 'metadataOnly', 'cdcat'}) ||
+      value['identityScope'] != 'releaseTrack' ||
+      value['metadataOnly'] != true) {
+    return null;
+  }
+  final cdcat = value['cdcat'];
+  if (cdcat is! Map ||
+      !_onlyKeys(cdcat, {'trackId', 'credits', 'albumId'}) ||
+      cdcat['trackId'] != id ||
+      cdcat['credits'] is! List) {
+    return null;
+  }
+  final albumId = cdcat['albumId'];
+  if (albumId != null && (albumId is! int || albumId <= 0)) return null;
+  final rawCredits = cdcat['credits'] as List;
+  if (rawCredits.isEmpty || rawCredits.length > 100) return null;
+  final credits = <JsonMap>[];
+  var totalChars = 0;
+  for (final raw in rawCredits) {
+    if (raw is! Map ||
+        !_onlyKeys(raw, {'role', 'name'}) ||
+        !const {
+          'artist',
+          'vocals',
+          'composer',
+          'lyricist',
+          'arranger',
+        }.contains(raw['role']) ||
+        !_safeCdcatText(raw['name'], limit: 200)) {
+      return null;
+    }
+    totalChars += (raw['name'] as String).length;
+    if (totalChars > 8192) return null;
+    credits.add({'role': raw['role'], 'name': raw['name']});
+  }
+  return {
+    'identityScope': 'releaseTrack',
+    'metadataOnly': true,
+    'cdcat': {'trackId': id, 'credits': credits, 'albumId': ?albumId},
+  };
+}
+
+bool _boundedCdcatJson(Object? value) {
+  final active = Set<Object>.identity();
+  var nodes = 0;
+  var characters = 0;
+  bool visit(Object? item, int depth) {
+    if (++nodes > 2048 || depth > 10) return false;
+    if (item == null || item is bool || item is int) return true;
+    if (item is double) return item.isFinite;
+    if (item is String) {
+      characters += item.length;
+      return item.length <= 2048 && characters <= 32768;
+    }
+    if (item is List) {
+      if (item.length > 100 || !active.add(item)) return false;
+      try {
+        return item.every((entry) => visit(entry, depth + 1));
+      } finally {
+        active.remove(item);
+      }
+    }
+    if (item is Map) {
+      if (item.length > 25 || !active.add(item)) return false;
+      try {
+        for (final entry in item.entries) {
+          final key = entry.key;
+          if (key is! String || key.length > 80) return false;
+          characters += key.length;
+          if (characters > 32768 || !visit(entry.value, depth + 1)) {
+            return false;
+          }
+        }
+        return true;
+      } finally {
+        active.remove(item);
+      }
+    }
+    return false;
+  }
+
+  return visit(value, 0);
+}
+
+String? _cdcatProjection(SongCandidate selection, SourceResult source) {
+  final candidate = source.candidate;
+  final id = candidate.id;
+  final url = 'https://api.cdcat.net/v1/tracks/$id';
+  if (selection.providerId != 'cdcat' ||
+      candidate.providerId != 'cdcat' ||
+      selection.id != id ||
+      !RegExp(r'^[1-9][0-9]{0,9}$').hasMatch(id) ||
+      !_safeCdcatText(candidate.title) ||
+      !_safeCdcatText(candidate.artist) ||
+      (candidate.album != null && !_safeCdcatText(candidate.album)) ||
+      candidate.url != url ||
+      (selection.url != null && selection.url != url) ||
+      candidate.recordingIds.isNotEmpty ||
+      selection.recordingIds.isNotEmpty ||
+      candidate.extra.isNotEmpty ||
+      source.arrangementId != null ||
+      source.body.isNotEmpty ||
+      source.timingTracks.isNotEmpty ||
+      source.matchKind != MatchKind.sameSong ||
+      source.matchReason != 'same_song' ||
+      source.retrievedAt == null ||
+      source.attribution != 'CDCat contributors — $url' ||
+      source.hasPendingMatchCheck ||
+      !sameSong(selection, candidate) ||
+      !explicitEditionsCompatible(selection, candidate)) {
+    return null;
+  }
+  final duration = candidate.durationSeconds;
+  if (duration != null &&
+      (!duration.isFinite || duration <= 0 || duration > 86400)) {
+    return null;
+  }
+  if (selection.album != null &&
+      (candidate.album == null ||
+          normalizedIdentity(selection.album!) !=
+              normalizedIdentity(candidate.album!))) {
+    return null;
+  }
+  if (selection.durationSeconds != null &&
+      (duration == null || (selection.durationSeconds! - duration).abs() > 2)) {
+    return null;
+  }
+  if (!_onlyKeys(source.extra, {
+        'metadataOnly',
+        'sourceDocumentId',
+        'rights',
+        'discoveryEvidence',
+      }) ||
+      source.extra['metadataOnly'] != true ||
+      source.extra['sourceDocumentId'] != 'cdcat:track:$id') {
+    return null;
+  }
+  final rights = source.extra['rights'];
+  if (rights is! Map ||
+      !_onlyKeys(rights, {
+        'source',
+        'sourceId',
+        'sourceUrl',
+        'license',
+        'licenseUrl',
+        'attribution',
+        'scope',
+      }) ||
+      rights['source'] != 'cdcat' ||
+      rights['sourceId'] != id ||
+      rights['sourceUrl'] != url ||
+      rights['license'] != 'CC BY-SA 4.0' ||
+      rights['licenseUrl'] !=
+          'https://creativecommons.org/licenses/by-sa/4.0/' ||
+      rights['attribution'] != 'CDCat contributors' ||
+      rights['scope'] != 'catalog metadata; excludes lyrics and artwork') {
+    return null;
+  }
+  final candidateMetadata = _cdcatMetadata(candidate.metadata, id);
+  final sourceMetadata = _cdcatMetadata(source.metadata, id);
+  if (candidateMetadata == null ||
+      sourceMetadata == null ||
+      jsonEncode(candidateMetadata) != jsonEncode(sourceMetadata)) {
+    return null;
+  }
+  final encoded = jsonEncode({
+    'version': 1,
+    'providerId': 'cdcat',
+    'sourceId': 'cdcat:$id',
+    'candidate': {
+      'id': id,
+      'title': candidate.title,
+      'artist': candidate.artist,
+      'album': ?candidate.album,
+      'durationSeconds': ?duration,
+      'url': url,
+    },
+    'metadata': candidateMetadata,
+    'rights': {
+      'source': 'cdcat',
+      'sourceId': id,
+      'sourceUrl': url,
+      'license': 'CC BY-SA 4.0',
+      'licenseUrl': 'https://creativecommons.org/licenses/by-sa/4.0/',
+      'attribution': 'CDCat contributors',
+      'scope': 'catalog metadata; excludes lyrics and artwork',
+    },
+    'attribution': source.attribution,
+    'retrievedAt': source.retrievedAt!.toUtc().toIso8601String(),
+    'matchKind': source.matchKind.name,
+    'matchReason': source.matchReason,
+  });
+  return utf8.encode(encoded).length <= 64 * 1024 ? encoded : null;
+}
+
+String? _validatedCdcatProjection(
+  SongCandidate selection,
+  SourceResult result,
+) {
+  final projection = _cdcatProjection(selection, result);
+  if (projection == null) return null;
+  final evidence = result.extra['discoveryEvidence'];
+  if (evidence is! Map ||
+      !_onlyKeys(evidence, {
+        'providerId',
+        'capabilities',
+        'searchCandidates',
+        'rejectedPayloads',
+        'unresolvedCandidates',
+        'acceptedPayloads',
+      }) ||
+      evidence['providerId'] != 'cdcat' ||
+      evidence['capabilities'] is! List ||
+      (evidence['capabilities'] as List).length != 2 ||
+      (evidence['capabilities'] as List).toSet().difference({
+        'catalog',
+        'metadata',
+      }).isNotEmpty) {
+    return null;
+  }
+  for (final key in [
+    'searchCandidates',
+    'rejectedPayloads',
+    'unresolvedCandidates',
+  ]) {
+    if (evidence[key] is! List || (evidence[key] as List).isNotEmpty) {
+      return null;
+    }
+  }
+  final accepted = evidence['acceptedPayloads'];
+  if (accepted is! List ||
+      accepted.length != 1 ||
+      accepted.single is! Map ||
+      !_boundedCdcatJson(accepted.single)) {
+    return null;
+  }
+  try {
+    final copy = SourceResult.fromJson(
+      Map<String, dynamic>.from(accepted.single as Map),
+    );
+    if (copy.extra.containsKey('discoveryEvidence')) return null;
+    return _cdcatProjection(selection, copy) == projection ? projection : null;
+  } catch (_) {
+    return null;
+  }
+}
+
 /// Shared by the UI and headless device tests; no result is fabricated on failure.
 class SourceDiscoveryService {
   SourceDiscoveryService(
@@ -171,6 +522,43 @@ class SourceDiscoveryService {
     SongCandidate selection, {
     Set<String>? enabledIds,
     void Function(ProviderCheck)? onProgress,
+    CancellationToken? cancel,
+    Map<String, CancellationToken> providerCancellation = const {},
+    Duration alternativeTimeout = const Duration(seconds: 30),
+  }) => _discover(
+    selection,
+    enabledIds: enabledIds,
+    onProgress: onProgress,
+    cancel: cancel,
+    providerCancellation: providerCancellation,
+    alternativeTimeout: alternativeTimeout,
+  );
+
+  /// Opt-in discovery path capable of reporting a narrowly validated CDCat
+  /// acceptance. It does not change the overridable generic discovery API.
+  Future<List<SourceResult>> discoverWithCdcatAcceptance(
+    SongCandidate selection, {
+    required void Function(CdcatAcceptedCapability) onCdcatAcceptance,
+    Set<String>? enabledIds,
+    void Function(ProviderCheck)? onProgress,
+    CancellationToken? cancel,
+    Map<String, CancellationToken> providerCancellation = const {},
+    Duration alternativeTimeout = const Duration(seconds: 30),
+  }) => _discover(
+    selection,
+    enabledIds: enabledIds,
+    onProgress: onProgress,
+    onCdcatAcceptance: onCdcatAcceptance,
+    cancel: cancel,
+    providerCancellation: providerCancellation,
+    alternativeTimeout: alternativeTimeout,
+  );
+
+  Future<List<SourceResult>> _discover(
+    SongCandidate selection, {
+    Set<String>? enabledIds,
+    void Function(ProviderCheck)? onProgress,
+    void Function(CdcatAcceptedCapability)? onCdcatAcceptance,
     CancellationToken? cancel,
     Map<String, CancellationToken> providerCancellation = const {},
     Duration alternativeTimeout = const Duration(seconds: 30),
@@ -706,7 +1094,14 @@ class SourceDiscoveryService {
                 selection,
                 cancel: local,
                 onAlternative: alternatives.add,
-                onCandidate: retainCandidate,
+                // In capability mode do not expose mutable provisional CDCat
+                // maps before the final accepted projection is frozen.
+                onCandidate:
+                    onCdcatAcceptance != null &&
+                        selection.providerId == 'cdcat' &&
+                        provider.definition.id == 'cdcat'
+                    ? null
+                    : retainCandidate,
                 stopAfterFirstChordCandidate: provider.definition.capabilities
                     .contains('chords'),
                 onSearchCandidates:
@@ -733,6 +1128,35 @@ class SourceDiscoveryService {
           local.throwIfCancelled();
           provided?.throwIfCancelled();
           cancel?.throwIfCancelled();
+          if (onCdcatAcceptance != null &&
+              selection.providerId == 'cdcat' &&
+              provider is ConfiguredBuiltinProvider &&
+              provider.delegate.runtimeType == CdcatProvider) {
+            final delegate = provider.delegate as CdcatProvider;
+            if (_trustedCdcatBinding(this, provider, delegate)) {
+              final projection = _validatedCdcatProjection(selection, result);
+              if (projection != null &&
+                  !retired() &&
+                  cancel?.isCancelled != true &&
+                  _trustedCdcatBinding(this, provider, delegate)) {
+                final capability = CdcatAcceptedCapability._(
+                  issuer: this,
+                  binding: provider,
+                  delegate: delegate,
+                  selection: selection,
+                  cancel: cancel,
+                  providerCancel: provided,
+                  projectionJson: projection,
+                );
+                try {
+                  onCdcatAcceptance(capability);
+                } catch (_) {
+                  // Observation cannot invalidate discovery results.
+                }
+              }
+            }
+          }
+          if (retired() || cancel?.isCancelled == true) continue;
           preferredResultIds[provider.definition.id] = result.id;
           for (final alternative in alternatives) {
             await retainCandidate(alternative);
@@ -2095,4 +2519,3 @@ class SourceDiscoveryService {
     }
   }
 }
-
