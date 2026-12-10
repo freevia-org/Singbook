@@ -1427,16 +1427,22 @@ class AppControllerAdapter extends VerseUiController {
     );
   }
 
+  bool _isOpenOpusWork(SongCandidate value) => value.providerId == 'openopus';
+
   SearchReferenceData _reference(SongCandidate value, DisplayMetadata display) {
     return SearchReferenceData(
       id: value.identity,
       providerId: value.providerId,
       providerName: _providerName(value.providerId),
       title: value.title,
-      artist: value.artist,
-      album: display.album,
-      durationSeconds: display.durationSeconds,
-      artworkUrl: display.artworkUrl,
+      artist: _isOpenOpusWork(value) ? '' : value.artist,
+      album: _isOpenOpusWork(value) ? null : display.album,
+      durationSeconds: _isOpenOpusWork(value) ? null : display.durationSeconds,
+      artworkUrl: _isOpenOpusWork(value) ? null : display.artworkUrl,
+      isComposition: _isOpenOpusWork(value),
+      composer: _isOpenOpusWork(value)
+          ? metaString(value.metadata['composer'])
+          : null,
       isHistoricalText: value.providerId == 'wikisource',
       sourceVariantLabel: _sourceVariantLabel(value),
     );
@@ -1558,7 +1564,8 @@ class AppControllerAdapter extends VerseUiController {
     final missing = [
       for (final group in groups)
         if (group.artworkUrl == null &&
-            group.representative.providerId != 'wikisource')
+            group.representative.providerId != 'wikisource' &&
+            !_isOpenOpusWork(group.representative))
           group.representative,
     ].take(20).toList();
     if (missing.isNotEmpty) {
@@ -1582,10 +1589,16 @@ class AppControllerAdapter extends VerseUiController {
       providerId: value.providerId,
       providerName: _providerName(value.providerId),
       title: value.title,
-      artist: value.artist,
-      album: group.album,
-      durationSeconds: group.durationSeconds,
-      artworkUrl: group.artworkUrl ?? app.artworkLookups[value.identity],
+      artist: _isOpenOpusWork(value) ? '' : value.artist,
+      album: _isOpenOpusWork(value) ? null : group.album,
+      durationSeconds: _isOpenOpusWork(value) ? null : group.durationSeconds,
+      artworkUrl: _isOpenOpusWork(value)
+          ? null
+          : group.artworkUrl ?? app.artworkLookups[value.identity],
+      isComposition: _isOpenOpusWork(value),
+      composer: _isOpenOpusWork(value)
+          ? metaString(value.metadata['composer'])
+          : null,
       isHistoricalText: value.providerId == 'wikisource',
       sourceNames: names,
       sourceVariantLabel: _sourceVariantLabel(value),

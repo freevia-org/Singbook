@@ -30,6 +30,34 @@ List<List<String>> _ids(List<SearchRecordingGroup> groups) => [
 ];
 
 void main() {
+  test('Open Opus never donates recording facts even without valid scope', () {
+    for (final metadata in <JsonMap>[
+      {},
+      {'identityScope': 'recording'},
+    ]) {
+      final groups = groupSearchRecordings([
+        _row(
+          'openopus',
+          album: 'False Album',
+          duration: 123,
+          artwork: _art,
+          metadata: metadata,
+        ),
+        _row('genius'),
+      ], preferredProviderId: 'genius');
+      expect(groups, hasLength(2));
+      final normal = groups.singleWhere(
+        (g) => g.representative.providerId == 'genius',
+      );
+      expect(normal.members, hasLength(1));
+      expect(normal.album, isNull);
+      expect(normal.durationSeconds, isNull);
+      expect(normal.artworkUrl, isNull);
+      expect(normal.selection.metadata[rowAlbumKey], isNull);
+      expect(normal.selection.metadata[rowDurationKey], isNull);
+    }
+  });
+
   test('one recording from several catalogs becomes one group', () {
     final groups = groupSearchRecordings([
       _row('betterlyrics', album: 'Demo Album', duration: 269),

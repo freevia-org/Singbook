@@ -894,7 +894,9 @@ class _VerseHomeScreenState extends State<VerseHomeScreen> {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Text(
-                        item.artist,
+                        item.isComposition && item.composer != null
+                            ? '${l10n.editorComposerField}: ${item.composer}'
+                            : item.artist,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -927,6 +929,11 @@ class _VerseHomeScreenState extends State<VerseHomeScreen> {
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
                       ),
+                    ),
+                  if (item.isComposition)
+                    Text(
+                      l10n.providerDescCompositionMetadataOnly,
+                      style: Theme.of(context).textTheme.bodySmall,
                     ),
                   if (item.isHistoricalText)
                     Text(

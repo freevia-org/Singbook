@@ -286,13 +286,16 @@ class SearchReferenceData {
     this.artworkUrl,
     this.matchReason,
     this.isHistoricalText = false,
+    this.isComposition = false,
+    this.composer,
     this.sourceNames = const [],
     this.sourceVariantLabel,
   });
   final String id, title, artist, providerId, providerName;
   final String? album, artworkUrl, matchReason;
   final double? durationSeconds;
-  final bool isHistoricalText;
+  final bool isHistoricalText, isComposition;
+  final String? composer;
 
   /// Publisher's literal label for the selected source text, not a language
   /// or recording claim. This stays separate from the work's title and album.

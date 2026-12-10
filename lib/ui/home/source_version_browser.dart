@@ -234,7 +234,11 @@ class _SourceVersionBrowserState extends State<_SourceVersionPages> {
       version.savedSongId != null;
 
   Future<void> _open() async {
-    if (_saving) return;
+    if (_saving ||
+        widget.controller.state.comparison == null ||
+        widget.controller.state.comparison!.reference.isComposition) {
+      return;
+    }
     final version = _current[_visibleId];
     if (version == null || !_canOpen(version)) return;
     // The highlighted version is the Save target even while its page slides
@@ -271,7 +275,9 @@ class _SourceVersionBrowserState extends State<_SourceVersionPages> {
       });
     }
     final version = _current[_visibleId];
-    final ready = countDistinctVersions(_current.values, _canOpen);
+    final ready = comparison.reference.isComposition
+        ? 0
+        : countDistinctVersions(_current.values, _canOpen);
     final checked = comparison.providerChecks
         .where((c) => c.state != 'pending')
         .length;
@@ -417,7 +423,13 @@ class _SourceVersionBrowserState extends State<_SourceVersionPages> {
                         comparison.reference.title,
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
-                      Text(comparison.reference.artist),
+                      Text(
+                        comparison.reference.isComposition
+                            ? '${l10n.editorComposerField}: ${comparison.reference.composer ?? ""}'
+                            : comparison.reference.artist,
+                      ),
+                      if (comparison.reference.isComposition)
+                        Text(l10n.providerDescCompositionMetadataOnly),
                       const SizedBox(height: 20),
                       if (filteredEmpty)
                         VerseEmptyState(
@@ -531,7 +543,9 @@ class _SourceVersionBrowserState extends State<_SourceVersionPages> {
                       ? 'save-open-lyrics'
                       : 'preview-save-open',
                 ),
-                onPressed: _saving || (version != null && _canOpen(version))
+                onPressed:
+                    !comparison.reference.isComposition &&
+                        (_saving || (version != null && _canOpen(version)))
                     ? _open
                     : null,
                 icon: _saving
@@ -738,14 +752,20 @@ class _VersionDocumentState extends State<_VersionDocument>
     final notes = _notes;
     final hasBody = _hasBody;
     // The version's own release comes first; the selected song fills gaps.
-    final album = version.album?.trim().isNotEmpty == true
+    final album = widget.reference.isComposition
+        ? null
+        : version.album?.trim().isNotEmpty == true
         ? version.album!
         : widget.reference.album;
-    final artworkUrl = version.artworkUrl?.isNotEmpty == true
+    final artworkUrl = widget.reference.isComposition
+        ? null
+        : version.artworkUrl?.isNotEmpty == true
         ? version.artworkUrl
         : widget.reference.artworkUrl;
     final metadata = [
-      widget.reference.artist,
+      widget.reference.isComposition
+          ? '${l10n.editorComposerField}: ${widget.reference.composer ?? ""}'
+          : widget.reference.artist,
       if (widget.reference.sourceVariantLabel case final variant?)
         formatSourceVariantLabel(variant),
       if (album?.trim().isNotEmpty == true && album!.toLowerCase() != 'unknown')
@@ -799,38 +819,42 @@ class _VersionDocumentState extends State<_VersionDocument>
               runSpacing: widget.compactLandscape ? 0 : 4,
               children: [
                 _Capability(
-                  version.sameRecording
+                  version.sameRecording && !widget.reference.isComposition
                       ? Icons.verified_outlined
                       : Icons.help_outline_rounded,
-                  version.sameRecording
+                  widget.reference.isComposition
+                      ? l10n.providerDescCompositionMetadataOnly
+                      : version.sameRecording
                       ? l10n.searchMatchExact
                       : version.matchSummary.isNotEmpty
                       ? localizedMatchReason(l10n, version.matchSummary)
                       : l10n.searchMatchUnverified,
                 ),
-                if (version.hasLyrics)
+                if (!widget.reference.isComposition && version.hasLyrics)
                   _Capability(
                     Icons.lyrics_outlined,
                     l10n.providerCapabilityLyrics,
                   ),
-                if (version.hasChords)
+                if (!widget.reference.isComposition && version.hasChords)
                   _Capability(
                     Icons.music_note_rounded,
                     l10n.providerCapabilityChords,
                   ),
-                if (version.durationSeconds != null)
+                if (!widget.reference.isComposition &&
+                    version.durationSeconds != null)
                   _Capability(
                     Icons.timer_outlined,
                     '${l10n.searchVersionDuration}: ${formatDuration(version.durationSeconds!)}',
                   ),
-                _Capability(
-                  Icons.schedule_rounded,
-                  version.hasTiming
-                      ? l10n.playerTimedLyrics
-                      : version.durationSeconds != null
-                      ? l10n.playerEstimatedPace
-                      : l10n.searchTimingUnavailable,
-                ),
+                if (!widget.reference.isComposition)
+                  _Capability(
+                    Icons.schedule_rounded,
+                    version.hasTiming
+                        ? l10n.playerTimedLyrics
+                        : version.durationSeconds != null
+                        ? l10n.playerEstimatedPace
+                        : l10n.searchTimingUnavailable,
+                  ),
               ],
             ),
             if ((version.sourceCount ?? 0) > 1 && !widget.compactLandscape) ...[
@@ -852,8 +876,8 @@ class _VersionDocumentState extends State<_VersionDocument>
                 style: theme.textTheme.bodySmall?.copyWith(color: colors.error),
               ),
             if (!hasBody) Text(l10n.searchPreviewUnavailable),
-            ..._lyricWidgets,
-            if (notes.isNotEmpty)
+            if (!widget.reference.isComposition) ..._lyricWidgets,
+            if (!widget.reference.isComposition && notes.isNotEmpty)
               ExpansionTile(
                 key: ValueKey('preview-notes-${version.id}'),
                 title: Text(l10n.searchArrangementNotes),
