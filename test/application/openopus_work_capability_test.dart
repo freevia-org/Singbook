@@ -9,6 +9,8 @@ import 'package:singbook/data/library_repository.dart';
 import 'package:singbook/providers/core/service.dart';
 import 'package:singbook/providers/extra/openopus.dart';
 import 'package:singbook/providers/provider.dart';
+import 'package:singbook/providers/source_catalog.dart';
+import 'package:singbook/providers/source_catalog_client.dart';
 
 class _SpoofProvider implements LyricsProvider {
   @override
@@ -269,4 +271,162 @@ void main() {
       other.dispose();
     }
   });
+  SourceCatalog catalog(int revision, {String status = 'active'}) =>
+      SourceCatalog.fromJson({
+        'schemaVersion': 1,
+        'extractionSchemaVersion': 1,
+        'revision': revision,
+        'publishedAt': '2026-12-10T00:00:00Z',
+        'sources': [
+          {
+            'id': 'openopus',
+            'name': 'Open Opus',
+            'adapter': 'builtin',
+            'status': status,
+            'revision': status == 'active' ? 1 : 2,
+            'capabilities': ['catalog', 'metadata'],
+            'enabledByDefault': true,
+            'accessMode': 'publicApi',
+            'website': 'https://openopus.org/',
+            'hosts': [],
+          },
+        ],
+      });
+  SourceCatalogRuntime attachRuntime(LyricsProvider builtin) {
+    final runtime = SourceCatalogRuntime(
+      builtins: [builtin],
+      createProvider: (_) => throw StateError('unexpected'),
+    );
+    runtime.apply(catalog(1));
+    app.discovery.catalogClient = SourceCatalogClient(
+      runtime: runtime,
+      transport: transport,
+      loadBundled: () async => '',
+      readCache: () async => null,
+      writeCache: (_) async {},
+    );
+    return runtime;
+  }
+
+  test(
+    'active catalog wrapper uses concrete delegate and exact binding',
+    () async {
+      final runtime = attachRuntime(provider);
+      expect(runtime.providers.single, isA<ConfiguredBuiltinProvider>());
+      final first = (await app.searchOpenOpusWorks('Fantasy')).single;
+      expect(
+        (await app.resolveOpenOpusWork(first)).composer,
+        'Robert Schumann',
+      );
+      final old = (await app.searchOpenOpusWorks('Fantasy')).single;
+      runtime.apply(catalog(2));
+      final count = urls.length;
+      await expectLater(
+        app.resolveOpenOpusWork(old),
+        throwsA(isA<ProviderException>()),
+      );
+      expect(urls.length, count);
+      final fresh = (await app.searchOpenOpusWorks('Fantasy')).single;
+      expect((await app.resolveOpenOpusWork(fresh)).title, 'Fantasy');
+      runtime.apply(catalog(3, status: 'disabled'));
+      final disabledCount = urls.length;
+      await expectLater(
+        app.searchOpenOpusWorks('Fantasy'),
+        throwsA(isA<ProviderException>()),
+      );
+      expect(urls.length, disabledCount);
+    },
+  );
+  test(
+    'in-flight resolution cannot survive catalog wrapper replacement',
+    () async {
+      final runtime = attachRuntime(provider);
+      final choice = (await app.searchOpenOpusWorks('Fantasy')).single;
+      gate = Completer<http.Response>();
+      final count = urls.length;
+      final pending = app.resolveOpenOpusWork(choice);
+      final rejected = expectLater(pending, throwsA(isA<ProviderException>()));
+      while (urls.length == count) {
+        await Future<void>.delayed(Duration.zero);
+      }
+      runtime.apply(catalog(2));
+      gate!.complete(
+        http.Response(
+          jsonEncode({
+            'status': {'success': 'true'},
+            'composer': composer,
+            'work': work,
+          }),
+          200,
+        ),
+      );
+      await rejected;
+    },
+  );
+  test('catalog wrapper with fake or nested delegate is rejected', () async {
+    for (final make in <LyricsProvider Function()>[
+      () => _SpoofProvider(),
+      () => ConfiguredBuiltinProvider(catalog(1).sources.single, provider),
+    ]) {
+      final runtime = attachRuntime(make());
+      expect(runtime.providers.single, isA<ConfiguredBuiltinProvider>());
+      final count = urls.length;
+      await expectLater(
+        app.searchOpenOpusWorks('Fantasy'),
+        throwsA(isA<ProviderException>()),
+      );
+      expect(urls.length, count);
+    }
+  });
+  test('a wrapper outside the active catalog runtime is rejected', () async {
+    final wrapper = ConfiguredBuiltinProvider(
+      catalog(1).sources.single,
+      provider,
+    );
+    final other = AppController(
+      repository: repo,
+      discovery: SourceDiscoveryService([wrapper]),
+    );
+    await other.initialize();
+    other.settings = {
+      ...other.settings,
+      'providers': {'openopus': true},
+    };
+    try {
+      final count = urls.length;
+      await expectLater(
+        other.searchOpenOpusWorks('Fantasy'),
+        throwsA(isA<ProviderException>()),
+      );
+      expect(urls.length, count);
+    } finally {
+      other.dispose();
+    }
+  });
+  test(
+    'in-flight search cannot issue a choice after catalog replacement',
+    () async {
+      final runtime = attachRuntime(provider);
+      gate = Completer<http.Response>();
+      final count = urls.length;
+      final pending = app.searchOpenOpusWorks('Fantasy');
+      final rejected = expectLater(pending, throwsA(isA<ProviderException>()));
+      while (urls.length == count) {
+        await Future<void>.delayed(Duration.zero);
+      }
+      runtime.apply(catalog(2));
+      gate!.complete(
+        http.Response(
+          jsonEncode({
+            'status': {'success': 'true'},
+            'results': [
+              {'composer': composer, 'work': work},
+            ],
+          }),
+          200,
+        ),
+      );
+      await rejected;
+    },
+  );
 }

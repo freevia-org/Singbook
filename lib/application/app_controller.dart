@@ -694,8 +694,11 @@ class AppController extends ChangeNotifier {
       ? (settings['providers'] as Map)[id] as bool
       : providers.firstWhere((p) => p.id == id).enabledByDefault;
 
-  final Map<OpenOpusWorkChoice, SongCandidate> _openOpusChoices =
-      Map.identity();
+  final Map<
+    OpenOpusWorkChoice,
+    ({SongCandidate row, LyricsProvider binding, OpenOpusProvider delegate})
+  >
+  _openOpusChoices = Map.identity();
   CancellationToken? _openOpusCancel;
   int _openOpusEpoch = 0;
 
@@ -707,31 +710,52 @@ class AppController extends ChangeNotifier {
     _openOpusChoices.clear();
   }
 
-  OpenOpusProvider _trustedOpenOpus() {
+  ({LyricsProvider binding, OpenOpusProvider delegate}) _trustedOpenOpus() {
     if (_disposed || !providerEnabled('openopus')) {
       throw const ProviderException('not_configured');
     }
     final matches = discovery.providers
         .where((p) => p.definition.id == 'openopus')
         .toList();
-    if (matches.length != 1 ||
-        matches.single.runtimeType != OpenOpusProvider ||
-        !matches.single.definition.configured) {
+    if (matches.length != 1 || !matches.single.definition.configured) {
       throw const ProviderException('not_configured');
     }
-    return matches.single as OpenOpusProvider;
+    final binding = matches.single;
+    if (binding.runtimeType == OpenOpusProvider) {
+      return (binding: binding, delegate: binding as OpenOpusProvider);
+    }
+    final runtime = discovery.catalogClient?.runtime;
+    if (binding is ConfiguredBuiltinProvider &&
+        runtime?.catalog != null &&
+        runtime!.providers.any((p) => identical(p, binding)) &&
+        runtime.catalog!.sources.any((e) => identical(e, binding.entry)) &&
+        binding.entry.adapter == 'builtin' &&
+        binding.entry.id == 'openopus' &&
+        binding.entry.isActive &&
+        binding.delegate.runtimeType == OpenOpusProvider) {
+      return (binding: binding, delegate: binding.delegate as OpenOpusProvider);
+    }
+    throw const ProviderException('not_configured');
   }
+
+  bool _sameOpenOpusBinding(
+    ({LyricsProvider binding, OpenOpusProvider delegate}) expected,
+    ({LyricsProvider binding, OpenOpusProvider delegate}) current,
+  ) =>
+      identical(expected.binding, current.binding) &&
+      identical(expected.delegate, current.delegate);
 
   /// Search only the concrete trusted provider. Choices are not recordings,
   /// are never installed as controller selection, and are not serializable.
   Future<List<OpenOpusWorkChoice>> searchOpenOpusWorks(String query) async {
     cancelOpenOpusWork();
-    final provider = _trustedOpenOpus();
+    final trusted = _trustedOpenOpus();
     final epoch = _openOpusEpoch;
     final token = _openOpusCancel = CancellationToken();
-    final rows = await provider.search(query, cancel: token);
+    final rows = await trusted.delegate.search(query, cancel: token);
     token.throwIfCancelled();
-    if (epoch != _openOpusEpoch || !identical(provider, _trustedOpenOpus())) {
+    if (epoch != _openOpusEpoch ||
+        !_sameOpenOpusBinding(trusted, _trustedOpenOpus())) {
       throw const ProviderException('cancelled');
     }
     final choices = <OpenOpusWorkChoice>[];
@@ -752,7 +776,7 @@ class AppController extends ChangeNotifier {
         throw const ProviderException('invalid_response');
       }
       final choice = OpenOpusWorkChoice._(row.id, row.title, composer);
-      _openOpusChoices[choice] = SongCandidate(
+      final rowCopy = SongCandidate(
         providerId: 'openopus',
         id: row.id,
         title: row.title,
@@ -764,6 +788,11 @@ class AppController extends ChangeNotifier {
           'subtitle': ?subtitle,
         },
       );
+      _openOpusChoices[choice] = (
+        row: rowCopy,
+        binding: trusted.binding,
+        delegate: trusted.delegate,
+      );
       choices.add(choice);
     }
     return List.unmodifiable(choices);
@@ -774,17 +803,23 @@ class AppController extends ChangeNotifier {
   Future<OpenOpusWorkDetails> resolveOpenOpusWork(
     OpenOpusWorkChoice choice,
   ) async {
-    final provider = _trustedOpenOpus();
-    final row = _openOpusChoices.remove(choice);
-    if (row == null) throw const ProviderException('invalid_selection');
+    final trusted = _trustedOpenOpus();
+    final issued = _openOpusChoices.remove(choice);
+    if (issued == null ||
+        !identical(issued.binding, trusted.binding) ||
+        !identical(issued.delegate, trusted.delegate)) {
+      throw const ProviderException('invalid_selection');
+    }
+    final row = issued.row;
     // Consuming one choice invalidates the rest and prevents replay.
     _openOpusChoices.clear();
     _openOpusCancel?.cancel();
     final token = _openOpusCancel = CancellationToken();
     final epoch = ++_openOpusEpoch;
-    final result = await provider.resolve(row, cancel: token);
+    final result = await trusted.delegate.resolve(row, cancel: token);
     token.throwIfCancelled();
-    if (epoch != _openOpusEpoch || !identical(provider, _trustedOpenOpus())) {
+    if (epoch != _openOpusEpoch ||
+        !_sameOpenOpusBinding(trusted, _trustedOpenOpus())) {
       throw const ProviderException('cancelled');
     }
     final actual = result.candidate;
