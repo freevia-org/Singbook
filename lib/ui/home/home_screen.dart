@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../composition_work_details_view.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import '../../l10n/generated/app_localizations.dart';
@@ -329,6 +330,28 @@ class _VerseHomeScreenState extends State<VerseHomeScreen> {
   Widget _content(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final state = widget.state;
+    final work = state.compositionWorkDetails;
+    if (state.homeListMode == HomeListMode.online && work != null) {
+      return Column(
+        children: [
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: widget.controller.closeCompositionWork,
+              icon: const Icon(Icons.arrow_back),
+              label: Text(l10n.navBack),
+            ),
+          ),
+          Expanded(child: CompositionWorkDetailsView(state: work)),
+          if (!work.isLoading && work.details == null)
+            TextButton(
+              onPressed: () =>
+                  unawaited(widget.controller.retryCompositionWork()),
+              child: Text(l10n.actionRetry),
+            ),
+        ],
+      );
+    }
     if (state.homeListMode == HomeListMode.online && state.comparison != null) {
       return _comparison(context, l10n, state.comparison!);
     }

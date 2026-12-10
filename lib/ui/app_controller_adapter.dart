@@ -25,6 +25,7 @@ import 'adapter_metadata.dart';
 import 'player_duration.dart';
 import 'song_search.dart';
 import 'verse_ui_state.dart';
+import 'composition_work_details_state.dart';
 
 typedef AppAppearance = ({
   String palette,
@@ -253,6 +254,24 @@ class AppControllerAdapter extends VerseUiController {
   String? _observedSearchCatalogId;
   int? _observedSourceCatalogRevision;
   int _catalogRequestRevision = 0, _catalogChangeRevision = 0;
+  final Map<String, OpenOpusWorkChoice> _workChoices = {};
+  CompositionWorkDetailsState? _workDetails;
+  LoadState _workSearchState = LoadState.idle;
+  String? _workSearchError, _workQuery;
+  OpenOpusWorkChoice? _workSelected;
+  int _workEpoch = 0;
+
+  void _clearCompositionWork() {
+    _workEpoch++;
+    app.cancelOpenOpusWork();
+    _workChoices.clear();
+    _workDetails = null;
+    _workSelected = null;
+    _workSearchState = LoadState.idle;
+    _workSearchError = null;
+    _workQuery = null;
+  }
+
   String? _versionOrderReferenceId;
   final Map<String, int> _versionArrivalOrder = {};
   int _nextVersionArrivalOrder = 0;
@@ -322,11 +341,21 @@ class AppControllerAdapter extends VerseUiController {
   }
 
   void _onAppChanged() {
+    final catalogId = app.searchCatalogId;
+    final revision = app.discovery.catalogClient?.runtime.catalog?.revision;
+    final workProviders = app.providers.where((p) => p.id == 'openopus').toList();
+    if ((_workDetails != null ||
+            _workChoices.isNotEmpty ||
+            _workSearchState == LoadState.loading) &&
+        (!app.providerEnabled('openopus') ||
+            catalogId != 'openopus' ||
+            workProviders.length != 1 || !workProviders.single.configured ||
+            _observedSourceCatalogRevision != revision)) {
+      _clearCompositionWork();
+    }
     if (!identical(_comparisonMetadata?.selection, app.selection)) {
       _comparisonMetadata = null;
     }
-    final catalogId = app.searchCatalogId;
-    final revision = app.discovery.catalogClient?.runtime.catalog?.revision;
     if (_observedSearchCatalogId != catalogId ||
         _observedSourceCatalogRevision != revision) {
       _observedSearchCatalogId = catalogId;
@@ -343,7 +372,10 @@ class AppControllerAdapter extends VerseUiController {
     notifyListeners();
   }
 
-  int _beginNavigationIntent() => ++_navigationIntentRevision;
+  int _beginNavigationIntent() {
+    _clearCompositionWork();
+    return ++_navigationIntentRevision;
+  }
 
   bool _isCurrentNavigationIntent(int revision) =>
       !_disposed && revision == _navigationIntentRevision;
@@ -613,7 +645,13 @@ class AppControllerAdapter extends VerseUiController {
       estimatedStarts: hasActiveTimedCues ? null : estimatedStarts,
     );
     final recent = _recentItems(opens);
-    final comparison = _route == VerseRoute.main ? _comparison() : null;
+    final workMode =
+        _route == VerseRoute.main &&
+        _homeMode == HomeListMode.online &&
+        app.searchCatalogId == 'openopus';
+    final comparison = _route == VerseRoute.main && !workMode
+        ? _comparison()
+        : null;
     final catalog = _catalogProjection();
     final groups = _catalogGroups(catalog);
     final catalogPreparing =
@@ -653,8 +691,23 @@ class AppControllerAdapter extends VerseUiController {
       favoritesOnly: _favoritesOnly,
       startupSongsView: _startupSongsView(app.settings['startupSongsView']),
       query: _query,
-      autocomplete: _searchRows(groups),
-      searchState: comparison != null
+      autocomplete: workMode
+          ? [
+              for (final choice in _workChoices.values)
+                SearchReferenceData(
+                  id: 'openopus:${choice.id}',
+                  providerId: 'openopus',
+                  providerName: 'Open Opus',
+                  title: choice.title,
+                  artist: '',
+                  composer: choice.composer,
+                  isComposition: true,
+                ),
+            ]
+          : _searchRows(groups),
+      searchState: workMode
+          ? _workSearchState
+          : comparison != null
           ? LoadState.loaded
           : _query.trim().length >= 2 && _query != app.query
           ? LoadState.loading
@@ -665,8 +718,13 @@ class AppControllerAdapter extends VerseUiController {
           : app.suggestions.isNotEmpty
           ? LoadState.loaded
           : LoadState.idle,
-      searchError: comparison == null ? app.errorCode : null,
+      searchError: workMode
+          ? _workSearchError
+          : comparison == null
+          ? app.errorCode
+          : null,
       comparison: comparison,
+      compositionWorkDetails: workMode ? _workDetails : null,
       recent: recent,
       recentHasMore: app.hasMoreRecent,
       loadingMoreRecent: _loadingMoreRecent,
@@ -1571,7 +1629,10 @@ class AppControllerAdapter extends VerseUiController {
     if (missing.isNotEmpty) {
       scheduleMicrotask(() => app.requestArtwork(missing));
     }
-    return groups.map(_groupReference).toList();
+    return groups
+        .where((group) => group.representative.providerId != 'openopus')
+        .map(_groupReference)
+        .toList();
   }
 
   /// One search row per recording. The representative's identity is what a
@@ -2472,6 +2533,7 @@ class AppControllerAdapter extends VerseUiController {
 
   @override
   void setHomeListMode(HomeListMode mode) {
+    _clearCompositionWork();
     _searchDebounce?.cancel();
     if (mode == HomeListMode.favorites) {
       // Compatibility for persisted and older callers: Favorites is the
@@ -2514,6 +2576,7 @@ class AppControllerAdapter extends VerseUiController {
 
   @override
   void setQuery(String value) {
+    if (_query != value) _clearCompositionWork();
     final online = _homeMode == HomeListMode.online;
     if (online && _query.trim() != value.trim()) {
       _cachedAutocomplete = const [];
@@ -2641,6 +2704,39 @@ class AppControllerAdapter extends VerseUiController {
     final request = ++_catalogRequestRevision;
     final catalog = app.searchCatalogId;
     _lastCatalogQuery = query.trim();
+    if (catalog == 'openopus') {
+      _clearCompositionWork();
+      _selectedQuery = null;
+      _selectedVersionId = null;
+      final epoch = _workEpoch;
+      _workQuery = query;
+      _workSearchState = LoadState.loading;
+      notifyListeners();
+      try {
+        final choices = await app.searchOpenOpusWorks(query);
+        if (_disposed ||
+            epoch != _workEpoch ||
+            request != _catalogRequestRevision ||
+            app.searchCatalogId != 'openopus' ||
+            _query != query) {
+          return;
+        }
+        for (final choice in choices) {
+          _workChoices['openopus:${choice.id}'] = choice;
+        }
+        _workSearchState = LoadState.loaded;
+      } catch (_) {
+        if (_disposed ||
+            epoch != _workEpoch ||
+            request != _catalogRequestRevision) {
+          return;
+        }
+        _workSearchState = LoadState.failed;
+        _workSearchError = 'search_failed';
+      }
+      notifyListeners();
+      return;
+    }
     await app.search(query);
     if (_disposed ||
         request != _catalogRequestRevision ||
@@ -2725,6 +2821,42 @@ class AppControllerAdapter extends VerseUiController {
 
   @override
   Future<void> selectReference(SearchReferenceData reference) async {
+    if (reference.providerId == 'openopus') {
+      if (app.searchCatalogId != 'openopus' || !app.providerEnabled('openopus')) {
+        return;
+      }
+      final choice = _workChoices[reference.id];
+      if (choice == null) return;
+      _workSelected = choice;
+      _workChoices.clear();
+      _workDetails = const CompositionWorkDetailsState.loading();
+      final epoch = ++_workEpoch;
+      notifyListeners();
+      try {
+        final details = await app.resolveOpenOpusWork(choice);
+        if (_disposed ||
+            epoch != _workEpoch ||
+            !app.providerEnabled('openopus') ||
+            app.searchCatalogId != 'openopus') {
+          return;
+        }
+        _workDetails = CompositionWorkDetailsState.ready(
+          CompositionWorkDetails(
+            title: details.title,
+            composer: details.composer,
+            source: 'Open Opus',
+            attribution: details.attribution,
+            subtitle: details.subtitle,
+          ),
+        );
+      } catch (_) {
+        if (_disposed || epoch != _workEpoch) return;
+        _workDetails = const CompositionWorkDetailsState.unavailable();
+      }
+      notifyListeners();
+      return;
+    }
+    _clearCompositionWork();
     final request = _catalogRequestRevision;
     final candidates = app.suggestions.isNotEmpty
         ? app.suggestions
@@ -2753,6 +2885,7 @@ class AppControllerAdapter extends VerseUiController {
 
   @override
   Future<void> retrySelectedSongDiscovery() async {
+    if (_workDetails != null) return;
     final candidate = app.selection;
     if (candidate == null) return;
     _selectedVersionId = null;
@@ -2763,6 +2896,65 @@ class AppControllerAdapter extends VerseUiController {
     if (_disposed || app.selection?.identity != candidate.identity) return;
     _chooseFallbackVersion();
     notifyListeners();
+  }
+
+  @override
+  void closeCompositionWork() {
+    final query = _workQuery;
+    _clearCompositionWork();
+    notifyListeners();
+    if (query != null && query == _query && app.searchCatalogId == 'openopus' &&
+        app.providerEnabled('openopus') && _homeMode == HomeListMode.online) {
+      unawaited(_searchCatalog(query));
+    }
+  }
+
+  @override
+  Future<void> retryCompositionWork() async {
+    final old = _workSelected;
+    final query = _workQuery;
+    if (old == null ||
+        query == null ||
+        app.searchCatalogId != 'openopus' ||
+        !app.providerEnabled('openopus')) {
+      return;
+    }
+    _workDetails = const CompositionWorkDetailsState.loading();
+    final epoch = ++_workEpoch;
+    notifyListeners();
+    try {
+      final choices = await app.searchOpenOpusWorks(query);
+      if (_disposed ||
+          epoch != _workEpoch ||
+          app.searchCatalogId != 'openopus' ||
+          !app.providerEnabled('openopus')) {
+        return;
+      }
+      final matches = choices
+          .where(
+            (c) =>
+                c.id == old.id &&
+                c.title == old.title &&
+                c.composer == old.composer,
+          )
+          .toList();
+      if (matches.length != 1) throw StateError('work_unavailable');
+      final choice = matches.single;
+      _workChoices['openopus:${choice.id}'] = choice;
+      await selectReference(
+        SearchReferenceData(
+          id: 'openopus:${choice.id}',
+          providerId: 'openopus',
+          title: choice.title,
+          artist: '',
+          isComposition: true,
+        ),
+      );
+    } catch (_) {
+      if (_disposed || epoch != _workEpoch) return;
+      _workDetails = const CompositionWorkDetailsState.unavailable();
+      notifyListeners();
+    }
   }
 
   void _chooseFallbackVersion() {
@@ -2804,6 +2996,7 @@ class AppControllerAdapter extends VerseUiController {
 
   @override
   Future<void> saveVersion(String versionId) {
+    if (_workDetails != null) return Future<void>.value();
     if (_savingSelectedVersion) return Future<void>.value();
     if (_selectedVersionId != versionId) selectVersion(versionId);
     return saveSelectedVersion();
@@ -2811,6 +3004,7 @@ class AppControllerAdapter extends VerseUiController {
 
   @override
   Future<void> saveSelectedVersion() async {
+    if (_workDetails != null) return;
     if (_savingSelectedVersion) return;
     _savingSelectedVersion = true;
     try {
@@ -4336,6 +4530,10 @@ class AppControllerAdapter extends VerseUiController {
 
   @override
   Future<void> back() async {
+    if (_workDetails != null) {
+      closeCompositionWork();
+      return;
+    }
     _beginNavigationIntent();
     _stopPlayer();
     if (_route == VerseRoute.editor) {

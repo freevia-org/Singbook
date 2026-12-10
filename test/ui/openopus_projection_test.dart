@@ -10,7 +10,7 @@ import 'package:singbook/ui/verse_ui_state.dart';
 void main() {
   sqfliteFfiInit();
   test(
-    'adapter projects composition separately from ordinary recording',
+    'untrusted generic composition rows are hidden while recordings remain',
     () async {
       final repo = await LibraryRepository.open(
         path: inMemoryDatabasePath,
@@ -49,13 +49,7 @@ void main() {
         app.query = 'Fantasy';
         app.suggestions = [work, song];
         final rows = ui.state.autocomplete;
-        final projectedWork = rows.singleWhere((r) => r.id == work.identity);
-        expect(projectedWork.isComposition, true);
-        expect(projectedWork.composer, 'Robert Schumann');
-        expect(projectedWork.artist, isEmpty);
-        expect(projectedWork.album, isNull);
-        expect(projectedWork.durationSeconds, isNull);
-        expect(projectedWork.artworkUrl, isNull);
+        expect(rows.any((r) => r.id == work.identity), false);
         const forged = SongCandidate(
           providerId: 'openopus',
           id: '7',
@@ -66,11 +60,7 @@ void main() {
         ui.setQuery('Forged');
         app.query = 'Forged';
         app.suggestions = [forged];
-        final safe = ui.state.autocomplete.single;
-        expect(safe.isComposition, true);
-        expect(safe.composer, isNull);
-        expect(safe.artist, isEmpty);
-        expect(safe.album, isNull);
+        expect(ui.state.autocomplete, isEmpty);
         ui.setQuery('Fantasy');
         app.query = 'Fantasy';
         app.suggestions = [work, song];
@@ -78,11 +68,7 @@ void main() {
         expect(projectedSong.isComposition, false);
         expect(projectedSong.artist, 'Artist');
         expect(projectedSong.album, 'Album');
-        await ui.selectReference(projectedWork);
-        expect(ui.state.comparison!.reference.isComposition, true);
-        expect(ui.state.comparison!.reference.composer, 'Robert Schumann');
-        expect(ui.state.comparison!.reference.album, isNull);
-        expect(ui.state.comparison!.reference.artworkUrl, isNull);
+        expect(app.selection, isNull);
       } finally {
         ui.dispose();
         app.dispose();
