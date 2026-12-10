@@ -933,6 +933,20 @@
       ],
       "endpoint": "https://ndlsearch.ndl.go.jp/api/sru",
       "reason": "Japanese historical recording-reference metadata candidate. NDL documents SRU XML and OpenSearch RSS; official request examples do not show an API key. Its Historical Recordings dataset lists title, lyricist, composer, performer, label, release date, product number, genre and digital persistent ID, but the collection also includes non-music recordings. NDL describes the downloadable bibliographic dataset as public domain without procedures, excluding referenced media; this does not establish a license for all API providers. Commercial API users generally must apply except for licensed provider metadata, and the thumbnail API has separate requirements; attribution and access conditions apply. A single public metadata ZIP request returned HTTP 200 on 10 December 2026; two distinct PID rows extracted from its one TSV had overlapping product numbers and missing dates, demonstrating that catalog number alone is not identity. No media or general API was requested; these samples are not independent app extraction canaries. Defer pending provider-specific access/rights, explicit recording identity and role handling, two independent live app canaries, compatible integration, and native/cloud validation."
+    },
+    {
+      "id": "songline-songbook",
+      "name": "Songline public-domain songbook",
+      "firstSeen": "2026-12-10",
+      "lastChecked": "2026-12-10",
+      "status": "deferred",
+      "documentation": [
+        "https://github.com/mbhewitt/songline",
+        "https://github.com/mbhewitt/songline/blob/main/docs/song-format.md",
+        "https://github.com/mbhewitt/songline/blob/main/CONTRIBUTING.md"
+      ],
+      "endpoint": "https://github.com/mbhewitt/songline",
+      "reason": "Small curated songbook candidate with documented text-to-JSON conversion, bar chords, note-linked lyric syllables, key, tempo and meter. Timing is score-relative and does not establish synchronization to a particular recording. The maintainer describes bundled songs as public domain and requires attribution of source and free arrangements; original contributions are under project MIT terms. Per-work words, tune and arrangement rights in intended territories remain to be verified before persistence or export. Public repository clone is documented without an account; a supported third-party API and automated polling terms are not established. Documentation only: no song file extraction, audio or API calls. Defer pending two independently qualified examples, provenance and notices, compatible format conversion, rights and native/cloud validation."
     }
   ]
 }
