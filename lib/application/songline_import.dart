@@ -86,11 +86,12 @@ SongDocument importSonglineScore(
     convertedBytes.isNotEmpty && convertedBytes.length <= _maxConvertedBytes,
     'converted file size',
   );
+  final snapshot = Uint8List.fromList(convertedBytes);
   _require(
-    sha256.convert(convertedBytes).toString() == provenance.convertedSha256,
+    sha256.convert(snapshot).toString() == provenance.convertedSha256,
     'converted file hash',
   );
-  final input = _map(jsonDecode(utf8.decode(convertedBytes)), 'score');
+  final input = _map(jsonDecode(utf8.decode(snapshot)), 'score');
   _string(documentId, 'document ID', 200);
   _require(input['format'] == _format, 'format');
   final title = _string(input['title'], 'title', 240);
