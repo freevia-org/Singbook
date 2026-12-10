@@ -1033,14 +1033,15 @@ class GoogleDriveSyncService {
           continue;
         }
         _check(run);
-        await store.updateFile(file.id, normalized, {
+        await store.updateCheckedFile(latest, normalized, {
           'kind': identity.kind,
           'id': identity.id,
           'hash': syncHash(normalized),
-        });
+        }, checkRun: () => _check(run));
         refreshed = true;
       } on SyncException catch (error) {
-        if (error.code == 'remote_file_missing') {
+        if (error.code == 'remote_file_missing' ||
+            error.code == 'remote_changed') {
           deferredItems.add(itemKey);
         } else {
           if (!_skippable.contains(error.code)) rethrow;
@@ -1680,7 +1681,17 @@ class GoogleDriveSyncService {
         continue;
       }
       _check(run);
-      await _store.deleteFile(extra.id);
+      final store = _store;
+      if (store is DriveAppDataStore && store.folderId != null) {
+        try {
+          await store.deleteCheckedFile(latest, checkRun: () => _check(run));
+        } on SyncException catch (error) {
+          if (error.code != 'remote_changed') rethrow;
+          run.skipCodes.add('remote_changed');
+        }
+      } else {
+        await store.deleteFile(extra.id);
+      }
     }
     it.duplicates = [];
   }

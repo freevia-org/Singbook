@@ -96,6 +96,26 @@ class _VisibleStore extends DriveAppDataStore {
 
   @override
   Future<void> deleteFile(String id) => cloud.deleteFile(id);
+
+  @override
+  Future<DriveFile> updateCheckedFile(
+    DriveFile checked,
+    String content,
+    Map<String, String> properties, {
+    required void Function() checkRun,
+  }) {
+    checkRun();
+    return updateFile(checked.id, content, properties);
+  }
+
+  @override
+  Future<void> deleteCheckedFile(
+    DriveFile checked, {
+    required void Function() checkRun,
+  }) {
+    checkRun();
+    return deleteFile(checked.id);
+  }
 }
 
 void main() {

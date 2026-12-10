@@ -142,6 +142,8 @@ class DriveAppDataStore implements VisibleDriveFolderStore {
 
   /// [recover] runs before every retry of a non-idempotent request (a create).
   /// When it returns a body the earlier attempt actually succeeded.
+  /// [beforeRetry] protects a checked mutation after backoff or token refresh.
+  /// [beforeSend] checks that the current sync may still send the mutation.
   Future<String> _request(
     String method,
     Uri uri, {
@@ -149,18 +151,24 @@ class DriveAppDataStore implements VisibleDriveFolderStore {
     String? contentType,
     bool fileScoped = false,
     Future<String?> Function()? recover,
+    Future<void> Function()? beforeRetry,
+    void Function()? beforeSend,
   }) async {
     var reauthorized = false;
+    var retrying = false;
     for (var attempt = 0; ; attempt++) {
       try {
         if (attempt > 0 && recover != null) {
           final found = await recover();
           if (found != null) return found;
         }
+        // The metadata request may refresh the bearer used by this mutation.
+        if (retrying && beforeRetry != null) await beforeRetry();
         final token = await authorization.accessToken().timeout(
           tokenTimeout,
           onTimeout: () => throw const _HttpFailure(0, 'network', true),
         );
+        beforeSend?.call();
         return await _send(
           method,
           uri,
@@ -179,11 +187,13 @@ class DriveAppDataStore implements VisibleDriveFolderStore {
             tokenTimeout,
             onTimeout: () => throw const SyncException('network'),
           );
+          retrying = true;
           attempt--;
           continue;
         }
         if (failure.retryable && attempt + 1 < maxAttempts) {
           await Future<void>.delayed(failure.retryAfter ?? _backoff(attempt));
+          retrying = true;
           continue;
         }
         if (fileScoped && failure.status == 404) {
@@ -422,10 +432,32 @@ class DriveAppDataStore implements VisibleDriveFolderStore {
   }
 
   @override
-  Future<void> deleteFile(String id) async {
+  Future<void> deleteFile(String id) => _deleteFile(id);
+
+  /// Deletes a duplicate whose metadata the caller has just verified.
+  Future<void> deleteCheckedFile(
+    DriveFile checked, {
+    required void Function() checkRun,
+  }) => _deleteFile(
+    checked.id,
+    beforeRetry: () => _checkRetryVersion(checked),
+    beforeSend: checkRun,
+  );
+
+  Future<void> _deleteFile(
+    String id, {
+    Future<void> Function()? beforeRetry,
+    void Function()? beforeSend,
+  }) async {
     _checkId(id);
     try {
-      await _request('DELETE', _api('/drive/v3/files/$id'), fileScoped: true);
+      await _request(
+        'DELETE',
+        _api('/drive/v3/files/$id'),
+        fileScoped: true,
+        beforeRetry: beforeRetry,
+        beforeSend: beforeSend,
+      );
     } on SyncException catch (e) {
       if (e.code != 'remote_file_missing') rethrow;
     }
@@ -520,14 +552,47 @@ class DriveAppDataStore implements VisibleDriveFolderStore {
     String id,
     String content,
     Map<String, String> properties,
-  ) async {
+  ) => _updateFile(id, content, properties);
+
+  /// Normalizes an externally edited file the caller has just verified.
+  Future<DriveFile> updateCheckedFile(
+    DriveFile checked,
+    String content,
+    Map<String, String> properties, {
+    required void Function() checkRun,
+  }) => _updateFile(
+    checked.id,
+    content,
+    properties,
+    beforeRetry: () => _checkRetryVersion(checked),
+    beforeSend: checkRun,
+  );
+
+  Future<void> _checkRetryVersion(DriveFile checked) async {
+    final latest = await getFile(checked.id);
+    if (latest == null) throw const SyncException('remote_file_missing');
+    if (latest.version != checked.version ||
+        latest.hash != checked.hash ||
+        latest.md5Checksum != checked.md5Checksum) {
+      // The first write may have succeeded despite a lost response. Let sync
+      // read the current file again instead of replaying the old body.
+      throw const SyncException('remote_changed');
+    }
+  }
+
+  Future<DriveFile> _updateFile(
+    String id,
+    String content,
+    Map<String, String> properties, {
+    Future<void> Function()? beforeRetry,
+    void Function()? beforeSend,
+  }) async {
     _checkId(id);
     _checkSize(content);
     final boundary = 'verse_${newId()}';
     final mime = properties['kind'] == 'song'
         ? 'text/plain'
         : 'application/json';
-    // The body is identical on every attempt, so retrying is idempotent.
     final text = await _request(
       'PATCH',
       _api('/upload/drive/v3/files/$id', {
@@ -542,6 +607,8 @@ class DriveAppDataStore implements VisibleDriveFolderStore {
       ),
       contentType: 'multipart/related; boundary=$boundary',
       fileScoped: true,
+      beforeRetry: beforeRetry,
+      beforeSend: beforeSend,
     );
     return _parse(jsonDecode(text));
   }
