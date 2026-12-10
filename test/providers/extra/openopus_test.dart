@@ -335,4 +335,28 @@ void main() {
       await blocked.close();
     }
   });
+  test('same-host redirects cannot leave documented read endpoint', () async {
+    final seen = <Uri>[];
+    final transport = ProviderTransport(
+      hostInterval: Duration.zero,
+      maxRetries: 0,
+      client: MockClient((req) async {
+        seen.add(req.url);
+        return http.Response(
+          '',
+          302,
+          headers: {'location': '/different/path?secret=hidden'},
+        );
+      }),
+    );
+    addTearDown(transport.close);
+    await expectLater(
+      OpenOpusProvider(transport, interval: Duration.zero).search('Fantasy'),
+      throwsA(
+        isA<ProviderException>().having((e) => e.code, 'code', 'redirect'),
+      ),
+    );
+    expect(seen, hasLength(1));
+    expect(seen.single.path, startsWith('/omnisearch/'));
+  });
 }

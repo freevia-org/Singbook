@@ -43,7 +43,7 @@ class OpenOpusProvider implements LyricsProvider, ContextualLyricsSearch {
   Uri _detailUri(String id) => Uri.https(_host, '/work/detail/${_id(id)}.json');
   Future<Map<String, dynamic>> _get(Uri uri, CancellationToken? cancel) async {
     final text = await _queue.run(
-      () => transport.getText(
+      () => transport.getTextNoRedirects(
         uri,
         allowedHosts: {_host},
         maxBytes: _maxBytes,
