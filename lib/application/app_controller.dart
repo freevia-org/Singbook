@@ -284,6 +284,60 @@ class AppController extends ChangeNotifier {
   /// Automatic sync is enabled for signed-in accounts.
   bool get autoSyncEnabled => true;
   int _searchEpoch = 0, _discoveryEpoch = 0;
+  ({
+    CdcatAcceptedCapability proof,
+    int epoch,
+    _DiscoveryStage stage,
+    SongCandidate selection,
+    CancellationToken call,
+    CancellationToken provider,
+  })?
+  _cdcatAcceptance;
+
+  /// Captures a bounded immutable proof only after its accepted result has
+  /// reached current controller state and all withdrawals have drained.
+  /// This is qualification only; it is not persisted or an authenticity claim.
+  @visibleForTesting
+  ({String sourceId, String projectionJson, String projectionSha256})?
+  captureCdcatAcceptance() {
+    final accepted = _cdcatAcceptance;
+    final currentSelection = selection;
+    if (accepted == null) return null;
+    if (_disposed ||
+        currentSelection == null ||
+        accepted.epoch != _discoveryEpoch ||
+        !identical(currentSelection, accepted.selection) ||
+        !identical(_discoveryStage, accepted.stage) ||
+        accepted.call.isCancelled ||
+        accepted.provider.isCancelled ||
+        !providerEnabled('cdcat')) {
+      _cdcatAcceptance = null;
+      return null;
+    }
+    if (discovering || _sourceUpdatesInFlight != null ||
+        _pendingDiscoveryWithdrawals.isNotEmpty) {
+      return null;
+    }
+    final matches = results
+        .where((r) => r.id == accepted.proof.sourceId)
+        .toList();
+    if (matches.length != 1 ||
+        matches.single.matchKind == MatchKind.rejected ||
+        !accepted.proof.appliesTo(
+          discovery,
+          currentSelection,
+          matches.single,
+        )) {
+      _cdcatAcceptance = null;
+      return null;
+    }
+    return (
+      sourceId: accepted.proof.sourceId,
+      projectionJson: accepted.proof.projectionJson,
+      projectionSha256: accepted.proof.projectionSha256,
+    );
+  }
+
   CancellationToken? _searchCancel, _discoveryCancel;
   CancellationToken? _youtubeDiscoveryCancel;
   String? _searchProviderId;
@@ -778,6 +832,7 @@ class AppController extends ChangeNotifier {
       _fetchedCatalogRows = fetchedSnapshot ? suggestions : null;
     }
     if (!enabled) {
+      if (id == 'cdcat') _cdcatAcceptance = null;
       _providerDiscoveryCancellations[id]?.cancel();
       if (id == 'youtubemusic') _youtubeDiscoveryCancel?.cancel();
       checks.remove(id);
@@ -1007,6 +1062,7 @@ class AppController extends ChangeNotifier {
   }
 
   void cancelDiscovery() {
+    _cdcatAcceptance = null;
     _discoveryTraceNotification?.cancel();
     _discoveryTraceNotification = null;
     ++_discoveryEpoch;
@@ -1306,6 +1362,13 @@ class AppController extends ChangeNotifier {
     }
 
     void updateSource(SourceResult source) {
+      if (!current() || !eligible(source)) return;
+      final accepted = _cdcatAcceptance;
+      if (accepted != null &&
+          source.id == accepted.proof.sourceId &&
+          !accepted.proof.appliesTo(discovery, candidate, source)) {
+        _cdcatAcceptance = null;
+      }
       if (identical(lastProgress[source.id], source)) return;
       lastProgress[source.id] = source;
       if (sourceBatch == null && results.any((old) => identical(old, source))) {
@@ -1327,75 +1390,110 @@ class AppController extends ChangeNotifier {
     }
 
     var discoveryClosed = false;
-    try {
-      final found = await discovery.discover(
-        candidate,
-        enabledIds: providerCancellations.keys.toSet(),
-        cancel: cancellation,
-        providerCancellation: providerCancellations,
-        onProgress: (check) {
-          if (discoveryClosed || epoch != _discoveryEpoch || _disposed) return;
-          if (!providerCancellations.containsKey(check.providerId) ||
-              providerCancellations[check.providerId]!.isCancelled ||
-              !providerEnabled(check.providerId)) {
-            return;
-          }
-          if (check.providerId == 'youtubemusic' &&
-              _youtubeDiscoveryCancel != youtubeCancellation) {
-            return;
-          }
-          if (check.providerId == 'youtubemusic' &&
-              (youtubeCancellation.isCancelled ||
-                  !providerEnabled('youtubemusic'))) {
-            return;
-          }
-          final result = check.result;
-          if (result != null) {
-            if (check.hasLyrics case final hasLyrics?) {
-              _preparedLyricPresence[result] = hasLyrics;
-            }
-            if (check.hasChords case final hasChords?) {
-              _preparedChordPresence[result.body] = hasChords;
-            }
-          }
-          final previous = checks[check.providerId];
-          final next =
-              result != null &&
-                  result.candidate.providerId == 'wikisource' &&
-                  result.matchKind != MatchKind.rejected &&
-                  !explicitHistoricalWorkMatches(candidate, result)
-              ? ProviderCheck(
-                  providerId: check.providerId,
-                  state: 'failed',
-                  code: 'validation_rejected',
-                  result: result,
-                  hasLyrics: check.hasLyrics,
-                  hasChords: check.hasChords,
-                  operations: check.operations,
-                )
-              : check;
-          checks[check.providerId] = next;
-          final hasNewResult =
-              result != null &&
-              !identical(lastProgress[result.id], result) &&
-              !(_cachedDiscoverySourceIds.contains(result.id) &&
-                  sourceHasChords(result));
-          if (hasNewResult) updateSource(result);
-          if (!hasNewResult &&
-              previous != null &&
-              identical(previous.result, next.result) &&
-              previous.state == next.state &&
-              previous.code == next.code &&
-              previous.hasLyrics == next.hasLyrics &&
-              previous.hasChords == next.hasChords) {
-            if (!listEquals(previous.operations, next.operations)) {
-              _emitDiscoveryTraceSoon(epoch);
-            }
-            return;
-          }
-          _emit();
-        },
+    void onDiscoveryProgress(ProviderCheck check) {
+      if (discoveryClosed || epoch != _discoveryEpoch || _disposed) return;
+      if (!providerCancellations.containsKey(check.providerId) ||
+          providerCancellations[check.providerId]!.isCancelled ||
+          !providerEnabled(check.providerId)) {
+        return;
+      }
+      if (check.providerId == 'youtubemusic' &&
+          _youtubeDiscoveryCancel != youtubeCancellation) {
+        return;
+      }
+      if (check.providerId == 'youtubemusic' &&
+          (youtubeCancellation.isCancelled ||
+              !providerEnabled('youtubemusic'))) {
+        return;
+      }
+      final result = check.result;
+      if (result != null) {
+        if (check.hasLyrics case final hasLyrics?) {
+          _preparedLyricPresence[result] = hasLyrics;
+        }
+        if (check.hasChords case final hasChords?) {
+          _preparedChordPresence[result.body] = hasChords;
+        }
+      }
+      final previous = checks[check.providerId];
+      final next =
+          result != null &&
+              result.candidate.providerId == 'wikisource' &&
+              result.matchKind != MatchKind.rejected &&
+              !explicitHistoricalWorkMatches(candidate, result)
+          ? ProviderCheck(
+              providerId: check.providerId,
+              state: 'failed',
+              code: 'validation_rejected',
+              result: result,
+              hasLyrics: check.hasLyrics,
+              hasChords: check.hasChords,
+              operations: check.operations,
+            )
+          : check;
+      checks[check.providerId] = next;
+      final hasNewResult =
+          result != null &&
+          !identical(lastProgress[result.id], result) &&
+          !(_cachedDiscoverySourceIds.contains(result.id) &&
+              sourceHasChords(result));
+      if (hasNewResult) updateSource(result);
+      if (!hasNewResult &&
+          previous != null &&
+          identical(previous.result, next.result) &&
+          previous.state == next.state &&
+          previous.code == next.code &&
+          previous.hasLyrics == next.hasLyrics &&
+          previous.hasChords == next.hasChords) {
+        if (!listEquals(previous.operations, next.operations)) {
+          _emitDiscoveryTraceSoon(epoch);
+        }
+        return;
+      }
+      _emit();
+    }
+
+    void onCdcatAcceptance(CdcatAcceptedCapability proof) {
+      final token = providerCancellations['cdcat'];
+      if (discoveryClosed ||
+          !current() ||
+          stage == null ||
+          token == null ||
+          token.isCancelled ||
+          cancellation.isCancelled ||
+          !providerEnabled('cdcat') ||
+          !identical(selection, candidate)) {
+        return;
+      }
+      _cdcatAcceptance = (
+        proof: proof,
+        epoch: epoch,
+        stage: stage,
+        selection: candidate,
+        call: cancellation,
+        provider: token,
       );
+    }
+
+    try {
+      final found =
+          discovery.runtimeType == SourceDiscoveryService &&
+              candidate.providerId == 'cdcat'
+          ? await discovery.discoverWithCdcatAcceptance(
+              candidate,
+              onCdcatAcceptance: onCdcatAcceptance,
+              enabledIds: providerCancellations.keys.toSet(),
+              cancel: cancellation,
+              providerCancellation: providerCancellations,
+              onProgress: onDiscoveryProgress,
+            )
+          : await discovery.discover(
+              candidate,
+              enabledIds: providerCancellations.keys.toSet(),
+              cancel: cancellation,
+              providerCancellation: providerCancellations,
+              onProgress: onDiscoveryProgress,
+            );
       discoveryClosed = true;
       await sourceBatch;
       if (!current()) return;
