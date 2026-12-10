@@ -66,6 +66,8 @@ const _maxBeats = 100000;
 // The reference converter rounds note onsets to four decimal places.
 const _onsetTolerance = 0.000051;
 const _beatTolerance = 0.000001;
+// Unicode-mode matching treats a valid surrogate pair as one scalar value.
+final _unpairedSurrogate = RegExp(r'[\uD800-\uDFFF]', unicode: true);
 final _controls = RegExp(r'[\x00-\x1f\x7f-\x9f]');
 final _lyricSpacing = RegExp(r'\s', unicode: true);
 final _chordProSyntax = RegExp(r'[\\\[\]{}#]');
@@ -93,9 +95,9 @@ SongDocument importSonglineScore(
   _require(input['format'] == _format, 'format');
   final title = _string(input['title'], 'title', 240);
   final artist = _string(input['artist'], 'artist', 240, allowEmpty: true);
-  final braces = RegExp(r'[{}]');
+  final unsafeHeader = RegExp(r'[{}\u2028\u2029]');
   _require(
-    !braces.hasMatch(title) && !braces.hasMatch(artist),
+    !unsafeHeader.hasMatch(title) && !unsafeHeader.hasMatch(artist),
     'title or artist',
   );
   final key = _string(input['key'], 'key', 12, allowEmpty: true);
@@ -341,7 +343,8 @@ String _string(
         value.length <= limit &&
         value.trim() == value &&
         (allowEmpty || value.isNotEmpty) &&
-        !_controls.hasMatch(value),
+        !_controls.hasMatch(value) &&
+        !_unpairedSurrogate.hasMatch(value),
     field,
   );
   return value as String;

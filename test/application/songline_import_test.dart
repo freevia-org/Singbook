@@ -122,6 +122,51 @@ void main() {
     expect(song.sources.single.candidate.durationSeconds, isNull);
   });
 
+  test('rejects JSON-escaped unpaired surrogates in title and lyrics', () {
+    final json = jsonEncode(score());
+    final invalid = [
+      (
+        json.replaceFirst('"Invented score"', r'"Invented \uD800 score"'),
+        'title',
+      ),
+      (json.replaceFirst('"sun"', r'"\uDC00sun"'), 'syllable'),
+    ];
+    for (final (raw, field) in invalid) {
+      final bytes = utf8.encode(raw);
+      expect(
+        () => importSonglineScore(
+          bytes,
+          documentId: 'test-songline',
+          provenance: provenanceFor(bytes),
+        ),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            'Invalid Songline $field',
+          ),
+        ),
+      );
+    }
+  });
+
+  test('preserves paired supplementary characters through UTF-8 export', () {
+    final original = score()..['title'] = 'Invented \u{1F31E} score';
+    original['notes'][0]['lyric'] = 'sun\u{1F31E}';
+    final bytes = encodeScore(original);
+    final song = importSonglineScore(
+      bytes,
+      documentId: 'test-songline',
+      provenance: provenanceFor(bytes, title: original['title'] as String),
+    );
+    final codec = ChordProCodec();
+    final restored = codec.decode(utf8.decode(utf8.encode(codec.encode(song))));
+    expect(restored.title, original['title']);
+    expect(restored.body, song.body);
+    expect(restored.body, contains('sun\u{1F31E}[F/C]light'));
+    expect(restored.extra, song.extra);
+  });
+
   test('round trips score plus pinned evidence through ChordPro', () {
     final original = score()
       ..['sourceSha256'] = 'untrusted'
@@ -221,10 +266,12 @@ void main() {
     );
   });
 
-  test('rejects brace-bearing titles and artists with matching evidence', () {
+  test('rejects unsafe header separators in titles and artists', () {
     for (final (title, artist) in [
       ('Invented {score}', 'Example'),
       ('Invented score', 'Example {artist}'),
+      ('Invented\u2028score', 'Example'),
+      ('Invented score', 'Example\u2029artist'),
     ]) {
       final bytes = encodeScore(
         score()
