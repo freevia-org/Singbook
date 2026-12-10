@@ -1091,6 +1091,9 @@ class AppController extends ChangeNotifier {
     required SongCandidate expectedReference,
     String? searchQuery,
   }) async {
+    if (expectedReference.providerId == 'openopus') {
+      throw const ProviderException('invalid_selection');
+    }
     final searchEpoch = ++_searchEpoch;
     _cancelCatalogSearch();
     searching = false;
@@ -1112,6 +1115,9 @@ class AppController extends ChangeNotifier {
           epoch != _discoveryEpoch ||
           searchEpoch != _searchEpoch) {
         return;
+      }
+      if (prepared.reference.providerId == 'openopus') {
+        throw const FormatException('invalid_local_data');
       }
       await _selectCandidate(
         prepared.reference,
@@ -1151,6 +1157,12 @@ class AppController extends ChangeNotifier {
     List<SourceResult> cachedResults = const [],
     PreparedSavedComparison? preparedComparison,
   }) async {
+    // Composition works are not recording selections. Until a separate
+    // read-only work route exists, fail before staging cached data or starting
+    // discovery, and leave the current song state untouched.
+    if (candidate.providerId == 'openopus') {
+      throw const ProviderException('invalid_selection');
+    }
     ++_searchEpoch;
     _cancelCatalogSearch();
     _searchProviderId = null;
