@@ -51,7 +51,7 @@ class NdlArchiveBrowserScreen extends StatefulWidget {
     required this.onOpenLink,
   });
 
-  final NdlArchiveBrowser browser;
+  final NdlArchiveTitleBrowser browser;
   final NdlArchiveBrowserLabels labels;
 
   /// Invoked only by activating a documentation or archive-item button.

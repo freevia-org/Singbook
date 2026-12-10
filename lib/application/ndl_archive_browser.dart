@@ -3,6 +3,18 @@ import 'dart:typed_data';
 import '../providers/extra/ndl_historical_dataset.dart';
 import '../providers/extra/ndl_snapshot_verifier.dart';
 
+/// Read-only surface used by the standalone archive title browser.
+abstract interface class NdlArchiveTitleBrowser {
+  String get snapshotId;
+  String get attribution;
+  Uri get documentationPage;
+
+  Future<List<NdlHistoricalItem>> searchTitle(
+    String title, {
+    int limit = NdlHistoricalDataset.maxResults,
+  });
+}
+
 /// On-demand access to one pinned NDL bibliographic snapshot.
 ///
 /// Use a trusted manifest supplied independently of the payload. The local
@@ -12,7 +24,7 @@ import '../providers/extra/ndl_snapshot_verifier.dart';
 /// Opening an archive page is a separate user action handled by the caller.
 /// A UI should let only its latest active request update the view and consider
 /// running verification and parsing off the UI isolate for production data.
-class NdlArchiveBrowser {
+class NdlArchiveBrowser implements NdlArchiveTitleBrowser {
   NdlArchiveBrowser({required this._manifest, required this._loadLocalBytes});
 
   final NdlSnapshotManifest _manifest;
@@ -22,16 +34,21 @@ class NdlArchiveBrowser {
   // Keep the pre-load check aligned with the dataset parser's PID format.
   static final _pidPattern = RegExp(r'^info:ndljp/pid/[1-9][0-9]{0,15}$');
 
+  @override
   String get snapshotId => _manifest.snapshotId;
+  @override
   String get attribution => NdlHistoricalDataset.attribution;
+  @override
   Uri get documentationPage => Uri.parse(NdlHistoricalDataset.documentationUrl);
 
+  @override
   Future<List<NdlHistoricalItem>> searchTitle(
     String title, {
     int limit = NdlHistoricalDataset.maxResults,
   }) async {
-    if (limit <= 0 || title.length > 256 || title.trim().isEmpty)
+    if (limit <= 0 || title.length > 256 || title.trim().isEmpty) {
       return const [];
+    }
     return (await _dataset()).searchTitle(title, limit: limit);
   }
 
