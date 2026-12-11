@@ -4518,6 +4518,9 @@ class AppControllerAdapter extends VerseUiController {
   @override
   Future<bool> refreshSources() => app.refreshSources();
 
+  @override
+  bool get remoteSourceCatalog => app.remoteSourceCatalog;
+
   // ---- Sync engine state used by the account UI --------------------------
   DateTime? get _lastSyncAt => app.lastSyncAt;
   int get _lastSyncConflicts => app.lastSyncConflicts;

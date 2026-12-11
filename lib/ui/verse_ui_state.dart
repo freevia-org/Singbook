@@ -821,6 +821,9 @@ abstract class VerseUiController extends ChangeNotifier {
   Future<void> setTimingMode(String mode);
   Future<void> setProviderEnabled(String id, bool enabled);
   Future<bool> refreshSources() async => false;
+
+  /// Whether the source list can be refreshed from the publisher.
+  bool get remoteSourceCatalog => true;
   Future<void> signInForSync();
   Future<void> chooseSyncDriveFolder() async {}
   Future<void> importChordProFromDrive() async {}
