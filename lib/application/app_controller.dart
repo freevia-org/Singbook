@@ -262,6 +262,18 @@ class AppController extends ChangeNotifier {
       !kIsWeb &&
       (defaultTargetPlatform == TargetPlatform.iOS ||
           defaultTargetPlatform == TargetPlatform.macOS);
+  /// Test hook for [remoteSourceCatalog].
+  @visibleForTesting
+  static bool? remoteSourceCatalogOverride;
+
+  /// Whether the source catalog may be refreshed from the publisher.
+  ///
+  /// App Store builds (iOS and macOS) use only the catalog bundled in the
+  /// reviewed binary: no downloaded catalog, cached download or remote source
+  /// toggle can change which sources exist or how they are read after review.
+  /// Source changes on Apple platforms ship as app updates.
+  bool get remoteSourceCatalog =>
+      remoteSourceCatalogOverride ?? !appleSyncSupported;
   bool get syncConfigured => _sync?.configured ?? false;
   bool get syncConnected => _sync?.isConnected ?? false;
   String? get syncAccountEmail => _sync?.accountEmail;
@@ -561,7 +573,7 @@ class AppController extends ChangeNotifier {
     unawaited(compactOutbox().then<void>((_) {}, onError: (Object _) {}));
     initialized = true;
     _emit();
-    if (discovery.catalogClient != null) {
+    if (discovery.catalogClient != null && remoteSourceCatalog) {
       unawaited(refreshSources(silent: true));
     }
   }
@@ -934,6 +946,7 @@ class AppController extends ChangeNotifier {
         loadBundled: () =>
             rootBundle.loadString(SourceCatalogClient.bundledAsset),
         readCache: () async {
+          if (!remoteSourceCatalog) return null;
           final value = await repository.getSetting(
             SourceCatalogClient.cacheKey,
           );
@@ -942,6 +955,7 @@ class AppController extends ChangeNotifier {
         writeCache: (value) =>
             repository.setSetting(SourceCatalogClient.cacheKey, value),
         readPreviousCaches: () async {
+          if (!remoteSourceCatalog) return [];
           final current = int.tryParse(
             SourceCatalogClient.cacheKey.split(':v').last,
           );
@@ -981,7 +995,7 @@ class AppController extends ChangeNotifier {
       ).whenComplete(() => _sourceRefreshFuture = null);
 
   Future<bool> _refreshSources({required bool silent}) async {
-    if (_disposed) return false;
+    if (_disposed || !remoteSourceCatalog) return false;
     final client = discovery.catalogClient;
     if (client == null) return false;
     cancelOpenOpusWork();

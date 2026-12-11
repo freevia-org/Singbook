@@ -938,31 +938,34 @@ class _SettingsSectionScreenState extends State<_SettingsSectionScreen>
                 ],
                 _SettingCard(
                   children: [
-                    ListTile(
-                      key: const ValueKey('refresh-source-list'),
-                      leading: const Icon(Icons.refresh_rounded),
-                      title: Text(l10n.settingsSourceRefresh),
-                      subtitle: _refreshingSources
-                          ? Text(l10n.loading)
-                          : _sourceRefreshSucceeded == null
-                          ? null
-                          : Semantics(
-                              liveRegion: true,
-                              child: Text(
-                                _sourceRefreshSucceeded!
-                                    ? l10n.actionDone
-                                    : l10n.actionRetry,
+                    if (controller.remoteSourceCatalog)
+                      ListTile(
+                        key: const ValueKey('refresh-source-list'),
+                        leading: const Icon(Icons.refresh_rounded),
+                        title: Text(l10n.settingsSourceRefresh),
+                        subtitle: _refreshingSources
+                            ? Text(l10n.loading)
+                            : _sourceRefreshSucceeded == null
+                            ? null
+                            : Semantics(
+                                liveRegion: true,
+                                child: Text(
+                                  _sourceRefreshSucceeded!
+                                      ? l10n.actionDone
+                                      : l10n.actionRetry,
+                                ),
                               ),
-                            ),
-                      trailing: _refreshingSources
-                          ? const SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : null,
-                      onTap: _refreshingSources ? null : _refreshSources,
-                    ),
+                        trailing: _refreshingSources
+                            ? const SizedBox(
+                                width: 20,
+                                height: 20,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : null,
+                        onTap: _refreshingSources ? null : _refreshSources,
+                      ),
                     for (final provider in state.providers) ...[
                       SwitchListTile(
                         title: Text(provider.name),
