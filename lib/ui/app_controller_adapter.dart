@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:isolate';
 import '../domain/acousticbrainz_analysis.dart';
 import '../providers/core/recording_context.dart';
 import '../providers/core/diagnostics.dart';
@@ -7,14 +8,17 @@ import '../providers/core/service.dart' show ProviderCheck;
 import 'package:flutter/foundation.dart';
 
 import '../application/app_controller.dart';
+import '../application/orchestrator_credits_zip.dart';
 import '../sync/sync_provider.dart';
 import '../domain/arrangement.dart' as arrangement;
+import '../domain/cdcat_release_track_metadata.dart';
 import '../domain/chordpro.dart';
 import '../domain/combine.dart' show rankedKeyNeedsReview, recordingCompatible;
 import '../domain/metadata_enrichment.dart'
     show DisplayMetadata, comparisonDisplayMetadata, displayMetadataFor;
 import '../domain/models.dart';
 import '../domain/search_grouping.dart';
+import '../domain/song_identity.dart' show librarySongIdentity;
 import '../domain/source_text_variant.dart';
 import '../domain/timing.dart' show timingOccurrenceMapForLyrics;
 import '../domain/source_contributions.dart';
@@ -33,6 +37,9 @@ typedef AppAppearance = ({
   AppThemeMode themeMode,
   String? languageCode,
 });
+
+Future<Uint8List> _composeCreditsOffThread(SongDocument song) =>
+    Isolate.run(() => composeOrchestratorCreditsZip(song));
 
 typedef _ReaderTimingInput = ({
   String sourceLyrics,
@@ -199,6 +206,7 @@ class AppControllerAdapter extends VerseUiController {
   AppControllerAdapter(
     this.app, {
     this.onShareSong,
+    this.onSharePreparedCredits,
     this.onShareSongPdf,
     this.onCopySong,
     this.onPrintSong,
@@ -212,6 +220,8 @@ class AppControllerAdapter extends VerseUiController {
     this.onSignOut,
     this.onSavePlayerPreferences,
     this.catalogProjector,
+    this.creditsZipWorker,
+    this.songInfoAfterSnapshot,
   }) {
     _observedSearchCatalogId = app.searchCatalogId;
     _observedSourceCatalogRevision =
@@ -220,7 +230,16 @@ class AppControllerAdapter extends VerseUiController {
   }
 
   final AppController app;
+  @visibleForTesting
+  final Future<void> Function()? songInfoAfterSnapshot;
   final Future<void> Function(SongDocument song)? onShareSong;
+  final Future<void> Function(Uint8List bytes, String title)? onSharePreparedCredits;
+  final Map<PreparedCreditsShare, ({Uint8List bytes, String title})>
+  _preparedCredits = Map.identity();
+  int _creditsPreparationEpoch = 0;
+  bool _creditsPreparationBusy = false;
+  @visibleForTesting
+  final Future<Uint8List> Function(SongDocument song)? creditsZipWorker;
   final Future<void> Function(SongDocument song)? onShareSongPdf;
   final Future<void> Function(SongDocument song)? onCopySong;
   final Future<void> Function(SongDocument song)? onPrintSong;
@@ -3616,6 +3635,63 @@ class AppControllerAdapter extends VerseUiController {
   Future<void> shareSong(String id) => _export(app.findSong(id), onShareSong);
 
   @override
+  Future<PreparedCreditsShare?> prepareSongWithCredits(String id) async {
+    // One admitted preparation includes both hydration and compression. Do not
+    // queue further large snapshots while an earlier operation is still live.
+    if (_disposed || onSharePreparedCredits == null || _creditsPreparationBusy) {
+      return null;
+    }
+    _creditsPreparationBusy = true;
+    final epoch = ++_creditsPreparationEpoch;
+    _preparedCredits.clear();
+    try {
+      final song = await app.repository.getSongWithEvidence(id);
+      if (_disposed || epoch != _creditsPreparationEpoch) return null;
+      if (song == null) {
+        postNotice(UiNotice.creditsUnavailable);
+        return null;
+      }
+      final bytes = await (creditsZipWorker ?? _composeCreditsOffThread)(song);
+      if (_disposed || epoch != _creditsPreparationEpoch) return null;
+      final token = PreparedCreditsShare();
+      _preparedCredits[token] = (bytes: bytes, title: song.title);
+      return token;
+    } on ChordProSizeException {
+      if (!_disposed && epoch == _creditsPreparationEpoch) {
+        postNotice(UiNotice.exportFailed);
+      }
+    } on FormatException {
+      if (!_disposed && epoch == _creditsPreparationEpoch) {
+        postNotice(UiNotice.creditsUnavailable);
+      }
+    } catch (_) {
+      if (!_disposed && epoch == _creditsPreparationEpoch) {
+        postNotice(UiNotice.exportFailed);
+      }
+    } finally {
+      _creditsPreparationBusy = false;
+    }
+    return null;
+  }
+
+  @override
+  Future<void> sharePreparedCredits(PreparedCreditsShare token) async {
+    final prepared = _preparedCredits.remove(token);
+    final share = onSharePreparedCredits;
+    if (_disposed || prepared == null || share == null) return;
+    try {
+      await share(prepared.bytes, prepared.title);
+    } catch (_) {
+      postNotice(UiNotice.exportFailed);
+    }
+  }
+
+  @override
+  void discardPreparedCredits(PreparedCreditsShare token) {
+    _preparedCredits.remove(token);
+  }
+
+  @override
   Future<void> shareSongPdf(String id) =>
       _export(_readerPdfSong(id), onShareSongPdf);
 
@@ -4294,10 +4370,65 @@ class AppControllerAdapter extends VerseUiController {
     }
   }
 
+  int _songInfoEpoch = 0;
+
+  @override
+  Future<SongInfoData?> loadSongInfo(String id) async {
+    if (_disposed) return null;
+    final epoch = ++_songInfoEpoch;
+    if (app.findSong(id) == null) return null;
+    final hash = app.songHash(id);
+    final navigationIntent = _navigationIntentRevision;
+    try {
+      final snapshot = await app.repository.getSongInfoSnapshot(id);
+      if (snapshot == null) return null;
+      await songInfoAfterSnapshot?.call();
+      final afterContent = await app.repository.getSongHash(id);
+      final afterEdit = await app.repository.getSongEditHash(id);
+      if (_disposed ||
+          epoch != _songInfoEpoch ||
+          navigationIntent != _navigationIntentRevision ||
+          snapshot.editHash != hash ||
+          afterContent != snapshot.contentHash ||
+          afterEdit != snapshot.editHash ||
+          app.findSong(id) == null ||
+          app.songHash(id) != hash) {
+        return null;
+      }
+      return _songInfoProjection(
+        snapshot.song,
+        linkedEvidenceOmitted: snapshot.linkedEvidenceOmitted,
+      );
+    } catch (_) {
+      if (!_disposed &&
+          epoch == _songInfoEpoch &&
+          navigationIntent == _navigationIntentRevision) {
+        postNotice(UiNotice.genericError);
+      }
+      return null;
+    }
+  }
+
   @override
   SongInfoData? songInfo(String id) {
     final song = app.findSong(id);
     if (song == null) return null;
+    return _songInfoProjection(song);
+  }
+
+  SongInfoData _songInfoProjection(
+    SongDocument song, {
+    bool linkedEvidenceOmitted = false,
+  }) {
+    final id = song.id;
+    final cdcat =
+        song.extensionError == null && song.preservedExtensions.isEmpty
+        ? CdcatReleaseTrackMetadata.tryParse(
+            song.extra[CdcatReleaseTrackMetadata.extraKey],
+          )
+        : null;
+    final chartIdentity = librarySongIdentity(song.title, song.artist);
+    final selection = song.selectedRecording;
     const names = [
       'album',
       'capo',
@@ -4315,17 +4446,34 @@ class AppControllerAdapter extends VerseUiController {
     return SongInfoData(
       title: song.title,
       artist: song.artist,
+      linkedEvidenceOmitted: linkedEvidenceOmitted,
       fields: {
         'key': id == _songId ? displayedKey : song.metadata['key'],
         for (final name in names) name: song.metadata[name],
       },
       sources: [
         for (final source in song.sources)
+          if (source.candidate.providerId != 'cdcat')
+            SongInfoSourceData(
+              providerName: _providerName(source.candidate.providerId),
+              attribution: source.attribution ?? '',
+              matchReason: source.matchReason,
+              url: source.candidate.url,
+            ),
+        if (cdcat != null &&
+            selection != null &&
+            chartIdentity != null &&
+            chartIdentity ==
+                librarySongIdentity(selection.title, selection.artist) &&
+            cdcat.matchesSelection(selection))
           SongInfoSourceData(
-            providerName: _providerName(source.candidate.providerId),
-            attribution: source.attribution ?? '',
-            matchReason: source.matchReason,
-            url: source.candidate.url,
+            providerName: _providerName('cdcat'),
+            attribution: CdcatReleaseTrackMetadata.attribution,
+            url: cdcat.url,
+            isCdcat: true,
+            cdcatTrackId: cdcat.trackId,
+            cdcatCredits: cdcat.credits,
+            cdcatMetadataUnverified: true,
           ),
       ],
     );
@@ -4576,6 +4724,9 @@ class AppControllerAdapter extends VerseUiController {
   @override
   void dispose() {
     _disposed = true;
+    _creditsPreparationEpoch++;
+    _preparedCredits.clear();
+    _songInfoEpoch++;
     _beginNavigationIntent();
     _searchDebounce?.cancel();
     _playerTimer?.cancel();

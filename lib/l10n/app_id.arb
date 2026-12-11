@@ -908,5 +908,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Tempo perkiraan (BPM)"
+  "sourceAnalysisEstimatedTempo": "Tempo perkiraan (BPM)",
+  "shareCreditsZipAction": "Bagikan lembar akor dengan kredit (ZIP)",
+  "shareCreditsZipDisclosure": "ZIP berisi file ChordPro lengkap dan bukti sumber yang tersimpan. File ini dapat berisi URL pribadi atau bertanda tangan serta metadata tersimpan lainnya. Kredit hanya mencakup sumber Open Source Orchestrator yang teridentifikasi. Sumber lain dan karya tertentu mungkin memerlukan izin terpisah.",
+  "shareCreditsZipConfirm": "Bagikan ZIP",
+  "shareCreditsZipUnavailable": "Tidak dapat membuat kredit: atribusi sumber tidak ada atau tidak konsisten. Lagu tidak diubah.",
+  "shareCreditsZipScrollNotice": "Gulir untuk membaca pemberitahuan lengkap.",
+  "cdcatTrack": "Trek rilis CDCat",
+  "cdcatScope": "Identitas rekaman belum diverifikasi",
+  "cdcatMetadataUnverified": "Metadata trek rilis belum diverifikasi",
+  "cdcatLicense": "Metadata: CC BY-SA 4.0 · kontributor CDCat",
+  "cdcatArtist": "Kredit artis",
+  "cdcatVocals": "Vokal",
+  "cdcatComposer": "Komposer",
+  "cdcatLyricist": "Penulis lirik",
+  "cdcatArranger": "Penata musik",
+  "songInfoEvidenceOmitted": "Bukti sumber tersimpan lainnya tidak ditampilkan di sini.",
+  "ndlArchiveTitle": "Arsip rekaman NDL",
+  "ndlArchiveMetadataNotice": "Snapshot ini berisi metadata bibliografis domain publik dari Perpustakaan Diet Nasional Jepang. Pernyataan historis tentang akses dan hak cipta menjelaskan catatan yang diarsipkan dan tidak memberikan hak akses atau penggunaan ulang saat ini.",
+  "ndlArchiveTitleQuery": "Judul rekaman",
+  "ndlArchiveSearch": "Cari di arsip",
+  "ndlArchiveLoading": "Mencari di arsip",
+  "ndlArchiveLoadError": "Tidak dapat mencari di arsip lokal.",
+  "ndlArchiveRetry": "Coba lagi",
+  "ndlArchiveQueryTooLong": "Masukkan judul maksimal 256 karakter.",
+  "ndlArchiveNoMatches": "Tidak ada rekaman yang cocok.",
+  "ndlArchiveResultCount": "{count, plural, other{{count} hasil ditampilkan}}",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ndlArchiveSnapshot": "Snapshot arsip {snapshotId}",
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveDocumentation": "Buka dokumentasi set data NDL",
+  "ndlArchiveContributors": "Kontributor",
+  "ndlArchivePublisher": "Penerbit",
+  "ndlArchivePublicationDate": "Tanggal terbit",
+  "ndlArchiveProductNumber": "Nomor produk",
+  "ndlArchiveGenre": "Genre",
+  "ndlArchiveHistoricalAccess": "Pernyataan akses historis",
+  "ndlArchiveHistoricalCopyright": "Pernyataan hak cipta historis",
+  "ndlArchiveOpenItem": "Buka catatan NDL {pid}",
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveLinkError": "Tidak dapat membuka tautan NDL."
 }

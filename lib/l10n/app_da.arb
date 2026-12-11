@@ -908,5 +908,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Anslået tempo (BPM)"
+  "sourceAnalysisEstimatedTempo": "Anslået tempo (BPM)",
+  "shareCreditsZipAction": "Del akkordark med kreditering (ZIP)",
+  "shareCreditsZipDisclosure": "ZIP-filen indeholder hele ChordPro-filen og den gemte kildedokumentation. Den kan indeholde private eller signerede URL'er og andre gemte metadata. Krediteringen dækker kun identificerede Open Source Orchestrator-kilder. Andre kilder og enkelte værker kan kræve særskilt tilladelse.",
+  "shareCreditsZipConfirm": "Del ZIP",
+  "shareCreditsZipUnavailable": "Kan ikke oprette kreditering: kildeangivelsen mangler eller er inkonsistent. Sangen blev ikke ændret.",
+  "shareCreditsZipScrollNotice": "Rul for at læse hele meddelelsen.",
+  "cdcatTrack": "CDCat-udgivelsesnummer",
+  "cdcatScope": "Optagelsens identitet er ikke bekræftet",
+  "cdcatMetadataUnverified": "Udgivelsesnummerets metadata er ikke bekræftet",
+  "cdcatLicense": "Metadata: CC BY-SA 4.0 · CDCat-bidragydere",
+  "cdcatArtist": "Kunstnerkreditering",
+  "cdcatVocals": "Vokal",
+  "cdcatComposer": "Komponist",
+  "cdcatLyricist": "Tekstforfatter",
+  "cdcatArranger": "Arrangør",
+  "songInfoEvidenceOmitted": "Yderligere gemt kildedokumentation vises ikke her.",
+  "ndlArchiveTitle": "NDL-lydarkiv",
+  "ndlArchiveMetadataNotice": "Dette øjebliksbillede indeholder bibliografiske metadata i det offentlige domæne fra Japans Nationale Parlamentsbibliotek. Historiske erklæringer om adgang og ophavsret beskriver de arkiverede poster og giver ingen nuværende ret til adgang eller genbrug.",
+  "ndlArchiveTitleQuery": "Optagelsens titel",
+  "ndlArchiveSearch": "Søg i arkivet",
+  "ndlArchiveLoading": "Søger i arkivet",
+  "ndlArchiveLoadError": "Kunne ikke søge i det lokale arkiv.",
+  "ndlArchiveRetry": "Prøv igen",
+  "ndlArchiveQueryTooLong": "Angiv en titel på højst 256 tegn.",
+  "ndlArchiveNoMatches": "Ingen matchende optagelser.",
+  "ndlArchiveResultCount": "{count, plural, one{1 resultat vist} other{{count} resultater vist}}",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ndlArchiveSnapshot": "Arkivets øjebliksbillede {snapshotId}",
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveDocumentation": "Åbn dokumentationen for NDL-datasættet",
+  "ndlArchiveContributors": "Medvirkende",
+  "ndlArchivePublisher": "Udgiver",
+  "ndlArchivePublicationDate": "Udgivelsesdato",
+  "ndlArchiveProductNumber": "Produktnummer",
+  "ndlArchiveGenre": "Genre",
+  "ndlArchiveHistoricalAccess": "Historisk adgangserklæring",
+  "ndlArchiveHistoricalCopyright": "Historisk ophavsretserklæring",
+  "ndlArchiveOpenItem": "Åbn NDL-posten {pid}",
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveLinkError": "Kunne ikke åbne NDL-linket."
 }

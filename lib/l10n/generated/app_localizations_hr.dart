@@ -2107,4 +2107,134 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => 'Procijenjeni tempo (BPM)';
+
+  @override
+  String get shareCreditsZipAction =>
+      'Podijeli akorde s navođenjem autora (ZIP)';
+
+  @override
+  String get shareCreditsZipDisclosure =>
+      'ZIP sadrži cijelu ChordPro datoteku i spremljene dokaze o izvorima. Može sadržavati privatne ili potpisane URL-ove i druge spremljene metapodatke. Navođenje autora obuhvaća samo prepoznate izvore Open Source Orchestrator. Drugi izvori i pojedina djela mogu zahtijevati zasebno dopuštenje.';
+
+  @override
+  String get shareCreditsZipConfirm => 'Podijeli ZIP';
+
+  @override
+  String get shareCreditsZipUnavailable =>
+      'Navođenje autora nije moguće stvoriti: pripisivanje izvora nedostaje ili nije dosljedno. Pjesma nije promijenjena.';
+
+  @override
+  String get shareCreditsZipScrollNotice =>
+      'Pomaknite se da biste pročitali cijelu obavijest.';
+
+  @override
+  String get cdcatTrack => 'Pjesma izdanja CDCat';
+
+  @override
+  String get cdcatScope => 'Identitet snimke nije provjeren';
+
+  @override
+  String get cdcatMetadataUnverified =>
+      'Metapodaci pjesme izdanja nisu provjereni';
+
+  @override
+  String get cdcatLicense => 'Metapodaci: CC BY-SA 4.0 · suradnici CDCat';
+
+  @override
+  String get cdcatArtist => 'Navođenje izvođača';
+
+  @override
+  String get cdcatVocals => 'Vokal';
+
+  @override
+  String get cdcatComposer => 'Skladatelj';
+
+  @override
+  String get cdcatLyricist => 'Tekstopisac';
+
+  @override
+  String get cdcatArranger => 'Aranžer';
+
+  @override
+  String get songInfoEvidenceOmitted =>
+      'Ostali spremljeni dokazi o izvorima ovdje se ne prikazuju.';
+
+  @override
+  String get ndlArchiveTitle => 'Arhiv snimki NDL';
+
+  @override
+  String get ndlArchiveMetadataNotice =>
+      'Ova snimka stanja sadrži bibliografske metapodatke u javnom vlasništvu Nacionalne knjižnice japanskog parlamenta. Povijesne izjave o pristupu i autorskim pravima opisuju arhivirane zapise i ne daju nikakva trenutačna prava pristupa ili ponovne upotrebe.';
+
+  @override
+  String get ndlArchiveTitleQuery => 'Naslov snimke';
+
+  @override
+  String get ndlArchiveSearch => 'Pretraži arhiv';
+
+  @override
+  String get ndlArchiveLoading => 'Pretraživanje arhiva';
+
+  @override
+  String get ndlArchiveLoadError => 'Lokalni arhiv nije moguće pretražiti.';
+
+  @override
+  String get ndlArchiveRetry => 'Pokušaj ponovno';
+
+  @override
+  String get ndlArchiveQueryTooLong => 'Unesite naslov od najviše 256 znakova.';
+
+  @override
+  String get ndlArchiveNoMatches => 'Nema odgovarajućih snimki.';
+
+  @override
+  String ndlArchiveResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Prikazano je $count rezultata',
+      few: 'Prikazana su $count rezultata',
+      one: 'Prikazan je $count rezultat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ndlArchiveSnapshot(String snapshotId) {
+    return 'Snimka stanja arhiva $snapshotId';
+  }
+
+  @override
+  String get ndlArchiveDocumentation =>
+      'Otvori dokumentaciju skupa podataka NDL';
+
+  @override
+  String get ndlArchiveContributors => 'Suradnici';
+
+  @override
+  String get ndlArchivePublisher => 'Izdavač';
+
+  @override
+  String get ndlArchivePublicationDate => 'Datum izdanja';
+
+  @override
+  String get ndlArchiveProductNumber => 'Broj proizvoda';
+
+  @override
+  String get ndlArchiveGenre => 'Žanr';
+
+  @override
+  String get ndlArchiveHistoricalAccess => 'Povijesna izjava o pristupu';
+
+  @override
+  String get ndlArchiveHistoricalCopyright =>
+      'Povijesna izjava o autorskim pravima';
+
+  @override
+  String ndlArchiveOpenItem(String pid) {
+    return 'Otvori zapis NDL $pid';
+  }
+
+  @override
+  String get ndlArchiveLinkError => 'Poveznicu NDL nije moguće otvoriti.';
 }

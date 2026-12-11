@@ -908,5 +908,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Tempo stimato (BPM)"
+  "sourceAnalysisEstimatedTempo": "Tempo stimato (BPM)",
+  "shareCreditsZipAction": "Condividi lo spartito con i crediti (ZIP)",
+  "shareCreditsZipDisclosure": "Lo ZIP contiene il file ChordPro completo e le prove sulle fonti salvate. Può includere URL privati o firmati e altri metadati salvati. I crediti riguardano solo le fonti Open Source Orchestrator identificate. Altre fonti e singole opere possono richiedere un'autorizzazione separata.",
+  "shareCreditsZipConfirm": "Condividi ZIP",
+  "shareCreditsZipUnavailable": "Impossibile creare i crediti: l'attribuzione della fonte manca o è incoerente. Il brano non è stato modificato.",
+  "shareCreditsZipScrollNotice": "Scorri per leggere l'avviso completo.",
+  "cdcatTrack": "Traccia di pubblicazione CDCat",
+  "cdcatScope": "L'identità della registrazione non è verificata",
+  "cdcatMetadataUnverified": "I metadati della traccia di pubblicazione non sono verificati",
+  "cdcatLicense": "Metadati: CC BY-SA 4.0 · collaboratori CDCat",
+  "cdcatArtist": "Credito dell'artista",
+  "cdcatVocals": "Voce",
+  "cdcatComposer": "Compositore",
+  "cdcatLyricist": "Paroliere",
+  "cdcatArranger": "Arrangiatore",
+  "songInfoEvidenceOmitted": "Le altre prove sulle fonti salvate non sono mostrate qui.",
+  "ndlArchiveTitle": "Archivio delle registrazioni NDL",
+  "ndlArchiveMetadataNotice": "Questa istantanea contiene metadati bibliografici di pubblico dominio della Biblioteca Nazionale della Dieta del Giappone. Le dichiarazioni storiche di accesso e copyright descrivono i record archiviati e non concedono alcun diritto attuale di accesso o riutilizzo.",
+  "ndlArchiveTitleQuery": "Titolo della registrazione",
+  "ndlArchiveSearch": "Cerca nell'archivio",
+  "ndlArchiveLoading": "Ricerca nell'archivio",
+  "ndlArchiveLoadError": "Impossibile cercare nell'archivio locale.",
+  "ndlArchiveRetry": "Riprova",
+  "ndlArchiveQueryTooLong": "Inserisci un titolo di massimo 256 caratteri.",
+  "ndlArchiveNoMatches": "Nessuna registrazione corrispondente.",
+  "ndlArchiveResultCount": "{count, plural, one{1 risultato mostrato} other{{count} risultati mostrati}}",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ndlArchiveSnapshot": "Istantanea dell'archivio {snapshotId}",
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveDocumentation": "Apri la documentazione del set di dati NDL",
+  "ndlArchiveContributors": "Collaboratori",
+  "ndlArchivePublisher": "Editore",
+  "ndlArchivePublicationDate": "Data di pubblicazione",
+  "ndlArchiveProductNumber": "Numero di prodotto",
+  "ndlArchiveGenre": "Genere",
+  "ndlArchiveHistoricalAccess": "Dichiarazione storica di accesso",
+  "ndlArchiveHistoricalCopyright": "Dichiarazione storica di copyright",
+  "ndlArchiveOpenItem": "Apri il record NDL {pid}",
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveLinkError": "Impossibile aprire il link NDL."
 }

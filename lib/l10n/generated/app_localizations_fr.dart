@@ -2121,4 +2121,136 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => 'Tempo estimé (BPM)';
+
+  @override
+  String get shareCreditsZipAction =>
+      'Partager la grille avec les crédits (ZIP)';
+
+  @override
+  String get shareCreditsZipDisclosure =>
+      'Le ZIP contient le fichier ChordPro complet et les justificatifs de source enregistrés. Il peut inclure des URL privées ou signées et d\'autres métadonnées enregistrées. Les crédits ne couvrent que les sources Open Source Orchestrator identifiées. D\'autres sources et certaines œuvres peuvent nécessiter une autorisation distincte.';
+
+  @override
+  String get shareCreditsZipConfirm => 'Partager le ZIP';
+
+  @override
+  String get shareCreditsZipUnavailable =>
+      'Impossible de créer les crédits : l\'attribution des sources est manquante ou incohérente. La chanson n\'a pas été modifiée.';
+
+  @override
+  String get shareCreditsZipScrollNotice =>
+      'Faites défiler pour lire l\'avis complet.';
+
+  @override
+  String get cdcatTrack => 'Piste de parution CDCat';
+
+  @override
+  String get cdcatScope =>
+      'L\'identité de l\'enregistrement n\'est pas vérifiée';
+
+  @override
+  String get cdcatMetadataUnverified =>
+      'Les métadonnées de la piste de parution ne sont pas vérifiées';
+
+  @override
+  String get cdcatLicense => 'Métadonnées : CC BY-SA 4.0 · contributeurs CDCat';
+
+  @override
+  String get cdcatArtist => 'Crédit artiste';
+
+  @override
+  String get cdcatVocals => 'Chant';
+
+  @override
+  String get cdcatComposer => 'Compositeur';
+
+  @override
+  String get cdcatLyricist => 'Parolier';
+
+  @override
+  String get cdcatArranger => 'Arrangeur';
+
+  @override
+  String get songInfoEvidenceOmitted =>
+      'Les autres justificatifs de source enregistrés ne sont pas affichés ici.';
+
+  @override
+  String get ndlArchiveTitle => 'Archives sonores de la NDL';
+
+  @override
+  String get ndlArchiveMetadataNotice =>
+      'Cet instantané contient des métadonnées bibliographiques du domaine public provenant de la Bibliothèque nationale de la Diète du Japon. Les mentions historiques d\'accès et de droits d\'auteur décrivent les notices archivées et n\'accordent aucun droit actuel d\'accès ou de réutilisation.';
+
+  @override
+  String get ndlArchiveTitleQuery => 'Titre de l\'enregistrement';
+
+  @override
+  String get ndlArchiveSearch => 'Rechercher dans les archives';
+
+  @override
+  String get ndlArchiveLoading => 'Recherche dans les archives';
+
+  @override
+  String get ndlArchiveLoadError =>
+      'Impossible de rechercher dans les archives locales.';
+
+  @override
+  String get ndlArchiveRetry => 'Réessayer';
+
+  @override
+  String get ndlArchiveQueryTooLong =>
+      'Saisissez un titre de 256 caractères maximum.';
+
+  @override
+  String get ndlArchiveNoMatches => 'Aucun enregistrement correspondant.';
+
+  @override
+  String ndlArchiveResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count résultats affichés',
+      one: '1 résultat affiché',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ndlArchiveSnapshot(String snapshotId) {
+    return 'Instantané des archives $snapshotId';
+  }
+
+  @override
+  String get ndlArchiveDocumentation =>
+      'Ouvrir la documentation du jeu de données de la NDL';
+
+  @override
+  String get ndlArchiveContributors => 'Contributeurs';
+
+  @override
+  String get ndlArchivePublisher => 'Éditeur';
+
+  @override
+  String get ndlArchivePublicationDate => 'Date de publication';
+
+  @override
+  String get ndlArchiveProductNumber => 'Numéro de produit';
+
+  @override
+  String get ndlArchiveGenre => 'Genre';
+
+  @override
+  String get ndlArchiveHistoricalAccess => 'Mention historique d\'accès';
+
+  @override
+  String get ndlArchiveHistoricalCopyright =>
+      'Mention historique de droits d\'auteur';
+
+  @override
+  String ndlArchiveOpenItem(String pid) {
+    return 'Ouvrir la notice NDL $pid';
+  }
+
+  @override
+  String get ndlArchiveLinkError => 'Impossible d\'ouvrir le lien NDL.';
 }

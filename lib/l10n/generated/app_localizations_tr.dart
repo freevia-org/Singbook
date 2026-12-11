@@ -2088,4 +2088,131 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => 'Tahmini tempo (BPM)';
+
+  @override
+  String get shareCreditsZipAction => 'Akor sayfasını künyeyle paylaş (ZIP)';
+
+  @override
+  String get shareCreditsZipDisclosure =>
+      'ZIP, ChordPro dosyasının tamamını ve kaydedilmiş kaynak kanıtlarını içerir. Özel veya imzalı URL\'ler ve kaydedilmiş diğer meta veriler içerebilir. Künye yalnızca tanımlanmış Open Source Orchestrator kaynaklarını kapsar. Diğer kaynaklar ve tek tek eserler ayrı izin gerektirebilir.';
+
+  @override
+  String get shareCreditsZipConfirm => 'ZIP\'i paylaş';
+
+  @override
+  String get shareCreditsZipUnavailable =>
+      'Künye oluşturulamıyor: kaynak atfı eksik veya tutarsız. Şarkı değiştirilmedi.';
+
+  @override
+  String get shareCreditsZipScrollNotice =>
+      'Bildirimin tamamını okumak için kaydırın.';
+
+  @override
+  String get cdcatTrack => 'CDCat yayın parçası';
+
+  @override
+  String get cdcatScope => 'Kaydın kimliği doğrulanmadı';
+
+  @override
+  String get cdcatMetadataUnverified =>
+      'Yayın parçasının meta verileri doğrulanmadı';
+
+  @override
+  String get cdcatLicense =>
+      'Meta veriler: CC BY-SA 4.0 · CDCat katkıda bulunanları';
+
+  @override
+  String get cdcatArtist => 'Sanatçı künyesi';
+
+  @override
+  String get cdcatVocals => 'Vokal';
+
+  @override
+  String get cdcatComposer => 'Besteci';
+
+  @override
+  String get cdcatLyricist => 'Söz yazarı';
+
+  @override
+  String get cdcatArranger => 'Düzenleyici';
+
+  @override
+  String get songInfoEvidenceOmitted =>
+      'Kaydedilmiş diğer kaynak kanıtları burada gösterilmez.';
+
+  @override
+  String get ndlArchiveTitle => 'NDL kayıt arşivi';
+
+  @override
+  String get ndlArchiveMetadataNotice =>
+      'Bu anlık görüntü, Japonya Ulusal Diyet Kütüphanesi\'nin kamu malı bibliyografik meta verilerini içerir. Tarihî erişim ve telif hakkı beyanları arşivlenmiş kayıtları tanımlar ve güncel bir erişim ya da yeniden kullanım hakkı vermez.';
+
+  @override
+  String get ndlArchiveTitleQuery => 'Kayıt adı';
+
+  @override
+  String get ndlArchiveSearch => 'Arşivde ara';
+
+  @override
+  String get ndlArchiveLoading => 'Arşivde aranıyor';
+
+  @override
+  String get ndlArchiveLoadError => 'Yerel arşivde arama yapılamadı.';
+
+  @override
+  String get ndlArchiveRetry => 'Yeniden dene';
+
+  @override
+  String get ndlArchiveQueryTooLong => 'En fazla 256 karakterlik bir ad girin.';
+
+  @override
+  String get ndlArchiveNoMatches => 'Eşleşen kayıt yok.';
+
+  @override
+  String ndlArchiveResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sonuç gösteriliyor',
+      one: '1 sonuç gösteriliyor',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ndlArchiveSnapshot(String snapshotId) {
+    return 'Arşiv anlık görüntüsü $snapshotId';
+  }
+
+  @override
+  String get ndlArchiveDocumentation => 'NDL veri kümesi belgelerini aç';
+
+  @override
+  String get ndlArchiveContributors => 'Katkıda bulunanlar';
+
+  @override
+  String get ndlArchivePublisher => 'Yayıncı';
+
+  @override
+  String get ndlArchivePublicationDate => 'Yayın tarihi';
+
+  @override
+  String get ndlArchiveProductNumber => 'Ürün numarası';
+
+  @override
+  String get ndlArchiveGenre => 'Tür';
+
+  @override
+  String get ndlArchiveHistoricalAccess => 'Tarihî erişim beyanı';
+
+  @override
+  String get ndlArchiveHistoricalCopyright => 'Tarihî telif hakkı beyanı';
+
+  @override
+  String ndlArchiveOpenItem(String pid) {
+    return 'NDL kaydını aç: $pid';
+  }
+
+  @override
+  String get ndlArchiveLinkError => 'NDL bağlantısı açılamadı.';
 }

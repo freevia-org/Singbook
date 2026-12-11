@@ -238,17 +238,20 @@ class CdcatProvider implements LyricsProvider, ContextualLyricsSearch {
     SongCandidate selection, {
     required String fallbackQuery,
     CancellationToken? cancel,
-  }) async => (await _search(
-    selection.title,
-    cancel: cancel,
-    allowFallback: false,
-  )).where((c) => _matches(selection, c)).toList();
+  }) async {
+    cancel?.throwIfCancelled();
+    // The bounded first search page cannot prove that a foreign recording has
+    // only one matching release track. Keep user-directed catalog search and
+    // explicit CDCat IDs available, but do not infer cross-provider identity.
+    return const [];
+  }
 
   @override
   Future<SourceResult> resolve(
     SongCandidate candidate, {
     CancellationToken? cancel,
   }) async {
+    cancel?.throwIfCancelled();
     SongCandidate actual;
     if (candidate.providerId == definition.id) {
       final id = _id(candidate.id);
@@ -261,15 +264,7 @@ class CdcatProvider implements LyricsProvider, ContextualLyricsSearch {
         throw const ProviderException('identity_mismatch');
       }
     } else {
-      final matches = await searchForSelection(
-        candidate,
-        fallbackQuery: candidate.title,
-        cancel: cancel,
-      );
-      if (matches.length != 1) {
-        throw const ProviderException('identity_mismatch');
-      }
-      actual = matches.single;
+      throw const ProviderException('identity_mismatch');
     }
     return SourceResult(
       candidate: actual,

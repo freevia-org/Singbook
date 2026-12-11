@@ -2118,4 +2118,136 @@ class AppLocalizationsMt extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => 'Tempo stmat (BPM)';
+
+  @override
+  String get shareCreditsZipAction => 'Aqsam il-kordi bil-krediti (ZIP)';
+
+  @override
+  String get shareCreditsZipDisclosure =>
+      'Iż-ZIP fih il-fajl ChordPro sħiħ u l-evidenza tas-sorsi salvata. Jista\' jinkludi URLs privati jew iffirmati u metadata oħra salvata. Il-krediti jkopru biss sorsi identifikati ta\' Open Source Orchestrator. Sorsi oħra u xogħlijiet individwali jistgħu jeħtieġu permess separat.';
+
+  @override
+  String get shareCreditsZipConfirm => 'Aqsam iż-ZIP';
+
+  @override
+  String get shareCreditsZipUnavailable =>
+      'Ma jistgħux jinħolqu l-krediti: l-attribuzzjoni tas-sors nieqsa jew inkonsistenti. Il-kanzunetta ma nbidlitx.';
+
+  @override
+  String get shareCreditsZipScrollNotice =>
+      'Skrollja biex taqra l-avviż kollu.';
+
+  @override
+  String get cdcatTrack => 'Korsa ta\' rilaxx ta\' CDCat';
+
+  @override
+  String get cdcatScope => 'L-identità tar-reġistrazzjoni mhix ivverifikata';
+
+  @override
+  String get cdcatMetadataUnverified =>
+      'Il-metadata tal-korsa ta\' rilaxx mhix ivverifikata';
+
+  @override
+  String get cdcatLicense => 'Metadata: CC BY-SA 4.0 · kontributuri ta\' CDCat';
+
+  @override
+  String get cdcatArtist => 'Kreditu tal-artist';
+
+  @override
+  String get cdcatVocals => 'Vokali';
+
+  @override
+  String get cdcatComposer => 'Kompożitur';
+
+  @override
+  String get cdcatLyricist => 'Lirikista';
+
+  @override
+  String get cdcatArranger => 'Arranġatur';
+
+  @override
+  String get songInfoEvidenceOmitted =>
+      'Evidenza oħra tas-sorsi salvata mhix murija hawn.';
+
+  @override
+  String get ndlArchiveTitle => 'Arkivju tar-reġistrazzjonijiet tal-NDL';
+
+  @override
+  String get ndlArchiveMetadataNotice =>
+      'Dan l-istantanju fih metadata bibljografika fid-dominju pubbliku mil-Librerija Nazzjonali tad-Dieta tal-Ġappun. Id-dikjarazzjonijiet storiċi dwar l-aċċess u d-drittijiet tal-awtur jiddeskrivu r-rekords arkivjati u ma jagħtu l-ebda dritt attwali ta\' aċċess jew użu mill-ġdid.';
+
+  @override
+  String get ndlArchiveTitleQuery => 'Titlu tar-reġistrazzjoni';
+
+  @override
+  String get ndlArchiveSearch => 'Fittex fl-arkivju';
+
+  @override
+  String get ndlArchiveLoading => 'Qed infittxu fl-arkivju';
+
+  @override
+  String get ndlArchiveLoadError =>
+      'Ma setax isir tfittxija fl-arkivju lokali.';
+
+  @override
+  String get ndlArchiveRetry => 'Erġa\' pprova';
+
+  @override
+  String get ndlArchiveQueryTooLong =>
+      'Daħħal titlu ta\' mhux aktar minn 256 karattru.';
+
+  @override
+  String get ndlArchiveNoMatches => 'L-ebda reġistrazzjoni ma taqbel.';
+
+  @override
+  String ndlArchiveResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count riżultati murija',
+      many: '$count riżultat murija',
+      few: '$count riżultati murija',
+      one: 'Riżultat 1 muri',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ndlArchiveSnapshot(String snapshotId) {
+    return 'Stantanju tal-arkivju $snapshotId';
+  }
+
+  @override
+  String get ndlArchiveDocumentation =>
+      'Iftaħ id-dokumentazzjoni tas-sett tad-data tal-NDL';
+
+  @override
+  String get ndlArchiveContributors => 'Kontributuri';
+
+  @override
+  String get ndlArchivePublisher => 'Pubblikatur';
+
+  @override
+  String get ndlArchivePublicationDate => 'Data tal-pubblikazzjoni';
+
+  @override
+  String get ndlArchiveProductNumber => 'Numru tal-prodott';
+
+  @override
+  String get ndlArchiveGenre => 'Ġeneru';
+
+  @override
+  String get ndlArchiveHistoricalAccess => 'Dikjarazzjoni storika tal-aċċess';
+
+  @override
+  String get ndlArchiveHistoricalCopyright =>
+      'Dikjarazzjoni storika tad-drittijiet tal-awtur';
+
+  @override
+  String ndlArchiveOpenItem(String pid) {
+    return 'Iftaħ ir-rekord tal-NDL $pid';
+  }
+
+  @override
+  String get ndlArchiveLinkError => 'Ma setax jinfetaħ il-link tal-NDL.';
 }

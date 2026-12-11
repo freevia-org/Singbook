@@ -2081,4 +2081,132 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => 'अनुमानित टेम्पो (BPM)';
+
+  @override
+  String get shareCreditsZipAction =>
+      'क्रेडिट के साथ कॉर्ड चार्ट साझा करें (ZIP)';
+
+  @override
+  String get shareCreditsZipDisclosure =>
+      'ZIP में पूरी ChordPro फ़ाइल और सहेजे गए स्रोत प्रमाण होते हैं। इसमें निजी या हस्ताक्षरित URL और अन्य सहेजा गया मेटाडेटा हो सकता है। क्रेडिट केवल पहचाने गए Open Source Orchestrator स्रोतों को शामिल करते हैं। अन्य स्रोतों और अलग-अलग रचनाओं के लिए अलग अनुमति की ज़रूरत हो सकती है।';
+
+  @override
+  String get shareCreditsZipConfirm => 'ZIP साझा करें';
+
+  @override
+  String get shareCreditsZipUnavailable =>
+      'क्रेडिट नहीं बनाए जा सकते: स्रोत का श्रेय मौजूद नहीं है या असंगत है। गीत में कोई बदलाव नहीं किया गया।';
+
+  @override
+  String get shareCreditsZipScrollNotice =>
+      'पूरी सूचना पढ़ने के लिए स्क्रॉल करें।';
+
+  @override
+  String get cdcatTrack => 'CDCat रिलीज़ ट्रैक';
+
+  @override
+  String get cdcatScope => 'रिकॉर्डिंग की पहचान सत्यापित नहीं है';
+
+  @override
+  String get cdcatMetadataUnverified =>
+      'रिलीज़ ट्रैक का मेटाडेटा सत्यापित नहीं है';
+
+  @override
+  String get cdcatLicense => 'मेटाडेटा: CC BY-SA 4.0 · CDCat योगदानकर्ता';
+
+  @override
+  String get cdcatArtist => 'कलाकार का श्रेय';
+
+  @override
+  String get cdcatVocals => 'गायन';
+
+  @override
+  String get cdcatComposer => 'संगीतकार';
+
+  @override
+  String get cdcatLyricist => 'गीतकार';
+
+  @override
+  String get cdcatArranger => 'अरेंजर';
+
+  @override
+  String get songInfoEvidenceOmitted =>
+      'सहेजे गए अतिरिक्त स्रोत प्रमाण यहाँ नहीं दिखाए जाते।';
+
+  @override
+  String get ndlArchiveTitle => 'NDL रिकॉर्डिंग संग्रह';
+
+  @override
+  String get ndlArchiveMetadataNotice =>
+      'इस स्नैपशॉट में जापान की नेशनल डाइट लाइब्रेरी का सार्वजनिक डोमेन ग्रंथसूची मेटाडेटा है। ऐतिहासिक पहुँच और कॉपीराइट विवरण संग्रहीत रिकॉर्ड का वर्णन करते हैं और कोई वर्तमान पहुँच या पुन: उपयोग अधिकार नहीं देते।';
+
+  @override
+  String get ndlArchiveTitleQuery => 'रिकॉर्डिंग का शीर्षक';
+
+  @override
+  String get ndlArchiveSearch => 'संग्रह में खोजें';
+
+  @override
+  String get ndlArchiveLoading => 'संग्रह में खोजा जा रहा है';
+
+  @override
+  String get ndlArchiveLoadError => 'स्थानीय संग्रह में खोज नहीं हो सकी।';
+
+  @override
+  String get ndlArchiveRetry => 'फिर से कोशिश करें';
+
+  @override
+  String get ndlArchiveQueryTooLong =>
+      '256 या उससे कम वर्णों का शीर्षक दर्ज करें।';
+
+  @override
+  String get ndlArchiveNoMatches => 'कोई मेल खाती रिकॉर्डिंग नहीं।';
+
+  @override
+  String ndlArchiveResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count परिणाम दिखाए गए',
+      one: '1 परिणाम दिखाया गया',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ndlArchiveSnapshot(String snapshotId) {
+    return 'संग्रह स्नैपशॉट $snapshotId';
+  }
+
+  @override
+  String get ndlArchiveDocumentation => 'NDL डेटासेट दस्तावेज़ खोलें';
+
+  @override
+  String get ndlArchiveContributors => 'योगदानकर्ता';
+
+  @override
+  String get ndlArchivePublisher => 'प्रकाशक';
+
+  @override
+  String get ndlArchivePublicationDate => 'प्रकाशन तिथि';
+
+  @override
+  String get ndlArchiveProductNumber => 'उत्पाद संख्या';
+
+  @override
+  String get ndlArchiveGenre => 'शैली';
+
+  @override
+  String get ndlArchiveHistoricalAccess => 'ऐतिहासिक पहुँच विवरण';
+
+  @override
+  String get ndlArchiveHistoricalCopyright => 'ऐतिहासिक कॉपीराइट विवरण';
+
+  @override
+  String ndlArchiveOpenItem(String pid) {
+    return 'NDL रिकॉर्ड $pid खोलें';
+  }
+
+  @override
+  String get ndlArchiveLinkError => 'NDL लिंक नहीं खुल सका।';
 }

@@ -2017,4 +2017,126 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => '추정 템포 (BPM)';
+
+  @override
+  String get shareCreditsZipAction => '크레딧과 함께 코드 악보 공유(ZIP)';
+
+  @override
+  String get shareCreditsZipDisclosure =>
+      'ZIP에는 전체 ChordPro 파일과 저장된 출처 근거가 들어 있습니다. 비공개 또는 서명된 URL과 기타 저장된 메타데이터가 포함될 수 있습니다. 크레딧은 확인된 Open Source Orchestrator 출처만 다룹니다. 다른 출처와 개별 작품에는 별도의 허가가 필요할 수 있습니다.';
+
+  @override
+  String get shareCreditsZipConfirm => 'ZIP 공유';
+
+  @override
+  String get shareCreditsZipUnavailable =>
+      '크레딧을 만들 수 없습니다. 출처 표시가 없거나 일치하지 않습니다. 곡은 변경되지 않았습니다.';
+
+  @override
+  String get shareCreditsZipScrollNotice => '전체 안내를 읽으려면 스크롤하세요.';
+
+  @override
+  String get cdcatTrack => 'CDCat 발매 트랙';
+
+  @override
+  String get cdcatScope => '녹음의 동일성이 확인되지 않았습니다';
+
+  @override
+  String get cdcatMetadataUnverified => '발매 트랙 메타데이터가 확인되지 않았습니다';
+
+  @override
+  String get cdcatLicense => '메타데이터: CC BY-SA 4.0 · CDCat 기여자';
+
+  @override
+  String get cdcatArtist => '아티스트 크레딧';
+
+  @override
+  String get cdcatVocals => '보컬';
+
+  @override
+  String get cdcatComposer => '작곡가';
+
+  @override
+  String get cdcatLyricist => '작사가';
+
+  @override
+  String get cdcatArranger => '편곡자';
+
+  @override
+  String get songInfoEvidenceOmitted => '저장된 추가 출처 근거는 여기에 표시되지 않습니다.';
+
+  @override
+  String get ndlArchiveTitle => 'NDL 음원 아카이브';
+
+  @override
+  String get ndlArchiveMetadataNotice =>
+      '이 스냅샷에는 일본 국립국회도서관의 퍼블릭 도메인 서지 메타데이터가 들어 있습니다. 과거의 이용 및 저작권 표시는 보관된 레코드를 설명할 뿐이며 현재의 이용이나 재사용 권리를 부여하지 않습니다.';
+
+  @override
+  String get ndlArchiveTitleQuery => '음원 제목';
+
+  @override
+  String get ndlArchiveSearch => '아카이브 검색';
+
+  @override
+  String get ndlArchiveLoading => '아카이브 검색 중';
+
+  @override
+  String get ndlArchiveLoadError => '로컬 아카이브를 검색할 수 없습니다.';
+
+  @override
+  String get ndlArchiveRetry => '다시 시도';
+
+  @override
+  String get ndlArchiveQueryTooLong => '제목은 256자 이하로 입력하세요.';
+
+  @override
+  String get ndlArchiveNoMatches => '일치하는 음원이 없습니다.';
+
+  @override
+  String ndlArchiveResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '결과 $count개 표시',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ndlArchiveSnapshot(String snapshotId) {
+    return '아카이브 스냅샷 $snapshotId';
+  }
+
+  @override
+  String get ndlArchiveDocumentation => 'NDL 데이터 세트 문서 열기';
+
+  @override
+  String get ndlArchiveContributors => '참여자';
+
+  @override
+  String get ndlArchivePublisher => '발행처';
+
+  @override
+  String get ndlArchivePublicationDate => '발행일';
+
+  @override
+  String get ndlArchiveProductNumber => '제품 번호';
+
+  @override
+  String get ndlArchiveGenre => '장르';
+
+  @override
+  String get ndlArchiveHistoricalAccess => '과거 이용 범위 표시';
+
+  @override
+  String get ndlArchiveHistoricalCopyright => '과거 저작권 표시';
+
+  @override
+  String ndlArchiveOpenItem(String pid) {
+    return 'NDL 레코드 $pid 열기';
+  }
+
+  @override
+  String get ndlArchiveLinkError => 'NDL 링크를 열 수 없습니다.';
 }

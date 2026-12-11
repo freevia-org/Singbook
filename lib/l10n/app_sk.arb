@@ -909,5 +909,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Odhadované tempo (BPM)"
+  "sourceAnalysisEstimatedTempo": "Odhadované tempo (BPM)",
+  "shareCreditsZipAction": "Zdieľať akordy s uvedením autorov (ZIP)",
+  "shareCreditsZipDisclosure": "ZIP obsahuje celý súbor ChordPro a uložené doklady o zdrojoch. Môže obsahovať súkromné alebo podpísané adresy URL a ďalšie uložené metadáta. Uvedenie autorov pokrýva len rozpoznané zdroje Open Source Orchestrator. Iné zdroje a jednotlivé diela môžu vyžadovať samostatné povolenie.",
+  "shareCreditsZipConfirm": "Zdieľať ZIP",
+  "shareCreditsZipUnavailable": "Uvedenie autorov nemožno vytvoriť: priradenie zdroja chýba alebo je nekonzistentné. Skladba nebola zmenená.",
+  "shareCreditsZipScrollNotice": "Posunutím si prečítajte celé upozornenie.",
+  "cdcatTrack": "Skladba vydania CDCat",
+  "cdcatScope": "Identita nahrávky nie je overená",
+  "cdcatMetadataUnverified": "Metadáta skladby vydania nie sú overené",
+  "cdcatLicense": "Metadáta: CC BY-SA 4.0 · prispievatelia CDCat",
+  "cdcatArtist": "Uvedenie interpreta",
+  "cdcatVocals": "Spev",
+  "cdcatComposer": "Skladateľ",
+  "cdcatLyricist": "Textár",
+  "cdcatArranger": "Aranžér",
+  "songInfoEvidenceOmitted": "Ďalšie uložené doklady o zdrojoch sa tu nezobrazujú.",
+  "ndlArchiveTitle": "Archív nahrávok NDL",
+  "ndlArchiveMetadataNotice": "Táto snímka obsahuje voľné bibliografické metadáta Národnej knižnice japonského parlamentu. Historické vyhlásenia o prístupe a autorských právach opisujú archivované záznamy a neudeľujú žiadne súčasné práva na prístup ani opätovné použitie.",
+  "ndlArchiveTitleQuery": "Názov nahrávky",
+  "ndlArchiveSearch": "Hľadať v archíve",
+  "ndlArchiveLoading": "Hľadá sa v archíve",
+  "ndlArchiveLoadError": "V miestnom archíve sa nedá hľadať.",
+  "ndlArchiveRetry": "Skúsiť znova",
+  "ndlArchiveQueryTooLong": "Zadajte názov s dĺžkou najviac 256 znakov.",
+  "ndlArchiveNoMatches": "Žiadne zodpovedajúce nahrávky.",
+  "ndlArchiveResultCount": "{count, plural, one{Zobrazený 1 výsledok} few{Zobrazené {count} výsledky} many{Zobrazeného {count} výsledku} other{Zobrazených {count} výsledkov}}",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ndlArchiveSnapshot": "Snímka archívu {snapshotId}",
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveDocumentation": "Otvoriť dokumentáciu množiny údajov NDL",
+  "ndlArchiveContributors": "Prispievatelia",
+  "ndlArchivePublisher": "Vydavateľ",
+  "ndlArchivePublicationDate": "Dátum vydania",
+  "ndlArchiveProductNumber": "Číslo produktu",
+  "ndlArchiveGenre": "Žáner",
+  "ndlArchiveHistoricalAccess": "Historické vyhlásenie o prístupe",
+  "ndlArchiveHistoricalCopyright": "Historické vyhlásenie o autorských právach",
+  "ndlArchiveOpenItem": "Otvoriť záznam NDL {pid}",
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveLinkError": "Odkaz NDL sa nedá otvoriť."
 }

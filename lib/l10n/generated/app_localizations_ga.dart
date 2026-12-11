@@ -2114,4 +2114,137 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => 'Luas measta (BPM)';
+
+  @override
+  String get shareCreditsZipAction => 'Comhroinn an cairt le creidiúintí (ZIP)';
+
+  @override
+  String get shareCreditsZipDisclosure =>
+      'Tá an comhad ChordPro iomlán agus an fhianaise foinse shábháilte sa ZIP. D\'fhéadfadh URLanna príobháideacha nó sínithe agus meiteashonraí sábháilte eile a bheith ann. Ní chlúdaíonn na creidiúintí ach foinsí aitheanta Open Source Orchestrator. D\'fhéadfadh go mbeadh cead ar leith ag teastáil le haghaidh foinsí eile agus saothar aonair.';
+
+  @override
+  String get shareCreditsZipConfirm => 'Comhroinn ZIP';
+
+  @override
+  String get shareCreditsZipUnavailable =>
+      'Ní féidir creidiúintí a chruthú: tá sannadh na foinse in easnamh nó neamhréireach. Níor athraíodh an t-amhrán.';
+
+  @override
+  String get shareCreditsZipScrollNotice =>
+      'Scrollaigh chun an fógra iomlán a léamh.';
+
+  @override
+  String get cdcatTrack => 'Rian eisiúna CDCat';
+
+  @override
+  String get cdcatScope => 'Níl céannacht an taifeadta fíoraithe';
+
+  @override
+  String get cdcatMetadataUnverified =>
+      'Níl meiteashonraí an riain eisiúna fíoraithe';
+
+  @override
+  String get cdcatLicense =>
+      'Meiteashonraí: CC BY-SA 4.0 · rannpháirtithe CDCat';
+
+  @override
+  String get cdcatArtist => 'Creidiúint an ealaíontóra';
+
+  @override
+  String get cdcatVocals => 'Guth';
+
+  @override
+  String get cdcatComposer => 'Cumadóir';
+
+  @override
+  String get cdcatLyricist => 'Liriceoir';
+
+  @override
+  String get cdcatArranger => 'Cóiritheoir';
+
+  @override
+  String get songInfoEvidenceOmitted =>
+      'Ní thaispeántar fianaise foinse shábháilte eile anseo.';
+
+  @override
+  String get ndlArchiveTitle => 'Cartlann taifeadtaí NDL';
+
+  @override
+  String get ndlArchiveMetadataNotice =>
+      'Tá meiteashonraí leabharliosta san fhearann poiblí ó Leabharlann Náisiúnta Diet na Seapáine sa léargas seo. Déanann ráitis stairiúla rochtana agus cóipchirt cur síos ar na taifid chartlannaithe agus ní thugann siad aon chearta reatha rochtana ná athúsáide.';
+
+  @override
+  String get ndlArchiveTitleQuery => 'Teideal an taifeadta';
+
+  @override
+  String get ndlArchiveSearch => 'Cuardaigh an chartlann';
+
+  @override
+  String get ndlArchiveLoading => 'Ag cuardach na cartlainne';
+
+  @override
+  String get ndlArchiveLoadError =>
+      'Níorbh fhéidir an chartlann áitiúil a chuardach.';
+
+  @override
+  String get ndlArchiveRetry => 'Bain triail eile as';
+
+  @override
+  String get ndlArchiveQueryTooLong =>
+      'Cuir isteach teideal nach faide ná 256 carachtar.';
+
+  @override
+  String get ndlArchiveNoMatches => 'Níl aon taifeadadh comhoiriúnach ann.';
+
+  @override
+  String ndlArchiveResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count toradh á dtaispeáint',
+      many: '$count dtoradh á dtaispeáint',
+      few: '$count thoradh á dtaispeáint',
+      two: '$count thoradh á dtaispeáint',
+      one: '1 toradh á thaispeáint',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ndlArchiveSnapshot(String snapshotId) {
+    return 'Léargas cartlainne $snapshotId';
+  }
+
+  @override
+  String get ndlArchiveDocumentation =>
+      'Oscail doiciméadú an tacair sonraí NDL';
+
+  @override
+  String get ndlArchiveContributors => 'Rannpháirtithe';
+
+  @override
+  String get ndlArchivePublisher => 'Foilsitheoir';
+
+  @override
+  String get ndlArchivePublicationDate => 'Dáta foilsithe';
+
+  @override
+  String get ndlArchiveProductNumber => 'Uimhir an táirge';
+
+  @override
+  String get ndlArchiveGenre => 'Seánra';
+
+  @override
+  String get ndlArchiveHistoricalAccess => 'Ráiteas stairiúil rochtana';
+
+  @override
+  String get ndlArchiveHistoricalCopyright => 'Ráiteas stairiúil cóipchirt';
+
+  @override
+  String ndlArchiveOpenItem(String pid) {
+    return 'Oscail taifead NDL $pid';
+  }
+
+  @override
+  String get ndlArchiveLinkError => 'Níorbh fhéidir nasc NDL a oscailt.';
 }

@@ -909,5 +909,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Numatomas tempas (BPM)"
+  "sourceAnalysisEstimatedTempo": "Numatomas tempas (BPM)",
+  "shareCreditsZipAction": "Bendrinti akordų lapą su autorių nuorodomis (ZIP)",
+  "shareCreditsZipDisclosure": "ZIP faile yra visas ChordPro failas ir išsaugoti šaltinių įrodymai. Jame gali būti privačių ar pasirašytų URL ir kitų išsaugotų metaduomenų. Autorių nuorodos apima tik nustatytus Open Source Orchestrator šaltinius. Kitiems šaltiniams ir atskiriems kūriniams gali reikėti atskiro leidimo.",
+  "shareCreditsZipConfirm": "Bendrinti ZIP",
+  "shareCreditsZipUnavailable": "Nepavyko sukurti autorių nuorodų: šaltinio priskyrimo nėra arba jis nenuoseklus. Daina nepakeista.",
+  "shareCreditsZipScrollNotice": "Slinkite, kad perskaitytumėte visą pranešimą.",
+  "cdcatTrack": "CDCat leidinio takelis",
+  "cdcatScope": "Įrašo tapatybė nepatvirtinta",
+  "cdcatMetadataUnverified": "Leidinio takelio metaduomenys nepatvirtinti",
+  "cdcatLicense": "Metaduomenys: CC BY-SA 4.0 · CDCat bendraautoriai",
+  "cdcatArtist": "Atlikėjo nuoroda",
+  "cdcatVocals": "Vokalas",
+  "cdcatComposer": "Kompozitorius",
+  "cdcatLyricist": "Žodžių autorius",
+  "cdcatArranger": "Aranžuotojas",
+  "songInfoEvidenceOmitted": "Kiti išsaugoti šaltinių įrodymai čia nerodomi.",
+  "ndlArchiveTitle": "NDL garso įrašų archyvas",
+  "ndlArchiveMetadataNotice": "Šioje momentinėje kopijoje yra Japonijos nacionalinės parlamento bibliotekos viešosios nuosavybės bibliografiniai metaduomenys. Istoriniai prieigos ir autorių teisių teiginiai apibūdina archyvuotus įrašus ir nesuteikia dabartinių prieigos ar pakartotinio naudojimo teisių.",
+  "ndlArchiveTitleQuery": "Įrašo pavadinimas",
+  "ndlArchiveSearch": "Ieškoti archyve",
+  "ndlArchiveLoading": "Ieškoma archyve",
+  "ndlArchiveLoadError": "Nepavyko ieškoti vietiniame archyve.",
+  "ndlArchiveRetry": "Bandyti dar kartą",
+  "ndlArchiveQueryTooLong": "Įveskite ne ilgesnį kaip 256 simbolių pavadinimą.",
+  "ndlArchiveNoMatches": "Atitinkančių įrašų nėra.",
+  "ndlArchiveResultCount": "{count, plural, one{Rodomas {count} rezultatas} few{Rodomi {count} rezultatai} many{Rodoma {count} rezultato} other{Rodoma {count} rezultatų}}",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ndlArchiveSnapshot": "Archyvo momentinė kopija {snapshotId}",
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveDocumentation": "Atidaryti NDL duomenų rinkinio dokumentaciją",
+  "ndlArchiveContributors": "Bendraautoriai",
+  "ndlArchivePublisher": "Leidėjas",
+  "ndlArchivePublicationDate": "Išleidimo data",
+  "ndlArchiveProductNumber": "Produkto numeris",
+  "ndlArchiveGenre": "Žanras",
+  "ndlArchiveHistoricalAccess": "Istorinis prieigos teiginys",
+  "ndlArchiveHistoricalCopyright": "Istorinis autorių teisių teiginys",
+  "ndlArchiveOpenItem": "Atidaryti NDL įrašą {pid}",
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveLinkError": "Nepavyko atidaryti NDL nuorodos."
 }

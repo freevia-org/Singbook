@@ -2112,4 +2112,133 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => 'Aprēķinātais temps (BPM)';
+
+  @override
+  String get shareCreditsZipAction =>
+      'Kopīgot akordu lapu ar autoru norādēm (ZIP)';
+
+  @override
+  String get shareCreditsZipDisclosure =>
+      'ZIP failā ir pilns ChordPro fails un saglabātie avotu pierādījumi. Tajā var būt privāti vai parakstīti URL un citi saglabātie metadati. Autoru norādes attiecas tikai uz identificētiem Open Source Orchestrator avotiem. Citiem avotiem un atsevišķiem darbiem var būt nepieciešama atsevišķa atļauja.';
+
+  @override
+  String get shareCreditsZipConfirm => 'Kopīgot ZIP';
+
+  @override
+  String get shareCreditsZipUnavailable =>
+      'Nevar izveidot autoru norādes: avota norāde trūkst vai ir pretrunīga. Dziesma netika mainīta.';
+
+  @override
+  String get shareCreditsZipScrollNotice =>
+      'Ritiniet, lai izlasītu visu paziņojumu.';
+
+  @override
+  String get cdcatTrack => 'CDCat izdevuma ieraksts';
+
+  @override
+  String get cdcatScope => 'Ieraksta identitāte nav pārbaudīta';
+
+  @override
+  String get cdcatMetadataUnverified =>
+      'Izdevuma ieraksta metadati nav pārbaudīti';
+
+  @override
+  String get cdcatLicense => 'Metadati: CC BY-SA 4.0 · CDCat līdzautori';
+
+  @override
+  String get cdcatArtist => 'Izpildītāja norāde';
+
+  @override
+  String get cdcatVocals => 'Vokāls';
+
+  @override
+  String get cdcatComposer => 'Komponists';
+
+  @override
+  String get cdcatLyricist => 'Vārdu autors';
+
+  @override
+  String get cdcatArranger => 'Aranžētājs';
+
+  @override
+  String get songInfoEvidenceOmitted =>
+      'Citi saglabātie avotu pierādījumi šeit netiek rādīti.';
+
+  @override
+  String get ndlArchiveTitle => 'NDL skaņu ierakstu arhīvs';
+
+  @override
+  String get ndlArchiveMetadataNotice =>
+      'Šajā momentuzņēmumā ir Japānas Nacionālās parlamenta bibliotēkas publiskā īpašuma bibliogrāfiskie metadati. Vēsturiskās piekļuves un autortiesību norādes apraksta arhivētos ierakstus un nepiešķir pašreizējas piekļuves vai atkalizmantošanas tiesības.';
+
+  @override
+  String get ndlArchiveTitleQuery => 'Ieraksta nosaukums';
+
+  @override
+  String get ndlArchiveSearch => 'Meklēt arhīvā';
+
+  @override
+  String get ndlArchiveLoading => 'Meklē arhīvā';
+
+  @override
+  String get ndlArchiveLoadError => 'Neizdevās meklēt lokālajā arhīvā.';
+
+  @override
+  String get ndlArchiveRetry => 'Mēģināt vēlreiz';
+
+  @override
+  String get ndlArchiveQueryTooLong =>
+      'Ievadiet nosaukumu, kas nav garāks par 256 rakstzīmēm.';
+
+  @override
+  String get ndlArchiveNoMatches => 'Nav atbilstošu ierakstu.';
+
+  @override
+  String ndlArchiveResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Parādīti $count rezultāti',
+      one: 'Parādīts $count rezultāts',
+      zero: 'Parādīti $count rezultāti',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ndlArchiveSnapshot(String snapshotId) {
+    return 'Arhīva momentuzņēmums $snapshotId';
+  }
+
+  @override
+  String get ndlArchiveDocumentation => 'Atvērt NDL datu kopas dokumentāciju';
+
+  @override
+  String get ndlArchiveContributors => 'Līdzautori';
+
+  @override
+  String get ndlArchivePublisher => 'Izdevējs';
+
+  @override
+  String get ndlArchivePublicationDate => 'Izdošanas datums';
+
+  @override
+  String get ndlArchiveProductNumber => 'Produkta numurs';
+
+  @override
+  String get ndlArchiveGenre => 'Žanrs';
+
+  @override
+  String get ndlArchiveHistoricalAccess => 'Vēsturiskā piekļuves norāde';
+
+  @override
+  String get ndlArchiveHistoricalCopyright => 'Vēsturiskā autortiesību norāde';
+
+  @override
+  String ndlArchiveOpenItem(String pid) {
+    return 'Atvērt NDL ierakstu $pid';
+  }
+
+  @override
+  String get ndlArchiveLinkError => 'Neizdevās atvērt NDL saiti.';
 }

@@ -20,6 +20,15 @@ const selected = SongCandidate(
   durationSeconds: 214,
 );
 
+const selectedCdcat = SongCandidate(
+  providerId: 'cdcat',
+  id: '42',
+  title: 'Lantern Map',
+  artist: 'June Harbor',
+  album: 'Paper Moons',
+  durationSeconds: 214,
+);
+
 class FixtureProvider implements LyricsProvider {
   @override
   final definition = const ProviderDefinition(
@@ -47,7 +56,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   sqfliteFfiInit();
   test(
-    'controller combines CDCat metadata and preserves credit on save and export',
+    'controller rejects foreign CDCat lookup and preserves explicit track credit on save and export',
     () async {
       final directory = await Directory.systemTemp.createTemp(
         'cdcat-controller-',
@@ -57,10 +66,12 @@ void main() {
         path: path,
         factory: databaseFactoryFfi,
       );
+      final requests = <Uri>[];
       final transport = ProviderTransport(
         hostInterval: Duration.zero,
         maxRetries: 0,
         client: MockClient((req) async {
+          requests.add(req.url);
           expect(req.url.host, 'api.cdcat.net');
           final data = req.url.path.endsWith('/search')
               ? {
@@ -110,6 +121,13 @@ void main() {
         await app.initialize();
         app.settings['providers'] = {'fixture': true, 'cdcat': true};
         await app.selectCandidate(selected);
+        expect(
+          app.results.any((s) => s.candidate.providerId == 'cdcat'),
+          false,
+        );
+        expect(requests, isEmpty);
+        await app.selectCandidate(selectedCdcat);
+        expect(requests.map((u) => u.path), ['/v1/tracks/42']);
         final source = app.results.singleWhere(
           (s) => s.candidate.providerId == 'cdcat',
         );

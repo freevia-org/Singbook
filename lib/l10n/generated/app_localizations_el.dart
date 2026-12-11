@@ -2120,4 +2120,136 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => 'Εκτιμώμενος ρυθμός (BPM)';
+
+  @override
+  String get shareCreditsZipAction =>
+      'Κοινοποίηση συγχορδιών με αναφορές δημιουργών (ZIP)';
+
+  @override
+  String get shareCreditsZipDisclosure =>
+      'Το ZIP περιέχει το πλήρες αρχείο ChordPro και τα αποθηκευμένα τεκμήρια πηγών. Μπορεί να περιλαμβάνει ιδιωτικές ή υπογεγραμμένες διευθύνσεις URL και άλλα αποθηκευμένα μεταδεδομένα. Οι αναφορές καλύπτουν μόνο τις αναγνωρισμένες πηγές Open Source Orchestrator. Άλλες πηγές και μεμονωμένα έργα μπορεί να απαιτούν ξεχωριστή άδεια.';
+
+  @override
+  String get shareCreditsZipConfirm => 'Κοινοποίηση ZIP';
+
+  @override
+  String get shareCreditsZipUnavailable =>
+      'Δεν είναι δυνατή η δημιουργία αναφορών: η απόδοση της πηγής λείπει ή είναι ασυνεπής. Το τραγούδι δεν άλλαξε.';
+
+  @override
+  String get shareCreditsZipScrollNotice =>
+      'Κάντε κύλιση για να διαβάσετε όλη την ειδοποίηση.';
+
+  @override
+  String get cdcatTrack => 'Κομμάτι κυκλοφορίας CDCat';
+
+  @override
+  String get cdcatScope => 'Η ταυτότητα της ηχογράφησης δεν έχει επαληθευτεί';
+
+  @override
+  String get cdcatMetadataUnverified =>
+      'Τα μεταδεδομένα του κομματιού κυκλοφορίας δεν έχουν επαληθευτεί';
+
+  @override
+  String get cdcatLicense =>
+      'Μεταδεδομένα: CC BY-SA 4.0 · συντελεστές του CDCat';
+
+  @override
+  String get cdcatArtist => 'Αναφορά καλλιτέχνη';
+
+  @override
+  String get cdcatVocals => 'Φωνητικά';
+
+  @override
+  String get cdcatComposer => 'Συνθέτης';
+
+  @override
+  String get cdcatLyricist => 'Στιχουργός';
+
+  @override
+  String get cdcatArranger => 'Ενορχηστρωτής';
+
+  @override
+  String get songInfoEvidenceOmitted =>
+      'Τα υπόλοιπα αποθηκευμένα τεκμήρια πηγών δεν εμφανίζονται εδώ.';
+
+  @override
+  String get ndlArchiveTitle => 'Αρχείο ηχογραφήσεων NDL';
+
+  @override
+  String get ndlArchiveMetadataNotice =>
+      'Αυτό το στιγμιότυπο περιέχει βιβλιογραφικά μεταδεδομένα δημόσιου τομέα από την Εθνική Βιβλιοθήκη της Βουλής της Ιαπωνίας. Οι ιστορικές δηλώσεις πρόσβασης και πνευματικών δικαιωμάτων περιγράφουν τις αρχειοθετημένες εγγραφές και δεν παρέχουν σημερινά δικαιώματα πρόσβασης ή επαναχρησιμοποίησης.';
+
+  @override
+  String get ndlArchiveTitleQuery => 'Τίτλος ηχογράφησης';
+
+  @override
+  String get ndlArchiveSearch => 'Αναζήτηση στο αρχείο';
+
+  @override
+  String get ndlArchiveLoading => 'Αναζήτηση στο αρχείο σε εξέλιξη';
+
+  @override
+  String get ndlArchiveLoadError =>
+      'Δεν ήταν δυνατή η αναζήτηση στο τοπικό αρχείο.';
+
+  @override
+  String get ndlArchiveRetry => 'Επανάληψη';
+
+  @override
+  String get ndlArchiveQueryTooLong => 'Εισαγάγετε τίτλο έως 256 χαρακτήρες.';
+
+  @override
+  String get ndlArchiveNoMatches => 'Δεν βρέθηκαν ηχογραφήσεις.';
+
+  @override
+  String ndlArchiveResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Εμφανίζονται $count αποτελέσματα',
+      one: 'Εμφανίζεται 1 αποτέλεσμα',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ndlArchiveSnapshot(String snapshotId) {
+    return 'Στιγμιότυπο αρχείου $snapshotId';
+  }
+
+  @override
+  String get ndlArchiveDocumentation =>
+      'Άνοιγμα τεκμηρίωσης του συνόλου δεδομένων NDL';
+
+  @override
+  String get ndlArchiveContributors => 'Συντελεστές';
+
+  @override
+  String get ndlArchivePublisher => 'Εκδότης';
+
+  @override
+  String get ndlArchivePublicationDate => 'Ημερομηνία έκδοσης';
+
+  @override
+  String get ndlArchiveProductNumber => 'Αριθμός προϊόντος';
+
+  @override
+  String get ndlArchiveGenre => 'Είδος';
+
+  @override
+  String get ndlArchiveHistoricalAccess => 'Ιστορική δήλωση πρόσβασης';
+
+  @override
+  String get ndlArchiveHistoricalCopyright =>
+      'Ιστορική δήλωση πνευματικών δικαιωμάτων';
+
+  @override
+  String ndlArchiveOpenItem(String pid) {
+    return 'Άνοιγμα εγγραφής NDL $pid';
+  }
+
+  @override
+  String get ndlArchiveLinkError =>
+      'Δεν ήταν δυνατό το άνοιγμα του συνδέσμου NDL.';
 }

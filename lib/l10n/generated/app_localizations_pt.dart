@@ -2103,4 +2103,133 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => 'Tempo estimado (BPM)';
+
+  @override
+  String get shareCreditsZipAction => 'Compartilhar cifra com créditos (ZIP)';
+
+  @override
+  String get shareCreditsZipDisclosure =>
+      'O ZIP contém o arquivo ChordPro completo e as evidências de fonte salvas. Ele pode incluir URLs privadas ou assinadas e outros metadados salvos. Os créditos abrangem apenas as fontes do Open Source Orchestrator identificadas. Outras fontes e obras individuais podem exigir permissão separada.';
+
+  @override
+  String get shareCreditsZipConfirm => 'Compartilhar ZIP';
+
+  @override
+  String get shareCreditsZipUnavailable =>
+      'Não é possível criar os créditos: a atribuição da fonte está ausente ou inconsistente. A música não foi alterada.';
+
+  @override
+  String get shareCreditsZipScrollNotice => 'Role para ler o aviso completo.';
+
+  @override
+  String get cdcatTrack => 'Faixa de lançamento do CDCat';
+
+  @override
+  String get cdcatScope => 'A identidade da gravação não foi verificada';
+
+  @override
+  String get cdcatMetadataUnverified =>
+      'Os metadados da faixa de lançamento não foram verificados';
+
+  @override
+  String get cdcatLicense => 'Metadados: CC BY-SA 4.0 · colaboradores do CDCat';
+
+  @override
+  String get cdcatArtist => 'Crédito do artista';
+
+  @override
+  String get cdcatVocals => 'Vocais';
+
+  @override
+  String get cdcatComposer => 'Compositor';
+
+  @override
+  String get cdcatLyricist => 'Letrista';
+
+  @override
+  String get cdcatArranger => 'Arranjador';
+
+  @override
+  String get songInfoEvidenceOmitted =>
+      'Outras evidências de fonte salvas não são exibidas aqui.';
+
+  @override
+  String get ndlArchiveTitle => 'Arquivo de gravações da NDL';
+
+  @override
+  String get ndlArchiveMetadataNotice =>
+      'Este instantâneo contém metadados bibliográficos de domínio público da Biblioteca Nacional da Dieta do Japão. As declarações históricas de acesso e direitos autorais descrevem os registros arquivados e não concedem direitos atuais de acesso ou reutilização.';
+
+  @override
+  String get ndlArchiveTitleQuery => 'Título da gravação';
+
+  @override
+  String get ndlArchiveSearch => 'Pesquisar no arquivo';
+
+  @override
+  String get ndlArchiveLoading => 'Pesquisando no arquivo';
+
+  @override
+  String get ndlArchiveLoadError =>
+      'Não foi possível pesquisar no arquivo local.';
+
+  @override
+  String get ndlArchiveRetry => 'Tentar novamente';
+
+  @override
+  String get ndlArchiveQueryTooLong =>
+      'Digite um título com até 256 caracteres.';
+
+  @override
+  String get ndlArchiveNoMatches => 'Nenhuma gravação correspondente.';
+
+  @override
+  String ndlArchiveResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count resultados exibidos',
+      one: '1 resultado exibido',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ndlArchiveSnapshot(String snapshotId) {
+    return 'Instantâneo do arquivo $snapshotId';
+  }
+
+  @override
+  String get ndlArchiveDocumentation =>
+      'Abrir a documentação do conjunto de dados da NDL';
+
+  @override
+  String get ndlArchiveContributors => 'Colaboradores';
+
+  @override
+  String get ndlArchivePublisher => 'Editora';
+
+  @override
+  String get ndlArchivePublicationDate => 'Data de publicação';
+
+  @override
+  String get ndlArchiveProductNumber => 'Número do produto';
+
+  @override
+  String get ndlArchiveGenre => 'Gênero';
+
+  @override
+  String get ndlArchiveHistoricalAccess => 'Declaração histórica de acesso';
+
+  @override
+  String get ndlArchiveHistoricalCopyright =>
+      'Declaração histórica de direitos autorais';
+
+  @override
+  String ndlArchiveOpenItem(String pid) {
+    return 'Abrir o registro NDL $pid';
+  }
+
+  @override
+  String get ndlArchiveLinkError => 'Não foi possível abrir o link da NDL.';
 }

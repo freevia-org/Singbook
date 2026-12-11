@@ -909,5 +909,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Szacowane tempo (BPM)"
+  "sourceAnalysisEstimatedTempo": "Szacowane tempo (BPM)",
+  "shareCreditsZipAction": "Udostępnij nuty z informacjami o autorach (ZIP)",
+  "shareCreditsZipDisclosure": "Plik ZIP zawiera pełny plik ChordPro i zapisane dowody źródeł. Może zawierać prywatne lub podpisane adresy URL oraz inne zapisane metadane. Informacje o autorach obejmują tylko rozpoznane źródła Open Source Orchestrator. Inne źródła i poszczególne utwory mogą wymagać osobnej zgody.",
+  "shareCreditsZipConfirm": "Udostępnij ZIP",
+  "shareCreditsZipUnavailable": "Nie można utworzyć informacji o autorach: brak przypisania źródła lub jest ono niespójne. Utwór nie został zmieniony.",
+  "shareCreditsZipScrollNotice": "Przewiń, aby przeczytać całą informację.",
+  "cdcatTrack": "Utwór z wydania CDCat",
+  "cdcatScope": "Tożsamość nagrania nie jest potwierdzona",
+  "cdcatMetadataUnverified": "Metadane utworu z wydania nie są potwierdzone",
+  "cdcatLicense": "Metadane: CC BY-SA 4.0 · współtwórcy CDCat",
+  "cdcatArtist": "Wykonawca",
+  "cdcatVocals": "Wokal",
+  "cdcatComposer": "Kompozytor",
+  "cdcatLyricist": "Autor tekstu",
+  "cdcatArranger": "Aranżer",
+  "songInfoEvidenceOmitted": "Pozostałe zapisane dowody źródeł nie są tu wyświetlane.",
+  "ndlArchiveTitle": "Archiwum nagrań NDL",
+  "ndlArchiveMetadataNotice": "Ta migawka zawiera należące do domeny publicznej metadane bibliograficzne Biblioteki Narodowej Parlamentu Japonii. Historyczne informacje o dostępie i prawach autorskich opisują zarchiwizowane rekordy i nie przyznają obecnie żadnych praw dostępu ani ponownego wykorzystania.",
+  "ndlArchiveTitleQuery": "Tytuł nagrania",
+  "ndlArchiveSearch": "Szukaj w archiwum",
+  "ndlArchiveLoading": "Wyszukiwanie w archiwum",
+  "ndlArchiveLoadError": "Nie udało się przeszukać lokalnego archiwum.",
+  "ndlArchiveRetry": "Ponów",
+  "ndlArchiveQueryTooLong": "Wpisz tytuł o długości do 256 znaków.",
+  "ndlArchiveNoMatches": "Brak pasujących nagrań.",
+  "ndlArchiveResultCount": "{count, plural, one{Pokazano 1 wynik} few{Pokazano {count} wyniki} many{Pokazano {count} wyników} other{Pokazano {count} wyniku}}",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ndlArchiveSnapshot": "Migawka archiwum {snapshotId}",
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveDocumentation": "Otwórz dokumentację zbioru danych NDL",
+  "ndlArchiveContributors": "Współtwórcy",
+  "ndlArchivePublisher": "Wydawca",
+  "ndlArchivePublicationDate": "Data publikacji",
+  "ndlArchiveProductNumber": "Numer produktu",
+  "ndlArchiveGenre": "Gatunek",
+  "ndlArchiveHistoricalAccess": "Historyczna informacja o dostępie",
+  "ndlArchiveHistoricalCopyright": "Historyczna informacja o prawach autorskich",
+  "ndlArchiveOpenItem": "Otwórz rekord NDL {pid}",
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveLinkError": "Nie udało się otworzyć linku NDL."
 }

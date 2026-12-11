@@ -2090,4 +2090,132 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => 'Hinnanguline tempo (BPM)';
+
+  @override
+  String get shareCreditsZipAction =>
+      'Jaga akordilehte koos autoriteabega (ZIP)';
+
+  @override
+  String get shareCreditsZipDisclosure =>
+      'ZIP sisaldab kogu ChordPro faili ja salvestatud allikatõendeid. See võib sisaldada privaatseid või allkirjastatud URL-e ja muid salvestatud metaandmeid. Autoriteave hõlmab ainult tuvastatud Open Source Orchestratori allikaid. Muud allikad ja üksikteosed võivad vajada eraldi luba.';
+
+  @override
+  String get shareCreditsZipConfirm => 'Jaga ZIP-faili';
+
+  @override
+  String get shareCreditsZipUnavailable =>
+      'Autoriteavet ei saa luua: allika viide puudub või on vastuoluline. Laulu ei muudetud.';
+
+  @override
+  String get shareCreditsZipScrollNotice => 'Kogu teate lugemiseks keri.';
+
+  @override
+  String get cdcatTrack => 'CDCati väljaande lugu';
+
+  @override
+  String get cdcatScope => 'Salvestise identiteet pole kinnitatud';
+
+  @override
+  String get cdcatMetadataUnverified =>
+      'Väljaande loo metaandmed pole kinnitatud';
+
+  @override
+  String get cdcatLicense => 'Metaandmed: CC BY-SA 4.0 · CDCati kaastöölised';
+
+  @override
+  String get cdcatArtist => 'Esitaja teave';
+
+  @override
+  String get cdcatVocals => 'Vokaal';
+
+  @override
+  String get cdcatComposer => 'Helilooja';
+
+  @override
+  String get cdcatLyricist => 'Sõnade autor';
+
+  @override
+  String get cdcatArranger => 'Arranžeerija';
+
+  @override
+  String get songInfoEvidenceOmitted =>
+      'Muid salvestatud allikatõendeid siin ei näidata.';
+
+  @override
+  String get ndlArchiveTitle => 'NDL-i helisalvestiste arhiiv';
+
+  @override
+  String get ndlArchiveMetadataNotice =>
+      'See hetktõmmis sisaldab Jaapani Rahvusparlamendi Raamatukogu avalikku omandisse kuuluvaid bibliograafilisi metaandmeid. Ajaloolised juurdepääsu- ja autoriõiguse märked kirjeldavad arhiveeritud kirjeid ega anna praegust juurdepääsu- ega taaskasutusõigust.';
+
+  @override
+  String get ndlArchiveTitleQuery => 'Salvestise pealkiri';
+
+  @override
+  String get ndlArchiveSearch => 'Otsi arhiivist';
+
+  @override
+  String get ndlArchiveLoading => 'Arhiivist otsimine';
+
+  @override
+  String get ndlArchiveLoadError =>
+      'Kohalikust arhiivist ei õnnestunud otsida.';
+
+  @override
+  String get ndlArchiveRetry => 'Proovi uuesti';
+
+  @override
+  String get ndlArchiveQueryTooLong =>
+      'Sisesta kuni 256 märgi pikkune pealkiri.';
+
+  @override
+  String get ndlArchiveNoMatches => 'Sobivaid salvestisi pole.';
+
+  @override
+  String ndlArchiveResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Kuvatakse $count tulemust',
+      one: 'Kuvatakse 1 tulemus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ndlArchiveSnapshot(String snapshotId) {
+    return 'Arhiivi hetktõmmis $snapshotId';
+  }
+
+  @override
+  String get ndlArchiveDocumentation => 'Ava NDL-i andmestiku dokumentatsioon';
+
+  @override
+  String get ndlArchiveContributors => 'Kaastöölised';
+
+  @override
+  String get ndlArchivePublisher => 'Kirjastaja';
+
+  @override
+  String get ndlArchivePublicationDate => 'Avaldamise kuupäev';
+
+  @override
+  String get ndlArchiveProductNumber => 'Tootenumber';
+
+  @override
+  String get ndlArchiveGenre => 'Žanr';
+
+  @override
+  String get ndlArchiveHistoricalAccess => 'Ajalooline juurdepääsumärge';
+
+  @override
+  String get ndlArchiveHistoricalCopyright => 'Ajalooline autoriõiguse märge';
+
+  @override
+  String ndlArchiveOpenItem(String pid) {
+    return 'Ava NDL-i kirje $pid';
+  }
+
+  @override
+  String get ndlArchiveLinkError => 'NDL-i linki ei õnnestunud avada.';
 }

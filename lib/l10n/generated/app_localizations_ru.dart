@@ -2126,4 +2126,137 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => 'Предполагаемый темп (BPM)';
+
+  @override
+  String get shareCreditsZipAction =>
+      'Поделиться аккордами с указанием авторов (ZIP)';
+
+  @override
+  String get shareCreditsZipDisclosure =>
+      'ZIP содержит полный файл ChordPro и сохранённые сведения об источниках. В нём могут быть частные или подписанные URL и другие сохранённые метаданные. Указание авторов охватывает только распознанные источники Open Source Orchestrator. Для других источников и отдельных произведений может потребоваться отдельное разрешение.';
+
+  @override
+  String get shareCreditsZipConfirm => 'Поделиться ZIP';
+
+  @override
+  String get shareCreditsZipUnavailable =>
+      'Не удалось создать указание авторов: сведения об источнике отсутствуют или противоречивы. Песня не изменена.';
+
+  @override
+  String get shareCreditsZipScrollNotice =>
+      'Прокрутите, чтобы прочитать уведомление полностью.';
+
+  @override
+  String get cdcatTrack => 'Трек издания CDCat';
+
+  @override
+  String get cdcatScope => 'Подлинность записи не подтверждена';
+
+  @override
+  String get cdcatMetadataUnverified =>
+      'Метаданные трека издания не подтверждены';
+
+  @override
+  String get cdcatLicense => 'Метаданные: CC BY-SA 4.0 · участники CDCat';
+
+  @override
+  String get cdcatArtist => 'Указание исполнителя';
+
+  @override
+  String get cdcatVocals => 'Вокал';
+
+  @override
+  String get cdcatComposer => 'Композитор';
+
+  @override
+  String get cdcatLyricist => 'Автор слов';
+
+  @override
+  String get cdcatArranger => 'Аранжировщик';
+
+  @override
+  String get songInfoEvidenceOmitted =>
+      'Остальные сохранённые сведения об источниках здесь не показаны.';
+
+  @override
+  String get ndlArchiveTitle => 'Архив записей NDL';
+
+  @override
+  String get ndlArchiveMetadataNotice =>
+      'Этот снимок содержит общедоступные библиографические метаданные Национальной парламентской библиотеки Японии. Исторические сведения о доступе и авторском праве описывают архивные записи и не дают текущих прав на доступ или повторное использование.';
+
+  @override
+  String get ndlArchiveTitleQuery => 'Название записи';
+
+  @override
+  String get ndlArchiveSearch => 'Искать в архиве';
+
+  @override
+  String get ndlArchiveLoading => 'Поиск в архиве';
+
+  @override
+  String get ndlArchiveLoadError =>
+      'Не удалось выполнить поиск в локальном архиве.';
+
+  @override
+  String get ndlArchiveRetry => 'Повторить';
+
+  @override
+  String get ndlArchiveQueryTooLong =>
+      'Введите название не длиннее 256 символов.';
+
+  @override
+  String get ndlArchiveNoMatches => 'Подходящих записей нет.';
+
+  @override
+  String ndlArchiveResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Показано $count результата',
+      many: 'Показано $count результатов',
+      few: 'Показано $count результата',
+      one: 'Показан $count результат',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ndlArchiveSnapshot(String snapshotId) {
+    return 'Снимок архива $snapshotId';
+  }
+
+  @override
+  String get ndlArchiveDocumentation =>
+      'Открыть документацию набора данных NDL';
+
+  @override
+  String get ndlArchiveContributors => 'Участники';
+
+  @override
+  String get ndlArchivePublisher => 'Издатель';
+
+  @override
+  String get ndlArchivePublicationDate => 'Дата публикации';
+
+  @override
+  String get ndlArchiveProductNumber => 'Номер продукта';
+
+  @override
+  String get ndlArchiveGenre => 'Жанр';
+
+  @override
+  String get ndlArchiveHistoricalAccess => 'Историческая отметка о доступе';
+
+  @override
+  String get ndlArchiveHistoricalCopyright =>
+      'Историческая отметка об авторском праве';
+
+  @override
+  String ndlArchiveOpenItem(String pid) {
+    return 'Открыть запись NDL $pid';
+  }
+
+  @override
+  String get ndlArchiveLinkError => 'Не удалось открыть ссылку NDL.';
 }

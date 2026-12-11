@@ -909,5 +909,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Geschat tempo (BPM)"
+  "sourceAnalysisEstimatedTempo": "Geschat tempo (BPM)",
+  "shareCreditsZipAction": "Akkoordenblad delen met bronvermelding (ZIP)",
+  "shareCreditsZipDisclosure": "De ZIP bevat het volledige ChordPro-bestand en het opgeslagen bronbewijs. Het kan privé- of ondertekende URL's en andere opgeslagen metadata bevatten. De bronvermelding geldt alleen voor herkende Open Source Orchestrator-bronnen. Andere bronnen en afzonderlijke werken kunnen aparte toestemming vereisen.",
+  "shareCreditsZipConfirm": "ZIP delen",
+  "shareCreditsZipUnavailable": "Kan geen bronvermelding maken: de bronvermelding ontbreekt of is inconsistent. Het nummer is niet gewijzigd.",
+  "shareCreditsZipScrollNotice": "Scroll om de volledige melding te lezen.",
+  "cdcatTrack": "CDCat-releasetrack",
+  "cdcatScope": "De identiteit van de opname is niet geverifieerd",
+  "cdcatMetadataUnverified": "De metadata van de releasetrack zijn niet geverifieerd",
+  "cdcatLicense": "Metadata: CC BY-SA 4.0 · CDCat-bijdragers",
+  "cdcatArtist": "Artiestvermelding",
+  "cdcatVocals": "Zang",
+  "cdcatComposer": "Componist",
+  "cdcatLyricist": "Tekstschrijver",
+  "cdcatArranger": "Arrangeur",
+  "songInfoEvidenceOmitted": "Overig opgeslagen bronbewijs wordt hier niet getoond.",
+  "ndlArchiveTitle": "NDL-opnamearchief",
+  "ndlArchiveMetadataNotice": "Deze momentopname bevat bibliografische metadata uit het publieke domein van de Nationale Dietbibliotheek van Japan. Historische vermeldingen over toegang en auteursrecht beschrijven de gearchiveerde records en geven geen huidige toegangs- of hergebruikrechten.",
+  "ndlArchiveTitleQuery": "Titel van de opname",
+  "ndlArchiveSearch": "Archief doorzoeken",
+  "ndlArchiveLoading": "Archief wordt doorzocht",
+  "ndlArchiveLoadError": "Kan het lokale archief niet doorzoeken.",
+  "ndlArchiveRetry": "Opnieuw proberen",
+  "ndlArchiveQueryTooLong": "Voer een titel van maximaal 256 tekens in.",
+  "ndlArchiveNoMatches": "Geen overeenkomende opnamen.",
+  "ndlArchiveResultCount": "{count, plural, one{1 resultaat getoond} other{{count} resultaten getoond}}",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ndlArchiveSnapshot": "Archiefmomentopname {snapshotId}",
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveDocumentation": "Documentatie van de NDL-dataset openen",
+  "ndlArchiveContributors": "Bijdragers",
+  "ndlArchivePublisher": "Uitgever",
+  "ndlArchivePublicationDate": "Publicatiedatum",
+  "ndlArchiveProductNumber": "Productnummer",
+  "ndlArchiveGenre": "Genre",
+  "ndlArchiveHistoricalAccess": "Historische toegangsvermelding",
+  "ndlArchiveHistoricalCopyright": "Historische auteursrechtvermelding",
+  "ndlArchiveOpenItem": "NDL-record {pid} openen",
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveLinkError": "Kan de NDL-link niet openen."
 }

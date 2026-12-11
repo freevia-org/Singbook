@@ -908,5 +908,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Εκτιμώμενος ρυθμός (BPM)"
+  "sourceAnalysisEstimatedTempo": "Εκτιμώμενος ρυθμός (BPM)",
+  "shareCreditsZipAction": "Κοινοποίηση συγχορδιών με αναφορές δημιουργών (ZIP)",
+  "shareCreditsZipDisclosure": "Το ZIP περιέχει το πλήρες αρχείο ChordPro και τα αποθηκευμένα τεκμήρια πηγών. Μπορεί να περιλαμβάνει ιδιωτικές ή υπογεγραμμένες διευθύνσεις URL και άλλα αποθηκευμένα μεταδεδομένα. Οι αναφορές καλύπτουν μόνο τις αναγνωρισμένες πηγές Open Source Orchestrator. Άλλες πηγές και μεμονωμένα έργα μπορεί να απαιτούν ξεχωριστή άδεια.",
+  "shareCreditsZipConfirm": "Κοινοποίηση ZIP",
+  "shareCreditsZipUnavailable": "Δεν είναι δυνατή η δημιουργία αναφορών: η απόδοση της πηγής λείπει ή είναι ασυνεπής. Το τραγούδι δεν άλλαξε.",
+  "shareCreditsZipScrollNotice": "Κάντε κύλιση για να διαβάσετε όλη την ειδοποίηση.",
+  "cdcatTrack": "Κομμάτι κυκλοφορίας CDCat",
+  "cdcatScope": "Η ταυτότητα της ηχογράφησης δεν έχει επαληθευτεί",
+  "cdcatMetadataUnverified": "Τα μεταδεδομένα του κομματιού κυκλοφορίας δεν έχουν επαληθευτεί",
+  "cdcatLicense": "Μεταδεδομένα: CC BY-SA 4.0 · συντελεστές του CDCat",
+  "cdcatArtist": "Αναφορά καλλιτέχνη",
+  "cdcatVocals": "Φωνητικά",
+  "cdcatComposer": "Συνθέτης",
+  "cdcatLyricist": "Στιχουργός",
+  "cdcatArranger": "Ενορχηστρωτής",
+  "songInfoEvidenceOmitted": "Τα υπόλοιπα αποθηκευμένα τεκμήρια πηγών δεν εμφανίζονται εδώ.",
+  "ndlArchiveTitle": "Αρχείο ηχογραφήσεων NDL",
+  "ndlArchiveMetadataNotice": "Αυτό το στιγμιότυπο περιέχει βιβλιογραφικά μεταδεδομένα δημόσιου τομέα από την Εθνική Βιβλιοθήκη της Βουλής της Ιαπωνίας. Οι ιστορικές δηλώσεις πρόσβασης και πνευματικών δικαιωμάτων περιγράφουν τις αρχειοθετημένες εγγραφές και δεν παρέχουν σημερινά δικαιώματα πρόσβασης ή επαναχρησιμοποίησης.",
+  "ndlArchiveTitleQuery": "Τίτλος ηχογράφησης",
+  "ndlArchiveSearch": "Αναζήτηση στο αρχείο",
+  "ndlArchiveLoading": "Αναζήτηση στο αρχείο σε εξέλιξη",
+  "ndlArchiveLoadError": "Δεν ήταν δυνατή η αναζήτηση στο τοπικό αρχείο.",
+  "ndlArchiveRetry": "Επανάληψη",
+  "ndlArchiveQueryTooLong": "Εισαγάγετε τίτλο έως 256 χαρακτήρες.",
+  "ndlArchiveNoMatches": "Δεν βρέθηκαν ηχογραφήσεις.",
+  "ndlArchiveResultCount": "{count, plural, one{Εμφανίζεται 1 αποτέλεσμα} other{Εμφανίζονται {count} αποτελέσματα}}",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ndlArchiveSnapshot": "Στιγμιότυπο αρχείου {snapshotId}",
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveDocumentation": "Άνοιγμα τεκμηρίωσης του συνόλου δεδομένων NDL",
+  "ndlArchiveContributors": "Συντελεστές",
+  "ndlArchivePublisher": "Εκδότης",
+  "ndlArchivePublicationDate": "Ημερομηνία έκδοσης",
+  "ndlArchiveProductNumber": "Αριθμός προϊόντος",
+  "ndlArchiveGenre": "Είδος",
+  "ndlArchiveHistoricalAccess": "Ιστορική δήλωση πρόσβασης",
+  "ndlArchiveHistoricalCopyright": "Ιστορική δήλωση πνευματικών δικαιωμάτων",
+  "ndlArchiveOpenItem": "Άνοιγμα εγγραφής NDL {pid}",
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveLinkError": "Δεν ήταν δυνατό το άνοιγμα του συνδέσμου NDL."
 }

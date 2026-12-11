@@ -2116,4 +2116,135 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => 'Geschätztes Tempo (BPM)';
+
+  @override
+  String get shareCreditsZipAction =>
+      'Akkordblatt mit Quellenangaben teilen (ZIP)';
+
+  @override
+  String get shareCreditsZipDisclosure =>
+      'Die ZIP-Datei enthält die vollständige ChordPro-Datei und die gespeicherten Quellennachweise. Sie kann private oder signierte URLs und andere gespeicherte Metadaten enthalten. Die Quellenangaben decken nur erkannte Open Source Orchestrator-Quellen ab. Andere Quellen und einzelne Werke können eine gesonderte Genehmigung erfordern.';
+
+  @override
+  String get shareCreditsZipConfirm => 'ZIP teilen';
+
+  @override
+  String get shareCreditsZipUnavailable =>
+      'Quellenangaben können nicht erstellt werden: Die Quellenzuordnung fehlt oder ist widersprüchlich. Das Lied wurde nicht geändert.';
+
+  @override
+  String get shareCreditsZipScrollNotice =>
+      'Scrolle, um den vollständigen Hinweis zu lesen.';
+
+  @override
+  String get cdcatTrack => 'CDCat-Veröffentlichungstitel';
+
+  @override
+  String get cdcatScope => 'Die Identität der Aufnahme ist nicht bestätigt';
+
+  @override
+  String get cdcatMetadataUnverified =>
+      'Die Metadaten des Veröffentlichungstitels sind nicht bestätigt';
+
+  @override
+  String get cdcatLicense => 'Metadaten: CC BY-SA 4.0 · CDCat-Mitwirkende';
+
+  @override
+  String get cdcatArtist => 'Interpretenangabe';
+
+  @override
+  String get cdcatVocals => 'Gesang';
+
+  @override
+  String get cdcatComposer => 'Komponist';
+
+  @override
+  String get cdcatLyricist => 'Texter';
+
+  @override
+  String get cdcatArranger => 'Arrangeur';
+
+  @override
+  String get songInfoEvidenceOmitted =>
+      'Weitere gespeicherte Quellennachweise werden hier nicht angezeigt.';
+
+  @override
+  String get ndlArchiveTitle => 'NDL-Tonaufnahmearchiv';
+
+  @override
+  String get ndlArchiveMetadataNotice =>
+      'Dieser Schnappschuss enthält gemeinfreie bibliografische Metadaten der Japanischen Nationalparlamentsbibliothek (NDL). Historische Angaben zu Zugang und Urheberrecht beschreiben die archivierten Datensätze und gewähren keine heutigen Zugangs- oder Nutzungsrechte.';
+
+  @override
+  String get ndlArchiveTitleQuery => 'Titel der Aufnahme';
+
+  @override
+  String get ndlArchiveSearch => 'Archiv durchsuchen';
+
+  @override
+  String get ndlArchiveLoading => 'Archiv wird durchsucht';
+
+  @override
+  String get ndlArchiveLoadError =>
+      'Das lokale Archiv konnte nicht durchsucht werden.';
+
+  @override
+  String get ndlArchiveRetry => 'Erneut versuchen';
+
+  @override
+  String get ndlArchiveQueryTooLong =>
+      'Gib einen Titel mit höchstens 256 Zeichen ein.';
+
+  @override
+  String get ndlArchiveNoMatches => 'Keine passenden Aufnahmen.';
+
+  @override
+  String ndlArchiveResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Ergebnisse angezeigt',
+      one: '1 Ergebnis angezeigt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ndlArchiveSnapshot(String snapshotId) {
+    return 'Archiv-Schnappschuss $snapshotId';
+  }
+
+  @override
+  String get ndlArchiveDocumentation =>
+      'Dokumentation des NDL-Datensatzes öffnen';
+
+  @override
+  String get ndlArchiveContributors => 'Mitwirkende';
+
+  @override
+  String get ndlArchivePublisher => 'Verlag';
+
+  @override
+  String get ndlArchivePublicationDate => 'Erscheinungsdatum';
+
+  @override
+  String get ndlArchiveProductNumber => 'Produktnummer';
+
+  @override
+  String get ndlArchiveGenre => 'Genre';
+
+  @override
+  String get ndlArchiveHistoricalAccess => 'Historische Zugangsangabe';
+
+  @override
+  String get ndlArchiveHistoricalCopyright => 'Historische Urheberrechtsangabe';
+
+  @override
+  String ndlArchiveOpenItem(String pid) {
+    return 'NDL-Datensatz $pid öffnen';
+  }
+
+  @override
+  String get ndlArchiveLinkError =>
+      'Der NDL-Link konnte nicht geöffnet werden.';
 }

@@ -909,5 +909,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Ocenjeni tempo (BPM)"
+  "sourceAnalysisEstimatedTempo": "Ocenjeni tempo (BPM)",
+  "shareCreditsZipAction": "Deli akorde z navedbo avtorjev (ZIP)",
+  "shareCreditsZipDisclosure": "ZIP vsebuje celotno datoteko ChordPro in shranjena dokazila o virih. Vsebuje lahko zasebne ali podpisane URL-je in druge shranjene metapodatke. Navedba avtorjev zajema samo prepoznane vire Open Source Orchestrator. Drugi viri in posamezna dela lahko zahtevajo ločeno dovoljenje.",
+  "shareCreditsZipConfirm": "Deli ZIP",
+  "shareCreditsZipUnavailable": "Navedbe avtorjev ni mogoče ustvariti: pripis vira manjka ali ni skladen. Pesem ni bila spremenjena.",
+  "shareCreditsZipScrollNotice": "Pomaknite se, da preberete celotno obvestilo.",
+  "cdcatTrack": "Posnetek izdaje CDCat",
+  "cdcatScope": "Identiteta posnetka ni preverjena",
+  "cdcatMetadataUnverified": "Metapodatki posnetka izdaje niso preverjeni",
+  "cdcatLicense": "Metapodatki: CC BY-SA 4.0 · sodelavci CDCat",
+  "cdcatArtist": "Navedba izvajalca",
+  "cdcatVocals": "Vokal",
+  "cdcatComposer": "Skladatelj",
+  "cdcatLyricist": "Avtor besedila",
+  "cdcatArranger": "Aranžer",
+  "songInfoEvidenceOmitted": "Druga shranjena dokazila o virih tukaj niso prikazana.",
+  "ndlArchiveTitle": "Arhiv posnetkov NDL",
+  "ndlArchiveMetadataNotice": "Ta posnetek stanja vsebuje javno dostopne bibliografske metapodatke Narodne knjižnice japonskega parlamenta. Zgodovinske izjave o dostopu in avtorskih pravicah opisujejo arhivirane zapise in ne podeljujejo nobenih trenutnih pravic do dostopa ali ponovne uporabe.",
+  "ndlArchiveTitleQuery": "Naslov posnetka",
+  "ndlArchiveSearch": "Išči v arhivu",
+  "ndlArchiveLoading": "Iskanje v arhivu",
+  "ndlArchiveLoadError": "Iskanje v lokalnem arhivu ni uspelo.",
+  "ndlArchiveRetry": "Poskusi znova",
+  "ndlArchiveQueryTooLong": "Vnesite naslov z največ 256 znaki.",
+  "ndlArchiveNoMatches": "Ni ustreznih posnetkov.",
+  "ndlArchiveResultCount": "{count, plural, one{Prikazan je {count} rezultat} two{Prikazana sta {count} rezultata} few{Prikazani so {count} rezultati} other{Prikazanih je {count} rezultatov}}",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ndlArchiveSnapshot": "Posnetek stanja arhiva {snapshotId}",
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveDocumentation": "Odpri dokumentacijo nabora podatkov NDL",
+  "ndlArchiveContributors": "Sodelavci",
+  "ndlArchivePublisher": "Založnik",
+  "ndlArchivePublicationDate": "Datum izida",
+  "ndlArchiveProductNumber": "Številka izdelka",
+  "ndlArchiveGenre": "Zvrst",
+  "ndlArchiveHistoricalAccess": "Zgodovinska izjava o dostopu",
+  "ndlArchiveHistoricalCopyright": "Zgodovinska izjava o avtorskih pravicah",
+  "ndlArchiveOpenItem": "Odpri zapis NDL {pid}",
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveLinkError": "Povezave NDL ni bilo mogoče odpreti."
 }

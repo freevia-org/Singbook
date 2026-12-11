@@ -30,6 +30,7 @@ enum UiNotice {
   importUnsupported,
   importTooLarge,
   exportFailed,
+  creditsUnavailable,
   exportPdfTooLarge,
   timingTooLarge,
   importDuplicateSongId,
@@ -44,6 +45,12 @@ enum UiNotice {
   signedIn,
   signedOut,
   genericError,
+}
+
+/// Opaque identity for one prepared credits package. The adapter verifies its
+/// own issuance and consumes it once; it contains no package bytes.
+final class PreparedCreditsShare {
+  PreparedCreditsShare();
 }
 
 /// Playback position, published separately from [VerseUiState] so one-second
@@ -252,9 +259,15 @@ class SongInfoSourceData {
     this.attribution = '',
     this.matchReason,
     this.url,
+    this.cdcatTrackId,
+    this.isCdcat = false,
+    this.cdcatMetadataUnverified = false,
+    this.cdcatCredits = const [],
   });
   final String providerName, attribution;
-  final String? matchReason, url;
+  final String? matchReason, url, cdcatTrackId;
+  final bool isCdcat, cdcatMetadataUnverified;
+  final List<({String role, String name})> cdcatCredits;
 }
 
 /// Read-only song details for the information sheet.
@@ -265,8 +278,10 @@ class SongInfoData {
     required this.artist,
     this.fields = const {},
     this.sources = const [],
+    this.linkedEvidenceOmitted = false,
   });
   final String title, artist;
+  final bool linkedEvidenceOmitted;
 
   /// Raw metadata keyed by `SongDocument.metadata` names, with `key` already
   /// resolved for the active setlist entry.
@@ -778,6 +793,9 @@ abstract class VerseUiController extends ChangeNotifier {
   Future<void> createSetlist({String? name, String? songId});
   Future<void> duplicateSetlist(String id, {String? copyName});
   Future<void> shareSong(String id);
+  Future<PreparedCreditsShare?> prepareSongWithCredits(String id);
+  Future<void> sharePreparedCredits(PreparedCreditsShare token);
+  void discardPreparedCredits(PreparedCreditsShare token);
   Future<void> shareSongPdf(String id);
   Future<void> copySongChordPro(String id);
   Future<void> printSong(String id);
@@ -883,6 +901,10 @@ abstract class VerseUiController extends ChangeNotifier {
 
   Future<void> syncNow() async {}
   SongInfoData? songInfo(String id) => null;
+
+  /// Loads full persisted evidence where supported; legacy controllers retain
+  /// their existing synchronous projection.
+  Future<SongInfoData?> loadSongInfo(String id) async => songInfo(id);
 
   /// Records whether the open editor has unsaved changes.
   void setEditorDirty(bool dirty) {}

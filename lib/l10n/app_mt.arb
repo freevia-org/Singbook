@@ -909,5 +909,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Tempo stmat (BPM)"
+  "sourceAnalysisEstimatedTempo": "Tempo stmat (BPM)",
+  "shareCreditsZipAction": "Aqsam il-kordi bil-krediti (ZIP)",
+  "shareCreditsZipDisclosure": "Iż-ZIP fih il-fajl ChordPro sħiħ u l-evidenza tas-sorsi salvata. Jista' jinkludi URLs privati jew iffirmati u metadata oħra salvata. Il-krediti jkopru biss sorsi identifikati ta' Open Source Orchestrator. Sorsi oħra u xogħlijiet individwali jistgħu jeħtieġu permess separat.",
+  "shareCreditsZipConfirm": "Aqsam iż-ZIP",
+  "shareCreditsZipUnavailable": "Ma jistgħux jinħolqu l-krediti: l-attribuzzjoni tas-sors nieqsa jew inkonsistenti. Il-kanzunetta ma nbidlitx.",
+  "shareCreditsZipScrollNotice": "Skrollja biex taqra l-avviż kollu.",
+  "cdcatTrack": "Korsa ta' rilaxx ta' CDCat",
+  "cdcatScope": "L-identità tar-reġistrazzjoni mhix ivverifikata",
+  "cdcatMetadataUnverified": "Il-metadata tal-korsa ta' rilaxx mhix ivverifikata",
+  "cdcatLicense": "Metadata: CC BY-SA 4.0 · kontributuri ta' CDCat",
+  "cdcatArtist": "Kreditu tal-artist",
+  "cdcatVocals": "Vokali",
+  "cdcatComposer": "Kompożitur",
+  "cdcatLyricist": "Lirikista",
+  "cdcatArranger": "Arranġatur",
+  "songInfoEvidenceOmitted": "Evidenza oħra tas-sorsi salvata mhix murija hawn.",
+  "ndlArchiveTitle": "Arkivju tar-reġistrazzjonijiet tal-NDL",
+  "ndlArchiveMetadataNotice": "Dan l-istantanju fih metadata bibljografika fid-dominju pubbliku mil-Librerija Nazzjonali tad-Dieta tal-Ġappun. Id-dikjarazzjonijiet storiċi dwar l-aċċess u d-drittijiet tal-awtur jiddeskrivu r-rekords arkivjati u ma jagħtu l-ebda dritt attwali ta' aċċess jew użu mill-ġdid.",
+  "ndlArchiveTitleQuery": "Titlu tar-reġistrazzjoni",
+  "ndlArchiveSearch": "Fittex fl-arkivju",
+  "ndlArchiveLoading": "Qed infittxu fl-arkivju",
+  "ndlArchiveLoadError": "Ma setax isir tfittxija fl-arkivju lokali.",
+  "ndlArchiveRetry": "Erġa' pprova",
+  "ndlArchiveQueryTooLong": "Daħħal titlu ta' mhux aktar minn 256 karattru.",
+  "ndlArchiveNoMatches": "L-ebda reġistrazzjoni ma taqbel.",
+  "ndlArchiveResultCount": "{count, plural, one{Riżultat 1 muri} few{{count} riżultati murija} many{{count} riżultat murija} other{{count} riżultati murija}}",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ndlArchiveSnapshot": "Stantanju tal-arkivju {snapshotId}",
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveDocumentation": "Iftaħ id-dokumentazzjoni tas-sett tad-data tal-NDL",
+  "ndlArchiveContributors": "Kontributuri",
+  "ndlArchivePublisher": "Pubblikatur",
+  "ndlArchivePublicationDate": "Data tal-pubblikazzjoni",
+  "ndlArchiveProductNumber": "Numru tal-prodott",
+  "ndlArchiveGenre": "Ġeneru",
+  "ndlArchiveHistoricalAccess": "Dikjarazzjoni storika tal-aċċess",
+  "ndlArchiveHistoricalCopyright": "Dikjarazzjoni storika tad-drittijiet tal-awtur",
+  "ndlArchiveOpenItem": "Iftaħ ir-rekord tal-NDL {pid}",
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveLinkError": "Ma setax jinfetaħ il-link tal-NDL."
 }

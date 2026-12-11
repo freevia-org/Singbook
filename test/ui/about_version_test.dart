@@ -100,6 +100,9 @@ Future<void> _openAbout(WidgetTester tester) async {
         )
         .first,
   );
+  // Bring the tile clear of the bottom navigation before tapping it.
+  await tester.ensureVisible(aboutTile);
+  await tester.pumpAndSettle();
   await tester.tap(aboutTile);
   await tester.pumpAndSettle();
 }

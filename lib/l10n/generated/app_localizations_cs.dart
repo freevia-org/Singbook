@@ -2105,4 +2105,134 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => 'Odhadované tempo (BPM)';
+
+  @override
+  String get shareCreditsZipAction => 'Sdílet akordy s uvedením autorů (ZIP)';
+
+  @override
+  String get shareCreditsZipDisclosure =>
+      'ZIP obsahuje úplný soubor ChordPro a uložené doklady o zdrojích. Může obsahovat soukromé nebo podepsané adresy URL a další uložená metadata. Uvedení autorů pokrývá jen rozpoznané zdroje Open Source Orchestrator. Jiné zdroje a jednotlivá díla mohou vyžadovat samostatné svolení.';
+
+  @override
+  String get shareCreditsZipConfirm => 'Sdílet ZIP';
+
+  @override
+  String get shareCreditsZipUnavailable =>
+      'Uvedení autorů nelze vytvořit: přiřazení zdroje chybí nebo je nekonzistentní. Skladba nebyla změněna.';
+
+  @override
+  String get shareCreditsZipScrollNotice =>
+      'Posunutím si přečtěte celé upozornění.';
+
+  @override
+  String get cdcatTrack => 'Skladba vydání CDCat';
+
+  @override
+  String get cdcatScope => 'Identita nahrávky není ověřena';
+
+  @override
+  String get cdcatMetadataUnverified =>
+      'Metadata skladby vydání nejsou ověřena';
+
+  @override
+  String get cdcatLicense => 'Metadata: CC BY-SA 4.0 · přispěvatelé CDCat';
+
+  @override
+  String get cdcatArtist => 'Uvedení interpreta';
+
+  @override
+  String get cdcatVocals => 'Zpěv';
+
+  @override
+  String get cdcatComposer => 'Skladatel';
+
+  @override
+  String get cdcatLyricist => 'Textař';
+
+  @override
+  String get cdcatArranger => 'Aranžér';
+
+  @override
+  String get songInfoEvidenceOmitted =>
+      'Další uložené doklady o zdrojích se zde nezobrazují.';
+
+  @override
+  String get ndlArchiveTitle => 'Archiv nahrávek NDL';
+
+  @override
+  String get ndlArchiveMetadataNotice =>
+      'Tento snímek obsahuje volná bibliografická metadata Národní knihovny japonského parlamentu. Historická prohlášení o přístupu a autorských právech popisují archivované záznamy a neudělují žádná současná práva na přístup ani opětovné použití.';
+
+  @override
+  String get ndlArchiveTitleQuery => 'Název nahrávky';
+
+  @override
+  String get ndlArchiveSearch => 'Hledat v archivu';
+
+  @override
+  String get ndlArchiveLoading => 'Hledání v archivu';
+
+  @override
+  String get ndlArchiveLoadError => 'V místním archivu nelze hledat.';
+
+  @override
+  String get ndlArchiveRetry => 'Zkusit znovu';
+
+  @override
+  String get ndlArchiveQueryTooLong =>
+      'Zadejte název o délce nejvýše 256 znaků.';
+
+  @override
+  String get ndlArchiveNoMatches => 'Žádné odpovídající nahrávky.';
+
+  @override
+  String ndlArchiveResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Zobrazeno $count výsledků',
+      many: 'Zobrazeno $count výsledku',
+      few: 'Zobrazeny $count výsledky',
+      one: 'Zobrazen 1 výsledek',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ndlArchiveSnapshot(String snapshotId) {
+    return 'Snímek archivu $snapshotId';
+  }
+
+  @override
+  String get ndlArchiveDocumentation => 'Otevřít dokumentaci datové sady NDL';
+
+  @override
+  String get ndlArchiveContributors => 'Přispěvatelé';
+
+  @override
+  String get ndlArchivePublisher => 'Vydavatel';
+
+  @override
+  String get ndlArchivePublicationDate => 'Datum vydání';
+
+  @override
+  String get ndlArchiveProductNumber => 'Číslo produktu';
+
+  @override
+  String get ndlArchiveGenre => 'Žánr';
+
+  @override
+  String get ndlArchiveHistoricalAccess => 'Historické prohlášení o přístupu';
+
+  @override
+  String get ndlArchiveHistoricalCopyright =>
+      'Historické prohlášení o autorských právech';
+
+  @override
+  String ndlArchiveOpenItem(String pid) {
+    return 'Otevřít záznam NDL $pid';
+  }
+
+  @override
+  String get ndlArchiveLinkError => 'Odkaz NDL nelze otevřít.';
 }

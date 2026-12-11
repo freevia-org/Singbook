@@ -909,5 +909,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "추정 템포 (BPM)"
+  "sourceAnalysisEstimatedTempo": "추정 템포 (BPM)",
+  "shareCreditsZipAction": "크레딧과 함께 코드 악보 공유(ZIP)",
+  "shareCreditsZipDisclosure": "ZIP에는 전체 ChordPro 파일과 저장된 출처 근거가 들어 있습니다. 비공개 또는 서명된 URL과 기타 저장된 메타데이터가 포함될 수 있습니다. 크레딧은 확인된 Open Source Orchestrator 출처만 다룹니다. 다른 출처와 개별 작품에는 별도의 허가가 필요할 수 있습니다.",
+  "shareCreditsZipConfirm": "ZIP 공유",
+  "shareCreditsZipUnavailable": "크레딧을 만들 수 없습니다. 출처 표시가 없거나 일치하지 않습니다. 곡은 변경되지 않았습니다.",
+  "shareCreditsZipScrollNotice": "전체 안내를 읽으려면 스크롤하세요.",
+  "cdcatTrack": "CDCat 발매 트랙",
+  "cdcatScope": "녹음의 동일성이 확인되지 않았습니다",
+  "cdcatMetadataUnverified": "발매 트랙 메타데이터가 확인되지 않았습니다",
+  "cdcatLicense": "메타데이터: CC BY-SA 4.0 · CDCat 기여자",
+  "cdcatArtist": "아티스트 크레딧",
+  "cdcatVocals": "보컬",
+  "cdcatComposer": "작곡가",
+  "cdcatLyricist": "작사가",
+  "cdcatArranger": "편곡자",
+  "songInfoEvidenceOmitted": "저장된 추가 출처 근거는 여기에 표시되지 않습니다.",
+  "ndlArchiveTitle": "NDL 음원 아카이브",
+  "ndlArchiveMetadataNotice": "이 스냅샷에는 일본 국립국회도서관의 퍼블릭 도메인 서지 메타데이터가 들어 있습니다. 과거의 이용 및 저작권 표시는 보관된 레코드를 설명할 뿐이며 현재의 이용이나 재사용 권리를 부여하지 않습니다.",
+  "ndlArchiveTitleQuery": "음원 제목",
+  "ndlArchiveSearch": "아카이브 검색",
+  "ndlArchiveLoading": "아카이브 검색 중",
+  "ndlArchiveLoadError": "로컬 아카이브를 검색할 수 없습니다.",
+  "ndlArchiveRetry": "다시 시도",
+  "ndlArchiveQueryTooLong": "제목은 256자 이하로 입력하세요.",
+  "ndlArchiveNoMatches": "일치하는 음원이 없습니다.",
+  "ndlArchiveResultCount": "{count, plural, other{결과 {count}개 표시}}",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ndlArchiveSnapshot": "아카이브 스냅샷 {snapshotId}",
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveDocumentation": "NDL 데이터 세트 문서 열기",
+  "ndlArchiveContributors": "참여자",
+  "ndlArchivePublisher": "발행처",
+  "ndlArchivePublicationDate": "발행일",
+  "ndlArchiveProductNumber": "제품 번호",
+  "ndlArchiveGenre": "장르",
+  "ndlArchiveHistoricalAccess": "과거 이용 범위 표시",
+  "ndlArchiveHistoricalCopyright": "과거 저작권 표시",
+  "ndlArchiveOpenItem": "NDL 레코드 {pid} 열기",
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveLinkError": "NDL 링크를 열 수 없습니다."
 }

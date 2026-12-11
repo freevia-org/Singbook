@@ -142,6 +142,8 @@ class DriveAppDataStore implements VisibleDriveFolderStore {
 
   /// [recover] runs before every retry of a non-idempotent request (a create).
   /// When it returns a body the earlier attempt actually succeeded.
+  /// [checkedToken] gets the bearer that just verified a mutation's target.
+  /// [checkRun] checks that the current sync may still validate or mutate.
   Future<String> _request(
     String method,
     Uri uri, {
@@ -149,6 +151,9 @@ class DriveAppDataStore implements VisibleDriveFolderStore {
     String? contentType,
     bool fileScoped = false,
     Future<String?> Function()? recover,
+    Future<String> Function()? checkedToken,
+    void Function()? checkRun,
+    void Function(String token)? onSuccessToken,
   }) async {
     var reauthorized = false;
     for (var attempt = 0; ; attempt++) {
@@ -157,17 +162,31 @@ class DriveAppDataStore implements VisibleDriveFolderStore {
           final found = await recover();
           if (found != null) return found;
         }
-        final token = await authorization.accessToken().timeout(
-          tokenTimeout,
-          onTimeout: () => throw const _HttpFailure(0, 'network', true),
-        );
-        return await _send(
+        final String token;
+        if (checkedToken != null) {
+          checkRun?.call();
+          try {
+            token = await checkedToken();
+          } finally {
+            // A missing or changed file must not mask cancellation or a
+            // changed account and let the interrupted run report success.
+            checkRun?.call();
+          }
+        } else {
+          token = await authorization.accessToken().timeout(
+            tokenTimeout,
+            onTimeout: () => throw const _HttpFailure(0, 'network', true),
+          );
+        }
+        final response = await _send(
           method,
           uri,
           token,
           body: body,
           contentType: contentType,
         );
+        onSuccessToken?.call(token);
+        return response;
       } on _HttpFailure catch (failure) {
         final auth = authorization;
         if (failure.status == 401 &&
@@ -406,13 +425,19 @@ class DriveAppDataStore implements VisibleDriveFolderStore {
   }
 
   @override
-  Future<DriveFile?> getFile(String id) async {
+  Future<DriveFile?> getFile(String id) => _getFile(id);
+
+  Future<DriveFile?> _getFile(
+    String id, {
+    void Function(String token)? onSuccessToken,
+  }) async {
     _checkId(id);
     try {
       final text = await _request(
         'GET',
         _api('/drive/v3/files/$id', {'fields': _fields}),
         fileScoped: true,
+        onSuccessToken: onSuccessToken,
       );
       return _parse(jsonDecode(text));
     } on SyncException catch (e) {
@@ -422,10 +447,32 @@ class DriveAppDataStore implements VisibleDriveFolderStore {
   }
 
   @override
-  Future<void> deleteFile(String id) async {
+  Future<void> deleteFile(String id) => _deleteFile(id);
+
+  /// Deletes a duplicate if its metadata still matches the listing.
+  Future<void> deleteCheckedFile(
+    DriveFile checked, {
+    required void Function() checkRun,
+  }) => _deleteFile(
+    checked.id,
+    checkedToken: () => _checkVersionAndReadToken(checked),
+    checkRun: checkRun,
+  );
+
+  Future<void> _deleteFile(
+    String id, {
+    Future<String> Function()? checkedToken,
+    void Function()? checkRun,
+  }) async {
     _checkId(id);
     try {
-      await _request('DELETE', _api('/drive/v3/files/$id'), fileScoped: true);
+      await _request(
+        'DELETE',
+        _api('/drive/v3/files/$id'),
+        fileScoped: true,
+        checkedToken: checkedToken,
+        checkRun: checkRun,
+      );
     } on SyncException catch (e) {
       if (e.code != 'remote_file_missing') rethrow;
     }
@@ -520,14 +567,54 @@ class DriveAppDataStore implements VisibleDriveFolderStore {
     String id,
     String content,
     Map<String, String> properties,
-  ) async {
+  ) => _updateFile(id, content, properties);
+
+  /// Normalizes an externally edited file if its metadata still matches.
+  Future<DriveFile> updateCheckedFile(
+    DriveFile checked,
+    String content,
+    Map<String, String> properties, {
+    required void Function() checkRun,
+  }) => _updateFile(
+    checked.id,
+    content,
+    properties,
+    checkedToken: () => _checkVersionAndReadToken(checked),
+    checkRun: checkRun,
+  );
+
+  Future<String> _checkVersionAndReadToken(DriveFile checked) async {
+    // Use the successful metadata request's bearer, including any refresh it
+    // needed. A second token lookup could block after the version check.
+    late String token;
+    final latest = await _getFile(
+      checked.id,
+      onSuccessToken: (current) => token = current,
+    );
+    if (latest == null) throw const SyncException('remote_file_missing');
+    if (latest.version != checked.version ||
+        latest.hash != checked.hash ||
+        latest.md5Checksum != checked.md5Checksum) {
+      // A prior write may have succeeded despite a lost response. Let sync
+      // read the current file again instead of replaying the old body.
+      throw const SyncException('remote_changed');
+    }
+    return token;
+  }
+
+  Future<DriveFile> _updateFile(
+    String id,
+    String content,
+    Map<String, String> properties, {
+    Future<String> Function()? checkedToken,
+    void Function()? checkRun,
+  }) async {
     _checkId(id);
     _checkSize(content);
     final boundary = 'verse_${newId()}';
     final mime = properties['kind'] == 'song'
         ? 'text/plain'
         : 'application/json';
-    // The body is identical on every attempt, so retrying is idempotent.
     final text = await _request(
       'PATCH',
       _api('/upload/drive/v3/files/$id', {
@@ -542,6 +629,8 @@ class DriveAppDataStore implements VisibleDriveFolderStore {
       ),
       contentType: 'multipart/related; boundary=$boundary',
       fileScoped: true,
+      checkedToken: checkedToken,
+      checkRun: checkRun,
     );
     return _parse(jsonDecode(text));
   }

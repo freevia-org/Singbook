@@ -157,6 +157,7 @@ void main() {
             'info',
             'add',
             'share',
+            'share_credits_zip',
             'share_pdf',
             'copy',
             'print',
@@ -322,6 +323,9 @@ void main() {
             'info',
             'add',
             'share',
+            // Credits sharing is offered only where its disclosure is reviewed.
+            if (const {'en', 'bg', 'uk'}.contains(locale.languageCode))
+              'share_credits_zip',
             'share_pdf',
             'copy',
             'print',
@@ -353,6 +357,7 @@ void main() {
         'add',
         'override',
         'share',
+        'share_credits_zip',
         'share_pdf',
         'copy',
         'print',

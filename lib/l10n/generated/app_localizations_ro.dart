@@ -2120,4 +2120,135 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => 'Tempo estimat (BPM)';
+
+  @override
+  String get shareCreditsZipAction =>
+      'Partajează acordurile cu mențiuni de autor (ZIP)';
+
+  @override
+  String get shareCreditsZipDisclosure =>
+      'Fișierul ZIP conține fișierul ChordPro complet și dovezile de sursă salvate. Poate include URL-uri private sau semnate și alte metadate salvate. Mențiunile de autor acoperă doar sursele Open Source Orchestrator identificate. Alte surse și opere individuale pot necesita permisiune separată.';
+
+  @override
+  String get shareCreditsZipConfirm => 'Partajează ZIP';
+
+  @override
+  String get shareCreditsZipUnavailable =>
+      'Nu se pot crea mențiunile de autor: atribuirea sursei lipsește sau este incoerentă. Cântecul nu a fost modificat.';
+
+  @override
+  String get shareCreditsZipScrollNotice =>
+      'Derulează pentru a citi întreaga notificare.';
+
+  @override
+  String get cdcatTrack => 'Piesă de lansare CDCat';
+
+  @override
+  String get cdcatScope => 'Identitatea înregistrării nu este verificată';
+
+  @override
+  String get cdcatMetadataUnverified =>
+      'Metadatele piesei de lansare nu sunt verificate';
+
+  @override
+  String get cdcatLicense => 'Metadate: CC BY-SA 4.0 · contribuitori CDCat';
+
+  @override
+  String get cdcatArtist => 'Mențiune artist';
+
+  @override
+  String get cdcatVocals => 'Voce';
+
+  @override
+  String get cdcatComposer => 'Compozitor';
+
+  @override
+  String get cdcatLyricist => 'Textier';
+
+  @override
+  String get cdcatArranger => 'Aranjor';
+
+  @override
+  String get songInfoEvidenceOmitted =>
+      'Alte dovezi de sursă salvate nu sunt afișate aici.';
+
+  @override
+  String get ndlArchiveTitle => 'Arhiva de înregistrări NDL';
+
+  @override
+  String get ndlArchiveMetadataNotice =>
+      'Acest instantaneu conține metadate bibliografice din domeniul public de la Biblioteca Națională a Dietei din Japonia. Declarațiile istorice privind accesul și drepturile de autor descriu înregistrările arhivate și nu acordă drepturi actuale de acces sau reutilizare.';
+
+  @override
+  String get ndlArchiveTitleQuery => 'Titlul înregistrării';
+
+  @override
+  String get ndlArchiveSearch => 'Caută în arhivă';
+
+  @override
+  String get ndlArchiveLoading => 'Se caută în arhivă';
+
+  @override
+  String get ndlArchiveLoadError => 'Nu s-a putut căuta în arhiva locală.';
+
+  @override
+  String get ndlArchiveRetry => 'Reîncearcă';
+
+  @override
+  String get ndlArchiveQueryTooLong =>
+      'Introdu un titlu de cel mult 256 de caractere.';
+
+  @override
+  String get ndlArchiveNoMatches => 'Nicio înregistrare potrivită.';
+
+  @override
+  String ndlArchiveResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se afișează $count de rezultate',
+      few: 'Se afișează $count rezultate',
+      one: 'Se afișează 1 rezultat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ndlArchiveSnapshot(String snapshotId) {
+    return 'Instantaneu al arhivei $snapshotId';
+  }
+
+  @override
+  String get ndlArchiveDocumentation =>
+      'Deschide documentația setului de date NDL';
+
+  @override
+  String get ndlArchiveContributors => 'Contribuitori';
+
+  @override
+  String get ndlArchivePublisher => 'Editor';
+
+  @override
+  String get ndlArchivePublicationDate => 'Data publicării';
+
+  @override
+  String get ndlArchiveProductNumber => 'Număr de produs';
+
+  @override
+  String get ndlArchiveGenre => 'Gen';
+
+  @override
+  String get ndlArchiveHistoricalAccess => 'Declarație istorică de acces';
+
+  @override
+  String get ndlArchiveHistoricalCopyright =>
+      'Declarație istorică privind drepturile de autor';
+
+  @override
+  String ndlArchiveOpenItem(String pid) {
+    return 'Deschide înregistrarea NDL $pid';
+  }
+
+  @override
+  String get ndlArchiveLinkError => 'Nu s-a putut deschide linkul NDL.';
 }

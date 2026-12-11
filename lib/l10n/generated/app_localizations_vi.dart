@@ -2086,4 +2086,130 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => 'Tempo ước tính (BPM)';
+
+  @override
+  String get shareCreditsZipAction =>
+      'Chia sẻ bản hợp âm kèm thông tin tác giả (ZIP)';
+
+  @override
+  String get shareCreditsZipDisclosure =>
+      'Tệp ZIP chứa toàn bộ tệp ChordPro và bằng chứng nguồn đã lưu. Tệp có thể bao gồm URL riêng tư hoặc đã ký và siêu dữ liệu đã lưu khác. Thông tin tác giả chỉ bao gồm các nguồn Open Source Orchestrator đã xác định. Các nguồn khác và từng tác phẩm có thể cần sự cho phép riêng.';
+
+  @override
+  String get shareCreditsZipConfirm => 'Chia sẻ ZIP';
+
+  @override
+  String get shareCreditsZipUnavailable =>
+      'Không thể tạo thông tin tác giả: thông tin ghi nguồn bị thiếu hoặc không nhất quán. Bài hát không bị thay đổi.';
+
+  @override
+  String get shareCreditsZipScrollNotice => 'Cuộn để đọc toàn bộ thông báo.';
+
+  @override
+  String get cdcatTrack => 'Bản nhạc phát hành trên CDCat';
+
+  @override
+  String get cdcatScope => 'Danh tính bản thu chưa được xác minh';
+
+  @override
+  String get cdcatMetadataUnverified =>
+      'Siêu dữ liệu của bản nhạc phát hành chưa được xác minh';
+
+  @override
+  String get cdcatLicense =>
+      'Siêu dữ liệu: CC BY-SA 4.0 · những người đóng góp CDCat';
+
+  @override
+  String get cdcatArtist => 'Ghi danh nghệ sĩ';
+
+  @override
+  String get cdcatVocals => 'Giọng hát';
+
+  @override
+  String get cdcatComposer => 'Nhạc sĩ';
+
+  @override
+  String get cdcatLyricist => 'Người viết lời';
+
+  @override
+  String get cdcatArranger => 'Người phối khí';
+
+  @override
+  String get songInfoEvidenceOmitted =>
+      'Các bằng chứng nguồn đã lưu khác không được hiển thị ở đây.';
+
+  @override
+  String get ndlArchiveTitle => 'Kho lưu trữ bản thu NDL';
+
+  @override
+  String get ndlArchiveMetadataNotice =>
+      'Bản chụp này chứa siêu dữ liệu thư mục thuộc phạm vi công cộng từ Thư viện Quốc hội Quốc gia Nhật Bản. Các tuyên bố lịch sử về quyền truy cập và bản quyền mô tả các bản ghi được lưu trữ và không cấp quyền truy cập hay tái sử dụng hiện tại.';
+
+  @override
+  String get ndlArchiveTitleQuery => 'Tên bản thu';
+
+  @override
+  String get ndlArchiveSearch => 'Tìm trong kho lưu trữ';
+
+  @override
+  String get ndlArchiveLoading => 'Đang tìm trong kho lưu trữ';
+
+  @override
+  String get ndlArchiveLoadError => 'Không thể tìm trong kho lưu trữ cục bộ.';
+
+  @override
+  String get ndlArchiveRetry => 'Thử lại';
+
+  @override
+  String get ndlArchiveQueryTooLong => 'Nhập tên dài tối đa 256 ký tự.';
+
+  @override
+  String get ndlArchiveNoMatches => 'Không có bản thu nào khớp.';
+
+  @override
+  String ndlArchiveResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đang hiển thị $count kết quả',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ndlArchiveSnapshot(String snapshotId) {
+    return 'Bản chụp kho lưu trữ $snapshotId';
+  }
+
+  @override
+  String get ndlArchiveDocumentation => 'Mở tài liệu bộ dữ liệu NDL';
+
+  @override
+  String get ndlArchiveContributors => 'Người đóng góp';
+
+  @override
+  String get ndlArchivePublisher => 'Nhà xuất bản';
+
+  @override
+  String get ndlArchivePublicationDate => 'Ngày xuất bản';
+
+  @override
+  String get ndlArchiveProductNumber => 'Mã sản phẩm';
+
+  @override
+  String get ndlArchiveGenre => 'Thể loại';
+
+  @override
+  String get ndlArchiveHistoricalAccess => 'Tuyên bố quyền truy cập lịch sử';
+
+  @override
+  String get ndlArchiveHistoricalCopyright => 'Tuyên bố bản quyền lịch sử';
+
+  @override
+  String ndlArchiveOpenItem(String pid) {
+    return 'Mở bản ghi NDL $pid';
+  }
+
+  @override
+  String get ndlArchiveLinkError => 'Không thể mở liên kết NDL.';
 }

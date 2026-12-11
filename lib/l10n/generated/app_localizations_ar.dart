@@ -2112,4 +2112,134 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get sourceAnalysisEstimatedTempo =>
       'الإيقاع المقدّر (نبضة في الدقيقة)';
+
+  @override
+  String get shareCreditsZipAction => 'مشاركة المدونة مع بيانات المؤلفين (ZIP)';
+
+  @override
+  String get shareCreditsZipDisclosure =>
+      'يحتوي ملف ZIP على ملف ChordPro الكامل وأدلة المصادر المحفوظة. وقد يتضمن عناوين URL خاصة أو موقّعة وبيانات وصفية محفوظة أخرى. تغطي بيانات المؤلفين مصادر Open Source Orchestrator المحددة فقط. قد تتطلب المصادر الأخرى والأعمال الفردية إذنًا منفصلًا.';
+
+  @override
+  String get shareCreditsZipConfirm => 'مشاركة ZIP';
+
+  @override
+  String get shareCreditsZipUnavailable =>
+      'تعذّر إنشاء بيانات المؤلفين: إسناد المصدر مفقود أو غير متسق. لم يتم تغيير الأغنية.';
+
+  @override
+  String get shareCreditsZipScrollNotice => 'مرّر لقراءة الإشعار كاملًا.';
+
+  @override
+  String get cdcatTrack => 'مسار إصدار CDCat';
+
+  @override
+  String get cdcatScope => 'لم يتم التحقق من هوية التسجيل';
+
+  @override
+  String get cdcatMetadataUnverified =>
+      'لم يتم التحقق من البيانات الوصفية لمسار الإصدار';
+
+  @override
+  String get cdcatLicense =>
+      'البيانات الوصفية: CC BY-SA 4.0 · المساهمون في CDCat';
+
+  @override
+  String get cdcatArtist => 'اسم الفنان';
+
+  @override
+  String get cdcatVocals => 'غناء';
+
+  @override
+  String get cdcatComposer => 'ملحّن';
+
+  @override
+  String get cdcatLyricist => 'كاتب الكلمات';
+
+  @override
+  String get cdcatArranger => 'موزّع موسيقي';
+
+  @override
+  String get songInfoEvidenceOmitted =>
+      'لا تُعرض هنا أدلة مصادر محفوظة إضافية.';
+
+  @override
+  String get ndlArchiveTitle => 'أرشيف تسجيلات NDL';
+
+  @override
+  String get ndlArchiveMetadataNotice =>
+      'تحتوي هذه اللقطة على بيانات وصفية ببليوغرافية في الملك العام من مكتبة البرلمان الوطنية في اليابان. تصف بيانات الوصول وحقوق النشر التاريخية السجلات المؤرشفة ولا تمنح أي حقوق حالية للوصول أو إعادة الاستخدام.';
+
+  @override
+  String get ndlArchiveTitleQuery => 'عنوان التسجيل';
+
+  @override
+  String get ndlArchiveSearch => 'البحث في الأرشيف';
+
+  @override
+  String get ndlArchiveLoading => 'جارٍ البحث في الأرشيف';
+
+  @override
+  String get ndlArchiveLoadError => 'تعذّر البحث في الأرشيف المحلي.';
+
+  @override
+  String get ndlArchiveRetry => 'إعادة المحاولة';
+
+  @override
+  String get ndlArchiveQueryTooLong => 'أدخل عنوانًا لا يتجاوز 256 حرفًا.';
+
+  @override
+  String get ndlArchiveNoMatches => 'لا توجد تسجيلات مطابقة.';
+
+  @override
+  String ndlArchiveResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نتيجة معروضة',
+      many: '$count نتيجة معروضة',
+      few: '$count نتائج معروضة',
+      two: 'نتيجتان معروضتان',
+      one: 'نتيجة واحدة معروضة',
+      zero: 'لا توجد نتائج معروضة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ndlArchiveSnapshot(String snapshotId) {
+    return 'لقطة الأرشيف $snapshotId';
+  }
+
+  @override
+  String get ndlArchiveDocumentation => 'فتح وثائق مجموعة بيانات NDL';
+
+  @override
+  String get ndlArchiveContributors => 'المساهمون';
+
+  @override
+  String get ndlArchivePublisher => 'الناشر';
+
+  @override
+  String get ndlArchivePublicationDate => 'تاريخ النشر';
+
+  @override
+  String get ndlArchiveProductNumber => 'رقم المنتج';
+
+  @override
+  String get ndlArchiveGenre => 'النوع';
+
+  @override
+  String get ndlArchiveHistoricalAccess => 'بيان الوصول التاريخي';
+
+  @override
+  String get ndlArchiveHistoricalCopyright => 'بيان حقوق النشر التاريخي';
+
+  @override
+  String ndlArchiveOpenItem(String pid) {
+    return 'فتح سجل NDL $pid';
+  }
+
+  @override
+  String get ndlArchiveLinkError => 'تعذّر فتح رابط NDL.';
 }

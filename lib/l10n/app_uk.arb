@@ -365,5 +365,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Орієнтовний темп (BPM)"
+  "sourceAnalysisEstimatedTempo": "Орієнтовний темп (BPM)",
+  "shareCreditsZipAction": "Поділитися піснею із зазначенням джерел (ZIP)",
+  "shareCreditsZipDisclosure": "ZIP містить повний файл ChordPro та збережені дані про джерела. Вони можуть містити приватні або підписані URL-адреси та інші збережені метадані. Зазначено лише виявлені джерела Open Source Orchestrator. Для інших джерел та окремих творів може знадобитися окремий дозвіл.",
+  "shareCreditsZipConfirm": "Поділитися ZIP",
+  "shareCreditsZipUnavailable": "Не вдалося створити зазначення джерел: дані про них відсутні або суперечливі. Пісню не змінено.",
+  "shareCreditsZipScrollNotice": "Прокрутіть, щоб прочитати все повідомлення.",
+  "cdcatTrack": "Трек видання в CDCat",
+  "cdcatScope": "Тотожність звукозапису не перевірено",
+  "cdcatMetadataUnverified": "Метадані треку видання не перевірено",
+  "cdcatLicense": "Метадані: CC BY-SA 4.0 · учасники CDCat",
+  "cdcatArtist": "Виконавець за джерелом",
+  "cdcatVocals": "Вокал",
+  "cdcatComposer": "Композитор",
+  "cdcatLyricist": "Автор тексту",
+  "cdcatArranger": "Аранжувальник",
+  "songInfoEvidenceOmitted": "Додаткові збережені відомості про джерела тут не показано.",
+  "ndlArchiveTitle": "Архів звукозаписів NDL",
+  "ndlArchiveMetadataNotice": "Ця локальна копія містить бібліографічні метадані Національної парламентської бібліотеки Японії, що є суспільним надбанням. Історичні відомості про доступ і авторські права описують архівні записи й не надають чинних прав на доступ або повторне використання.",
+  "ndlArchiveTitleQuery": "Назва звукозапису",
+  "ndlArchiveSearch": "Пошук в архіві",
+  "ndlArchiveLoading": "Пошук в архіві…",
+  "ndlArchiveLoadError": "Не вдалося виконати пошук у локальному архіві.",
+  "ndlArchiveRetry": "Спробувати ще раз",
+  "ndlArchiveQueryTooLong": "Введіть назву завдовжки до 256 символів.",
+  "ndlArchiveNoMatches": "Звукозаписів за запитом не знайдено.",
+  "ndlArchiveResultCount": "{count, plural, one{Показано {count} результат} few{Показано {count} результати} many{Показано {count} результатів} other{Показано {count} результату}}",
+  "ndlArchiveSnapshot": "Локальна копія архіву {snapshotId}",
+  "ndlArchiveDocumentation": "Відкрити документацію NDL",
+  "ndlArchiveContributors": "Учасники",
+  "ndlArchivePublisher": "Видавець",
+  "ndlArchivePublicationDate": "Дата видання",
+  "ndlArchiveProductNumber": "Каталожний номер",
+  "ndlArchiveGenre": "Жанр",
+  "ndlArchiveHistoricalAccess": "Історичні відомості про доступ",
+  "ndlArchiveHistoricalCopyright": "Історичні відомості про авторські права",
+  "ndlArchiveOpenItem": "Відкрити запис {pid} у NDL",
+  "ndlArchiveLinkError": "Не вдалося відкрити посилання NDL.",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -2097,4 +2097,135 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => 'Becsült tempó (BPM)';
+
+  @override
+  String get shareCreditsZipAction =>
+      'Akkordlap megosztása szerzői adatokkal (ZIP)';
+
+  @override
+  String get shareCreditsZipDisclosure =>
+      'A ZIP a teljes ChordPro-fájlt és a mentett forrásigazolásokat tartalmazza. Tartalmazhat privát vagy aláírt URL-eket és egyéb mentett metaadatokat. A szerzői adatok csak az azonosított Open Source Orchestrator-forrásokra vonatkoznak. Más források és egyes művek külön engedélyt igényelhetnek.';
+
+  @override
+  String get shareCreditsZipConfirm => 'ZIP megosztása';
+
+  @override
+  String get shareCreditsZipUnavailable =>
+      'A szerzői adatok nem hozhatók létre: a forrásmegjelölés hiányzik vagy ellentmondásos. A dal nem változott.';
+
+  @override
+  String get shareCreditsZipScrollNotice =>
+      'Görgessen a teljes tájékoztató elolvasásához.';
+
+  @override
+  String get cdcatTrack => 'CDCat-kiadvány száma';
+
+  @override
+  String get cdcatScope => 'A felvétel azonossága nincs ellenőrizve';
+
+  @override
+  String get cdcatMetadataUnverified =>
+      'A kiadványszám metaadatai nincsenek ellenőrizve';
+
+  @override
+  String get cdcatLicense => 'Metaadatok: CC BY-SA 4.0 · CDCat közreműködői';
+
+  @override
+  String get cdcatArtist => 'Előadói adat';
+
+  @override
+  String get cdcatVocals => 'Ének';
+
+  @override
+  String get cdcatComposer => 'Zeneszerző';
+
+  @override
+  String get cdcatLyricist => 'Szövegíró';
+
+  @override
+  String get cdcatArranger => 'Hangszerelő';
+
+  @override
+  String get songInfoEvidenceOmitted =>
+      'A további mentett forrásigazolások itt nem jelennek meg.';
+
+  @override
+  String get ndlArchiveTitle => 'NDL hangfelvétel-archívum';
+
+  @override
+  String get ndlArchiveMetadataNotice =>
+      'Ez a pillanatkép a Japán Nemzeti Parlamenti Könyvtár közkincsnek minősülő bibliográfiai metaadatait tartalmazza. A hozzáférésre és szerzői jogra vonatkozó történeti nyilatkozatok az archivált rekordokat írják le, és nem adnak jelenlegi hozzáférési vagy újrafelhasználási jogot.';
+
+  @override
+  String get ndlArchiveTitleQuery => 'Felvétel címe';
+
+  @override
+  String get ndlArchiveSearch => 'Keresés az archívumban';
+
+  @override
+  String get ndlArchiveLoading => 'Keresés az archívumban folyamatban';
+
+  @override
+  String get ndlArchiveLoadError => 'A helyi archívumban nem sikerült keresni.';
+
+  @override
+  String get ndlArchiveRetry => 'Újra';
+
+  @override
+  String get ndlArchiveQueryTooLong =>
+      'Legfeljebb 256 karakteres címet adjon meg.';
+
+  @override
+  String get ndlArchiveNoMatches => 'Nincs egyező felvétel.';
+
+  @override
+  String ndlArchiveResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count találat látható',
+      one: '1 találat látható',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ndlArchiveSnapshot(String snapshotId) {
+    return 'Archívum-pillanatkép: $snapshotId';
+  }
+
+  @override
+  String get ndlArchiveDocumentation =>
+      'Az NDL-adatkészlet dokumentációjának megnyitása';
+
+  @override
+  String get ndlArchiveContributors => 'Közreműködők';
+
+  @override
+  String get ndlArchivePublisher => 'Kiadó';
+
+  @override
+  String get ndlArchivePublicationDate => 'Megjelenés dátuma';
+
+  @override
+  String get ndlArchiveProductNumber => 'Termékszám';
+
+  @override
+  String get ndlArchiveGenre => 'Műfaj';
+
+  @override
+  String get ndlArchiveHistoricalAccess => 'Történeti hozzáférési nyilatkozat';
+
+  @override
+  String get ndlArchiveHistoricalCopyright =>
+      'Történeti szerzői jogi nyilatkozat';
+
+  @override
+  String ndlArchiveOpenItem(String pid) {
+    return 'NDL-rekord megnyitása: $pid';
+  }
+
+  @override
+  String get ndlArchiveLinkError =>
+      'Nem sikerült megnyitni az NDL-hivatkozást.';
 }

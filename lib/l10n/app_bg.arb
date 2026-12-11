@@ -362,5 +362,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Ориентировъчно темпо (BPM)"
+  "sourceAnalysisEstimatedTempo": "Ориентировъчно темпо (BPM)",
+  "shareCreditsZipAction": "Споделяне на песен с признание (ZIP)",
+  "shareCreditsZipDisclosure": "ZIP файлът съдържа пълния файл ChordPro и запазените данни за източниците. Те може да включват лични или подписани URL адреси и други запазени метаданни. Признанието обхваща само установените източници на Open Source Orchestrator. За други източници и отделни произведения може да е нужно отделно разрешение.",
+  "shareCreditsZipConfirm": "Споделяне на ZIP",
+  "shareCreditsZipUnavailable": "Признанието не може да бъде създадено: данните за източника липсват или са несъгласувани. Песента не е променена.",
+  "shareCreditsZipScrollNotice": "Превъртете, за да прочетете цялото съобщение.",
+  "cdcatTrack": "Издание на запис в CDCat",
+  "cdcatScope": "Самоличността на звукозаписа не е проверена",
+  "cdcatMetadataUnverified": "Метаданните за записа в изданието не са проверени",
+  "cdcatLicense": "Метаданни: CC BY-SA 4.0 · сътрудници на CDCat",
+  "cdcatArtist": "Изпълнител според източника",
+  "cdcatVocals": "Вокали",
+  "cdcatComposer": "Композитор",
+  "cdcatLyricist": "Автор на текста",
+  "cdcatArranger": "Аранжор",
+  "songInfoEvidenceOmitted": "Допълнителните запазени данни за източниците не се показват тук.",
+  "ndlArchiveTitle": "Архив със записи на NDL",
+  "ndlArchiveMetadataNotice": "Това локално копие съдържа библиографски метаданни, които са обществено достояние, от Националната парламентарна библиотека на Япония. Историческите сведения за достъпа и авторските права описват архивните записи и не предоставят текущи права за достъп или повторно използване.",
+  "ndlArchiveTitleQuery": "Заглавие на записа",
+  "ndlArchiveSearch": "Търсене в архива",
+  "ndlArchiveLoading": "Търсене в архива…",
+  "ndlArchiveLoadError": "Търсенето в локалния архив е неуспешно.",
+  "ndlArchiveRetry": "Опитайте отново",
+  "ndlArchiveQueryTooLong": "Въведете заглавие до 256 знака.",
+  "ndlArchiveNoMatches": "Няма съвпадащи записи.",
+  "ndlArchiveResultCount": "{count, plural, one{Показан е 1 резултат} other{Показани са {count} резултата}}",
+  "ndlArchiveSnapshot": "Локално копие на архива {snapshotId}",
+  "ndlArchiveDocumentation": "Отваряне на документацията на NDL",
+  "ndlArchiveContributors": "Участници",
+  "ndlArchivePublisher": "Издател",
+  "ndlArchivePublicationDate": "Дата на издаване",
+  "ndlArchiveProductNumber": "Каталожен номер",
+  "ndlArchiveGenre": "Жанр",
+  "ndlArchiveHistoricalAccess": "Исторически сведения за достъпа",
+  "ndlArchiveHistoricalCopyright": "Исторически сведения за авторските права",
+  "ndlArchiveOpenItem": "Отваряне на записа {pid} в NDL",
+  "ndlArchiveLinkError": "Връзката към NDL не може да се отвори.",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  }
 }

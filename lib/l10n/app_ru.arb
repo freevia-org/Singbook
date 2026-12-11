@@ -909,5 +909,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Предполагаемый темп (BPM)"
+  "sourceAnalysisEstimatedTempo": "Предполагаемый темп (BPM)",
+  "shareCreditsZipAction": "Поделиться аккордами с указанием авторов (ZIP)",
+  "shareCreditsZipDisclosure": "ZIP содержит полный файл ChordPro и сохранённые сведения об источниках. В нём могут быть частные или подписанные URL и другие сохранённые метаданные. Указание авторов охватывает только распознанные источники Open Source Orchestrator. Для других источников и отдельных произведений может потребоваться отдельное разрешение.",
+  "shareCreditsZipConfirm": "Поделиться ZIP",
+  "shareCreditsZipUnavailable": "Не удалось создать указание авторов: сведения об источнике отсутствуют или противоречивы. Песня не изменена.",
+  "shareCreditsZipScrollNotice": "Прокрутите, чтобы прочитать уведомление полностью.",
+  "cdcatTrack": "Трек издания CDCat",
+  "cdcatScope": "Подлинность записи не подтверждена",
+  "cdcatMetadataUnverified": "Метаданные трека издания не подтверждены",
+  "cdcatLicense": "Метаданные: CC BY-SA 4.0 · участники CDCat",
+  "cdcatArtist": "Указание исполнителя",
+  "cdcatVocals": "Вокал",
+  "cdcatComposer": "Композитор",
+  "cdcatLyricist": "Автор слов",
+  "cdcatArranger": "Аранжировщик",
+  "songInfoEvidenceOmitted": "Остальные сохранённые сведения об источниках здесь не показаны.",
+  "ndlArchiveTitle": "Архив записей NDL",
+  "ndlArchiveMetadataNotice": "Этот снимок содержит общедоступные библиографические метаданные Национальной парламентской библиотеки Японии. Исторические сведения о доступе и авторском праве описывают архивные записи и не дают текущих прав на доступ или повторное использование.",
+  "ndlArchiveTitleQuery": "Название записи",
+  "ndlArchiveSearch": "Искать в архиве",
+  "ndlArchiveLoading": "Поиск в архиве",
+  "ndlArchiveLoadError": "Не удалось выполнить поиск в локальном архиве.",
+  "ndlArchiveRetry": "Повторить",
+  "ndlArchiveQueryTooLong": "Введите название не длиннее 256 символов.",
+  "ndlArchiveNoMatches": "Подходящих записей нет.",
+  "ndlArchiveResultCount": "{count, plural, one{Показан {count} результат} few{Показано {count} результата} many{Показано {count} результатов} other{Показано {count} результата}}",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ndlArchiveSnapshot": "Снимок архива {snapshotId}",
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveDocumentation": "Открыть документацию набора данных NDL",
+  "ndlArchiveContributors": "Участники",
+  "ndlArchivePublisher": "Издатель",
+  "ndlArchivePublicationDate": "Дата публикации",
+  "ndlArchiveProductNumber": "Номер продукта",
+  "ndlArchiveGenre": "Жанр",
+  "ndlArchiveHistoricalAccess": "Историческая отметка о доступе",
+  "ndlArchiveHistoricalCopyright": "Историческая отметка об авторском праве",
+  "ndlArchiveOpenItem": "Открыть запись NDL {pid}",
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveLinkError": "Не удалось открыть ссылку NDL."
 }

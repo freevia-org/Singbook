@@ -270,4 +270,67 @@ void main() {
     expect(credits, contains('Catalog artist: Test Artist'));
     expect(credits, contains(publicUrl));
   });
+  test(
+    'per-source body notice distinguishes matches, edits and unknown bodies',
+    () {
+      final first = source();
+      final base = song([first], extra: {'selectedSourceId': first.id});
+      String credits(SongDocument doc) => utf8.decode(
+        file(
+          ZipDecoder().decodeBytes(composeOrchestratorCreditsZip(doc)),
+          'CREDITS.txt',
+        ),
+      );
+      expect(
+        credits(base),
+        contains('Exported chart body exactly matches the stored source body.'),
+      );
+      expect(
+        credits(base),
+        contains('Metadata may differ even when chart bodies match.'),
+      );
+      final edited = base.copyWith(body: '[G]Edited words');
+      final zip = ZipDecoder().decodeBytes(
+        composeOrchestratorCreditsZip(edited),
+      );
+      expect(
+        utf8.decode(file(zip, 'CREDITS.txt')),
+        contains('Exported chart body differs from the stored source body.'),
+      );
+      expect(
+        file(zip, 'chart.cho'),
+        utf8.encode(ChordProCodec().encode(edited)),
+      );
+      final rawSecond = source(
+        id: 'other/second.pro',
+        url: publicUrl.replaceAll('artist/song.pro', 'other/second.pro'),
+        artist: 'Second Artist',
+      );
+      final second = SourceResult(
+        candidate: rawSecond.candidate,
+        body: '',
+        extra: rawSecond.extra,
+      );
+      final multi = song(
+        [first, second],
+        extra: {
+          'selectedSourceId': first.id,
+          'fieldContributors': {
+            'key': [second.id],
+          },
+        },
+      );
+      expect(
+        credits(multi),
+        contains('Exported chart body exactly matches the stored source body.'),
+      );
+      expect(
+        credits(multi),
+        contains(
+          'Stored source body unavailable; body changes cannot be assessed.',
+        ),
+      );
+      expect(credits(multi), contains('Per-work rights are unverified'));
+    },
+  );
 }

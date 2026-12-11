@@ -2095,4 +2095,129 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => 'Tempo perkiraan (BPM)';
+
+  @override
+  String get shareCreditsZipAction => 'Bagikan lembar akor dengan kredit (ZIP)';
+
+  @override
+  String get shareCreditsZipDisclosure =>
+      'ZIP berisi file ChordPro lengkap dan bukti sumber yang tersimpan. File ini dapat berisi URL pribadi atau bertanda tangan serta metadata tersimpan lainnya. Kredit hanya mencakup sumber Open Source Orchestrator yang teridentifikasi. Sumber lain dan karya tertentu mungkin memerlukan izin terpisah.';
+
+  @override
+  String get shareCreditsZipConfirm => 'Bagikan ZIP';
+
+  @override
+  String get shareCreditsZipUnavailable =>
+      'Tidak dapat membuat kredit: atribusi sumber tidak ada atau tidak konsisten. Lagu tidak diubah.';
+
+  @override
+  String get shareCreditsZipScrollNotice =>
+      'Gulir untuk membaca pemberitahuan lengkap.';
+
+  @override
+  String get cdcatTrack => 'Trek rilis CDCat';
+
+  @override
+  String get cdcatScope => 'Identitas rekaman belum diverifikasi';
+
+  @override
+  String get cdcatMetadataUnverified =>
+      'Metadata trek rilis belum diverifikasi';
+
+  @override
+  String get cdcatLicense => 'Metadata: CC BY-SA 4.0 · kontributor CDCat';
+
+  @override
+  String get cdcatArtist => 'Kredit artis';
+
+  @override
+  String get cdcatVocals => 'Vokal';
+
+  @override
+  String get cdcatComposer => 'Komposer';
+
+  @override
+  String get cdcatLyricist => 'Penulis lirik';
+
+  @override
+  String get cdcatArranger => 'Penata musik';
+
+  @override
+  String get songInfoEvidenceOmitted =>
+      'Bukti sumber tersimpan lainnya tidak ditampilkan di sini.';
+
+  @override
+  String get ndlArchiveTitle => 'Arsip rekaman NDL';
+
+  @override
+  String get ndlArchiveMetadataNotice =>
+      'Snapshot ini berisi metadata bibliografis domain publik dari Perpustakaan Diet Nasional Jepang. Pernyataan historis tentang akses dan hak cipta menjelaskan catatan yang diarsipkan dan tidak memberikan hak akses atau penggunaan ulang saat ini.';
+
+  @override
+  String get ndlArchiveTitleQuery => 'Judul rekaman';
+
+  @override
+  String get ndlArchiveSearch => 'Cari di arsip';
+
+  @override
+  String get ndlArchiveLoading => 'Mencari di arsip';
+
+  @override
+  String get ndlArchiveLoadError => 'Tidak dapat mencari di arsip lokal.';
+
+  @override
+  String get ndlArchiveRetry => 'Coba lagi';
+
+  @override
+  String get ndlArchiveQueryTooLong => 'Masukkan judul maksimal 256 karakter.';
+
+  @override
+  String get ndlArchiveNoMatches => 'Tidak ada rekaman yang cocok.';
+
+  @override
+  String ndlArchiveResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hasil ditampilkan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ndlArchiveSnapshot(String snapshotId) {
+    return 'Snapshot arsip $snapshotId';
+  }
+
+  @override
+  String get ndlArchiveDocumentation => 'Buka dokumentasi set data NDL';
+
+  @override
+  String get ndlArchiveContributors => 'Kontributor';
+
+  @override
+  String get ndlArchivePublisher => 'Penerbit';
+
+  @override
+  String get ndlArchivePublicationDate => 'Tanggal terbit';
+
+  @override
+  String get ndlArchiveProductNumber => 'Nomor produk';
+
+  @override
+  String get ndlArchiveGenre => 'Genre';
+
+  @override
+  String get ndlArchiveHistoricalAccess => 'Pernyataan akses historis';
+
+  @override
+  String get ndlArchiveHistoricalCopyright => 'Pernyataan hak cipta historis';
+
+  @override
+  String ndlArchiveOpenItem(String pid) {
+    return 'Buka catatan NDL $pid';
+  }
+
+  @override
+  String get ndlArchiveLinkError => 'Tidak dapat membuka tautan NDL.';
 }

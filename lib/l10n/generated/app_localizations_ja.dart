@@ -2009,4 +2009,121 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => '推定テンポ (BPM)';
+
+  @override
+  String get shareCreditsZipAction => 'クレジット付きでコード譜を共有（ZIP）';
+
+  @override
+  String get shareCreditsZipDisclosure =>
+      'ZIP には完全な ChordPro ファイルと保存済みの出典情報が含まれます。非公開または署名付きの URL やその他の保存済みメタデータが含まれる場合があります。クレジットの対象は、識別された Open Source Orchestrator の出典のみです。その他の出典や個々の作品には別途許諾が必要な場合があります。';
+
+  @override
+  String get shareCreditsZipConfirm => 'ZIP を共有';
+
+  @override
+  String get shareCreditsZipUnavailable =>
+      'クレジットを作成できません。出典の表示がないか、内容が一致しません。曲は変更されていません。';
+
+  @override
+  String get shareCreditsZipScrollNotice => 'スクロールして注意事項をすべてお読みください。';
+
+  @override
+  String get cdcatTrack => 'CDCat のリリーストラック';
+
+  @override
+  String get cdcatScope => '録音の同一性は確認されていません';
+
+  @override
+  String get cdcatMetadataUnverified => 'リリーストラックのメタデータは未確認です';
+
+  @override
+  String get cdcatLicense => 'メタデータ：CC BY-SA 4.0 · CDCat 貢献者';
+
+  @override
+  String get cdcatArtist => 'アーティスト表記';
+
+  @override
+  String get cdcatVocals => 'ボーカル';
+
+  @override
+  String get cdcatComposer => '作曲';
+
+  @override
+  String get cdcatLyricist => '作詞';
+
+  @override
+  String get cdcatArranger => '編曲';
+
+  @override
+  String get songInfoEvidenceOmitted => 'その他の保存済み出典情報はここには表示されません。';
+
+  @override
+  String get ndlArchiveTitle => '国立国会図書館の歴史的音源';
+
+  @override
+  String get ndlArchiveMetadataNotice =>
+      'このスナップショットは、国立国会図書館が公開したパブリックドメインの書誌メタデータを収録しています。公開範囲と著作権に関する表示は当時の記載であり、現在のアクセスや再利用を許諾するものではありません。';
+
+  @override
+  String get ndlArchiveTitleQuery => '音源のタイトル';
+
+  @override
+  String get ndlArchiveSearch => 'アーカイブを検索';
+
+  @override
+  String get ndlArchiveLoading => 'アーカイブを検索中';
+
+  @override
+  String get ndlArchiveLoadError => '端末内のアーカイブを検索できませんでした。';
+
+  @override
+  String get ndlArchiveRetry => '再試行';
+
+  @override
+  String get ndlArchiveQueryTooLong => 'タイトルは256文字以内で入力してください。';
+
+  @override
+  String get ndlArchiveNoMatches => '一致する音源が見つかりませんでした。';
+
+  @override
+  String ndlArchiveResultCount(int count) {
+    return '$count 件の検索結果を表示';
+  }
+
+  @override
+  String ndlArchiveSnapshot(String snapshotId) {
+    return 'アーカイブのスナップショット $snapshotId';
+  }
+
+  @override
+  String get ndlArchiveDocumentation => '国立国会図書館のデータセット解説を開く';
+
+  @override
+  String get ndlArchiveContributors => '著者・演奏者など';
+
+  @override
+  String get ndlArchivePublisher => '出版者';
+
+  @override
+  String get ndlArchivePublicationDate => '出版日';
+
+  @override
+  String get ndlArchiveProductNumber => '商品番号';
+
+  @override
+  String get ndlArchiveGenre => 'ジャンル';
+
+  @override
+  String get ndlArchiveHistoricalAccess => '当時の公開範囲';
+
+  @override
+  String get ndlArchiveHistoricalCopyright => '当時の著作権区分';
+
+  @override
+  String ndlArchiveOpenItem(String pid) {
+    return '国立国会図書館で資料 $pid を開く';
+  }
+
+  @override
+  String get ndlArchiveLinkError => '国立国会図書館へのリンクを開けませんでした。';
 }

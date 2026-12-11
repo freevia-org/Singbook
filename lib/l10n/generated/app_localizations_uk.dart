@@ -2127,4 +2127,135 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => 'Орієнтовний темп (BPM)';
+
+  @override
+  String get shareCreditsZipAction =>
+      'Поділитися піснею із зазначенням джерел (ZIP)';
+
+  @override
+  String get shareCreditsZipDisclosure =>
+      'ZIP містить повний файл ChordPro та збережені дані про джерела. Вони можуть містити приватні або підписані URL-адреси та інші збережені метадані. Зазначено лише виявлені джерела Open Source Orchestrator. Для інших джерел та окремих творів може знадобитися окремий дозвіл.';
+
+  @override
+  String get shareCreditsZipConfirm => 'Поділитися ZIP';
+
+  @override
+  String get shareCreditsZipUnavailable =>
+      'Не вдалося створити зазначення джерел: дані про них відсутні або суперечливі. Пісню не змінено.';
+
+  @override
+  String get shareCreditsZipScrollNotice =>
+      'Прокрутіть, щоб прочитати все повідомлення.';
+
+  @override
+  String get cdcatTrack => 'Трек видання в CDCat';
+
+  @override
+  String get cdcatScope => 'Тотожність звукозапису не перевірено';
+
+  @override
+  String get cdcatMetadataUnverified => 'Метадані треку видання не перевірено';
+
+  @override
+  String get cdcatLicense => 'Метадані: CC BY-SA 4.0 · учасники CDCat';
+
+  @override
+  String get cdcatArtist => 'Виконавець за джерелом';
+
+  @override
+  String get cdcatVocals => 'Вокал';
+
+  @override
+  String get cdcatComposer => 'Композитор';
+
+  @override
+  String get cdcatLyricist => 'Автор тексту';
+
+  @override
+  String get cdcatArranger => 'Аранжувальник';
+
+  @override
+  String get songInfoEvidenceOmitted =>
+      'Додаткові збережені відомості про джерела тут не показано.';
+
+  @override
+  String get ndlArchiveTitle => 'Архів звукозаписів NDL';
+
+  @override
+  String get ndlArchiveMetadataNotice =>
+      'Ця локальна копія містить бібліографічні метадані Національної парламентської бібліотеки Японії, що є суспільним надбанням. Історичні відомості про доступ і авторські права описують архівні записи й не надають чинних прав на доступ або повторне використання.';
+
+  @override
+  String get ndlArchiveTitleQuery => 'Назва звукозапису';
+
+  @override
+  String get ndlArchiveSearch => 'Пошук в архіві';
+
+  @override
+  String get ndlArchiveLoading => 'Пошук в архіві…';
+
+  @override
+  String get ndlArchiveLoadError =>
+      'Не вдалося виконати пошук у локальному архіві.';
+
+  @override
+  String get ndlArchiveRetry => 'Спробувати ще раз';
+
+  @override
+  String get ndlArchiveQueryTooLong =>
+      'Введіть назву завдовжки до 256 символів.';
+
+  @override
+  String get ndlArchiveNoMatches => 'Звукозаписів за запитом не знайдено.';
+
+  @override
+  String ndlArchiveResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Показано $count результату',
+      many: 'Показано $count результатів',
+      few: 'Показано $count результати',
+      one: 'Показано $count результат',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ndlArchiveSnapshot(String snapshotId) {
+    return 'Локальна копія архіву $snapshotId';
+  }
+
+  @override
+  String get ndlArchiveDocumentation => 'Відкрити документацію NDL';
+
+  @override
+  String get ndlArchiveContributors => 'Учасники';
+
+  @override
+  String get ndlArchivePublisher => 'Видавець';
+
+  @override
+  String get ndlArchivePublicationDate => 'Дата видання';
+
+  @override
+  String get ndlArchiveProductNumber => 'Каталожний номер';
+
+  @override
+  String get ndlArchiveGenre => 'Жанр';
+
+  @override
+  String get ndlArchiveHistoricalAccess => 'Історичні відомості про доступ';
+
+  @override
+  String get ndlArchiveHistoricalCopyright =>
+      'Історичні відомості про авторські права';
+
+  @override
+  String ndlArchiveOpenItem(String pid) {
+    return 'Відкрити запис $pid у NDL';
+  }
+
+  @override
+  String get ndlArchiveLinkError => 'Не вдалося відкрити посилання NDL.';
 }
