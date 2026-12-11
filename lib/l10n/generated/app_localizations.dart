@@ -3665,6 +3665,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Estimated tempo (BPM)'**
   String get sourceAnalysisEstimatedTempo;
+
+  /// No description provided for @shareCreditsZipAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Share chart with credits (ZIP)'**
+  String get shareCreditsZipAction;
+
+  /// No description provided for @shareCreditsZipDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'The ZIP contains the complete ChordPro file and its saved source evidence. It may include private or signed URLs and other saved metadata. Credits cover identified Open Source Orchestrator sources only. Other sources and individual works may require separate permission.'**
+  String get shareCreditsZipDisclosure;
+
+  /// No description provided for @shareCreditsZipConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Share ZIP'**
+  String get shareCreditsZipConfirm;
+
+  /// No description provided for @shareCreditsZipUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot create credits: source attribution is missing or inconsistent. The song was not changed.'**
+  String get shareCreditsZipUnavailable;
+
+  /// No description provided for @shareCreditsZipScrollNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Scroll to read the full notice.'**
+  String get shareCreditsZipScrollNotice;
 }
 
 class _AppLocalizationsDelegate

@@ -22,6 +22,7 @@ const songLibraryActions = <String>{
   'info',
   'add',
   'share',
+  'share_credits_zip',
   'share_pdf',
   'copy',
   'print',
@@ -62,6 +63,7 @@ List<PopupMenuEntry<String>> buildLibraryActionMenu(
         : isSetlist
         ? l10n.setlistShare
         : l10n.settingsShareSong,
+    'share_credits_zip': l10n.shareCreditsZipAction,
     'share_pdf': desktopExport
         ? '${l10n.actionExport} · PDF'
         : isSetlist
@@ -73,12 +75,18 @@ List<PopupMenuEntry<String>> buildLibraryActionMenu(
   };
   const groups = [
     ['edit', 'info', 'compare', 'timed-lyrics', 'add', 'duplicate', 'override'],
-    ['share', 'share_pdf', 'copy', 'print'],
+    ['share', 'share_credits_zip', 'share_pdf', 'copy', 'print'],
     ['delete'],
   ];
   final entries = <PopupMenuEntry<String>>[];
   for (final group in groups) {
-    final visible = group.where(actions.contains).toList();
+    final visible = group
+        .where(
+          (action) =>
+              actions.contains(action) &&
+              (action != 'share_credits_zip' || _creditsLocaleSupported(l10n)),
+        )
+        .toList();
     if (visible.isEmpty) continue;
     if (entries.isNotEmpty) entries.add(const PopupMenuDivider());
     for (final action in visible) {
@@ -114,6 +122,8 @@ Future<void> handleSongMenuAction(
       await showSongInfo(context, controller, id);
     case 'share':
       await controller.shareSong(id);
+    case 'share_credits_zip':
+      await confirmShareSongWithCredits(context, controller, id);
     case 'share_pdf':
       await controller.shareSongPdf(id);
     case 'copy':
@@ -171,6 +181,204 @@ Future<void> _confirmDeleteSetlist(
     cancelLabel: l10n.actionCancel,
   );
   if (yes == true) await controller.deleteSetlist(id);
+}
+
+bool _creditsLocaleSupported(AppLocalizations l10n) =>
+    const {'en', 'bg', 'uk'}.contains(l10n.localeName.split('_').first);
+
+/// Prepares a snapshot, then confirms disclosure before sharing that ZIP.
+Future<void> confirmShareSongWithCredits(
+  BuildContext context,
+  VerseUiController controller,
+  String id,
+) async {
+  final l10n = AppLocalizations.of(context);
+  if (!_creditsLocaleSupported(l10n)) return;
+  final disclosureLocale = Localizations.localeOf(context);
+  final token = await controller.prepareSongWithCredits(id);
+  if (token == null) return;
+  if (!context.mounted) {
+    controller.discardPreparedCredits(token);
+    return;
+  }
+  if (Localizations.localeOf(context) != disclosureLocale ||
+      !_creditsLocaleSupported(AppLocalizations.of(context))) {
+    controller.discardPreparedCredits(token);
+    return;
+  }
+  try {
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (_) => _CreditsConsentDialog(locale: disclosureLocale),
+    );
+    if (yes == true &&
+        context.mounted &&
+        Localizations.localeOf(context) == disclosureLocale &&
+        _creditsLocaleSupported(AppLocalizations.of(context))) {
+      await controller.sharePreparedCredits(token);
+    }
+  } finally {
+    controller.discardPreparedCredits(token);
+  }
+}
+
+class _CreditsConsentDialog extends StatefulWidget {
+  const _CreditsConsentDialog({required this.locale});
+  final Locale locale;
+  @override
+  State<_CreditsConsentDialog> createState() => _CreditsConsentDialogState();
+}
+
+class _CreditsConsentDialogState extends State<_CreditsConsentDialog> {
+  final _scroll = ScrollController();
+  bool _readAll = false;
+  bool _localeInvalidated = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _scroll.addListener(_checkEnd);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _checkEnd());
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_localeInvalidated &&
+        (Localizations.localeOf(context) != widget.locale ||
+            !_creditsLocaleSupported(AppLocalizations.of(context)))) {
+      _localeInvalidated = true;
+      final route = ModalRoute.of(context);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && route != null && route.isActive) {
+          Navigator.of(context).removeRoute(route);
+        }
+      });
+    }
+  }
+
+  void _checkEnd() {
+    if (!mounted ||
+        _readAll ||
+        !_scroll.hasClients ||
+        !_scroll.position.hasContentDimensions) {
+      return;
+    }
+    if (_scroll.position.extentAfter <= 1) setState(() => _readAll = true);
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final maxHeight = MediaQuery.sizeOf(context).height * .9;
+    return Dialog(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: 480, maxHeight: maxHeight),
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Flexible(
+                child: NotificationListener<ScrollMetricsNotification>(
+                  onNotification: (_) {
+                    WidgetsBinding.instance.addPostFrameCallback(
+                      (_) => _checkEnd(),
+                    );
+                    return false;
+                  },
+                  child: Semantics(
+                    container: true,
+                    onScrollUp: () {
+                      if (_scroll.hasClients) {
+                        final position = _scroll.position;
+                        _scroll.animateTo(
+                          (position.pixels + position.viewportDimension * .8)
+                              .clamp(0, position.maxScrollExtent),
+                          duration: const Duration(milliseconds: 150),
+                          curve: Curves.easeOut,
+                        );
+                      }
+                    },
+                    onScrollDown: () {
+                      if (_scroll.hasClients) {
+                        final position = _scroll.position;
+                        _scroll.animateTo(
+                          (position.pixels - position.viewportDimension * .8)
+                              .clamp(0, position.maxScrollExtent),
+                          duration: const Duration(milliseconds: 150),
+                          curve: Curves.easeOut,
+                        );
+                      }
+                    },
+                    child: Scrollbar(
+                      controller: _scroll,
+                      thumbVisibility: true,
+                      child: SingleChildScrollView(
+                        key: const ValueKey('credits-disclosure-scroll'),
+                        controller: _scroll,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l10n.shareCreditsZipAction,
+                              style: Theme.of(context).textTheme.titleLarge,
+                            ),
+                            const SizedBox(height: 12),
+                            Text(l10n.shareCreditsZipDisclosure),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              if (!_readAll) ...[
+                const SizedBox(height: 8),
+                Text(
+                  l10n.shareCreditsZipScrollNotice,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ],
+              const SizedBox(height: 12),
+              OverflowBar(
+                alignment: MainAxisAlignment.end,
+                spacing: 8,
+                children: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(context, false),
+                    child: Text(l10n.actionCancel),
+                  ),
+                  FilledButton(
+                    key: const ValueKey('credits-consent-confirm'),
+                    onPressed: _readAll && !_localeInvalidated
+                        ? () {
+                            if (Localizations.localeOf(context) ==
+                                    widget.locale &&
+                                _creditsLocaleSupported(
+                                  AppLocalizations.of(context),
+                                )) {
+                              Navigator.pop(context, true);
+                            }
+                          }
+                        : null,
+                    child: Text(l10n.shareCreditsZipConfirm),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 Future<void> confirmDeleteSong(

@@ -646,5 +646,10 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Estimated tempo (BPM)"
+  "sourceAnalysisEstimatedTempo": "Estimated tempo (BPM)",
+  "shareCreditsZipAction": "Share chart with credits (ZIP)",
+  "shareCreditsZipDisclosure": "The ZIP contains the complete ChordPro file and its saved source evidence. It may include private or signed URLs and other saved metadata. Credits cover identified Open Source Orchestrator sources only. Other sources and individual works may require separate permission.",
+  "shareCreditsZipConfirm": "Share ZIP",
+  "shareCreditsZipUnavailable": "Cannot create credits: source attribution is missing or inconsistent. The song was not changed.",
+  "shareCreditsZipScrollNotice": "Scroll to read the full notice."
 }

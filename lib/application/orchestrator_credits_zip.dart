@@ -101,7 +101,12 @@ Uint8List composeOrchestratorCreditsZip(SongDocument song) {
     if (!seen.add(candidate.identity)) {
       throw const FormatException('unverified_contributor');
     }
-    lines.add('Catalog artist: $artist\nSource: $url');
+    final comparison = source.body.trim().isEmpty
+        ? 'Stored source body unavailable; body changes cannot be assessed.'
+        : song.body == source.body
+        ? 'Exported chart body exactly matches the stored source body.'
+        : 'Exported chart body differs from the stored source body.';
+    lines.add('Catalog artist: $artist\nSource: $url\n$comparison');
   }
   final chart = utf8.encode(ChordProCodec().encode(song));
   final hash = sha256.convert(chart);
@@ -115,6 +120,7 @@ Uint8List composeOrchestratorCreditsZip(SongDocument song) {
       'Project license statement: CC BY-SA 4.0',
       'License: https://creativecommons.org/licenses/by-sa/4.0/',
       'Per-work rights are unverified; maker and third-party rights may differ.',
+      'Metadata may differ even when chart bodies match.',
       'Chart and chord placement are unverified; review draft status.',
       'Other sources, if any, are not covered by this notice.',
       '',

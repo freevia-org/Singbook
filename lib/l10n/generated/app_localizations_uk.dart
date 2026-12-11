@@ -2127,4 +2127,23 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get sourceAnalysisEstimatedTempo => 'Орієнтовний темп (BPM)';
+
+  @override
+  String get shareCreditsZipAction =>
+      'Поділитися піснею із зазначенням джерел (ZIP)';
+
+  @override
+  String get shareCreditsZipDisclosure =>
+      'ZIP містить повний файл ChordPro та збережені дані про джерела. Вони можуть містити приватні або підписані URL-адреси та інші збережені метадані. Зазначено лише виявлені джерела Open Source Orchestrator. Для інших джерел та окремих творів може знадобитися окремий дозвіл.';
+
+  @override
+  String get shareCreditsZipConfirm => 'Поділитися ZIP';
+
+  @override
+  String get shareCreditsZipUnavailable =>
+      'Не вдалося створити зазначення джерел: дані про них відсутні або суперечливі. Пісню не змінено.';
+
+  @override
+  String get shareCreditsZipScrollNotice =>
+      'Прокрутіть, щоб прочитати все повідомлення.';
 }

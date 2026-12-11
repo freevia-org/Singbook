@@ -362,5 +362,10 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Ориентировъчно темпо (BPM)"
+  "sourceAnalysisEstimatedTempo": "Ориентировъчно темпо (BPM)",
+  "shareCreditsZipAction": "Споделяне на песен с признание (ZIP)",
+  "shareCreditsZipDisclosure": "ZIP файлът съдържа пълния файл ChordPro и запазените данни за източниците. Те може да включват лични или подписани URL адреси и други запазени метаданни. Признанието обхваща само установените източници на Open Source Orchestrator. За други източници и отделни произведения може да е нужно отделно разрешение.",
+  "shareCreditsZipConfirm": "Споделяне на ZIP",
+  "shareCreditsZipUnavailable": "Признанието не може да бъде създадено: данните за източника липсват или са несъгласувани. Песента не е променена.",
+  "shareCreditsZipScrollNotice": "Превъртете, за да прочетете цялото съобщение."
 }

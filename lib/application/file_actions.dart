@@ -156,6 +156,19 @@ class VerseFileActions {
     origin,
   );
 
+  /// Shares exactly the precomposed archive approved by the caller.
+  Future<ShareResult> sharePreparedCreditsZip(
+    Uint8List bytes,
+    String title, {
+    Rect? origin,
+  }) => _share(
+    '${safeName(title)}-credits.zip',
+    Uint8List.fromList(bytes),
+    'application/zip',
+    title,
+    origin,
+  );
+
   Future<ShareResult> shareSetlist(
     SetlistDocument setlist,
     List<SongDocument> songs, {
