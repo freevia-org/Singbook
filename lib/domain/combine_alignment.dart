@@ -1049,12 +1049,17 @@ Map<int, List<ChordAnchor>> _exactContextChords(
 ) {
   if (chart.length > 200000 || target.length > 5000) return const {};
   final source = parseArrangement(chart);
+  // Each line can participate in several overlapping windows. Reuse its
+  // immutable word spans rather than tokenizing it for every window.
+  final wordsByText = <String, _Words>{};
+  _Words wordsFor(String text) =>
+      wordsByText.putIfAbsent(text, () => _lineWords(text));
   bool usable(ArrangementLine line) =>
       !line.directive &&
       sectionLabelForLine(line) == null &&
       line.text.length <= 2000 &&
       line.text.characters.length == line.text.length &&
-      _lineWords(line.text).isNotEmpty;
+      wordsFor(line.text).isNotEmpty;
   final groups =
       <
         String,
@@ -1072,7 +1077,7 @@ Map<int, List<ChordAnchor>> _exactContextChords(
     for (var end = start; end < source.length && end < start + 8; end++) {
       final line = source[end];
       if (!usable(line)) break;
-      final words = _lineWords(line.text);
+      final words = wordsFor(line.text);
       if (tokens.length + words.length > 80) break;
       budget -= words.length;
       if (budget < 0) return const {};
@@ -1125,7 +1130,7 @@ Map<int, List<ChordAnchor>> _exactContextChords(
     final locations = <({int line, int start, int end})>[];
     for (var end = start; end < target.length && end < start + 3; end++) {
       if (!usable(target[end])) break;
-      final words = _lineWords(target[end].text);
+      final words = wordsFor(target[end].text);
       if (tokens.length + words.length > 80) break;
       budget -= words.length;
       if (budget < 0) return const {};
