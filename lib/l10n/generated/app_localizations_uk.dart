@@ -2177,4 +2177,85 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get songInfoEvidenceOmitted =>
       'Додаткові збережені відомості про джерела тут не показано.';
+
+  @override
+  String get ndlArchiveTitle => 'Архів звукозаписів NDL';
+
+  @override
+  String get ndlArchiveMetadataNotice =>
+      'Ця локальна копія містить бібліографічні метадані Національної парламентської бібліотеки Японії, що є суспільним надбанням. Історичні відомості про доступ і авторські права описують архівні записи й не надають чинних прав на доступ або повторне використання.';
+
+  @override
+  String get ndlArchiveTitleQuery => 'Назва звукозапису';
+
+  @override
+  String get ndlArchiveSearch => 'Пошук в архіві';
+
+  @override
+  String get ndlArchiveLoading => 'Пошук в архіві…';
+
+  @override
+  String get ndlArchiveLoadError =>
+      'Не вдалося виконати пошук у локальному архіві.';
+
+  @override
+  String get ndlArchiveRetry => 'Спробувати ще раз';
+
+  @override
+  String get ndlArchiveQueryTooLong =>
+      'Введіть назву завдовжки до 256 символів.';
+
+  @override
+  String get ndlArchiveNoMatches => 'Звукозаписів за запитом не знайдено.';
+
+  @override
+  String ndlArchiveResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Показано $count результату',
+      many: 'Показано $count результатів',
+      few: 'Показано $count результати',
+      one: 'Показано $count результат',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ndlArchiveSnapshot(String snapshotId) {
+    return 'Локальна копія архіву $snapshotId';
+  }
+
+  @override
+  String get ndlArchiveDocumentation => 'Відкрити документацію NDL';
+
+  @override
+  String get ndlArchiveContributors => 'Учасники';
+
+  @override
+  String get ndlArchivePublisher => 'Видавець';
+
+  @override
+  String get ndlArchivePublicationDate => 'Дата видання';
+
+  @override
+  String get ndlArchiveProductNumber => 'Каталожний номер';
+
+  @override
+  String get ndlArchiveGenre => 'Жанр';
+
+  @override
+  String get ndlArchiveHistoricalAccess => 'Історичні відомості про доступ';
+
+  @override
+  String get ndlArchiveHistoricalCopyright =>
+      'Історичні відомості про авторські права';
+
+  @override
+  String ndlArchiveOpenItem(String pid) {
+    return 'Відкрити запис $pid у NDL';
+  }
+
+  @override
+  String get ndlArchiveLinkError => 'Не вдалося відкрити посилання NDL.';
 }

@@ -1,11 +1,15 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../../providers/extra/ndl_bundled_snapshot.dart';
 import '../app_version.dart';
 import '../library_actions.dart';
 import '../localized_labels.dart';
+import '../ndl_archive_browser_screen.dart';
+import '../ndl_archive_host.dart';
 import '../theme/verse_fonts.dart';
 import '../theme/verse_theme.dart';
 import '../verse_ui_state.dart';
@@ -231,6 +235,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 _SettingsSection.account,
                 Icons.account_circle_outlined,
               ),
+              if (!kIsWeb)
+                ListTile(
+                  key: const ValueKey('settings-menu-ndl-archive'),
+                  leading: const Icon(Icons.archive_outlined),
+                  title: Text(l10n.ndlArchiveTitle),
+                  trailing: _menuArrow(context),
+                  onTap: () => Navigator.of(context).push<void>(
+                    MaterialPageRoute(
+                      builder: (_) =>
+                          _NdlArchiveRoute(controller: widget.controller),
+                    ),
+                  ),
+                ),
               ListTile(
                 key: const ValueKey('settings-menu-support'),
                 leading: const Icon(Icons.support_agent_outlined),
@@ -271,6 +288,66 @@ class _SettingsScreenState extends State<SettingsScreen> {
   // This Material icon already mirrors automatically in RTL locales.
   Widget _menuArrow(BuildContext context) =>
       const Icon(Icons.chevron_right_rounded);
+}
+
+class _NdlArchiveRoute extends StatefulWidget {
+  const _NdlArchiveRoute({required this.controller});
+
+  final VerseUiController controller;
+
+  @override
+  State<_NdlArchiveRoute> createState() => _NdlArchiveRouteState();
+}
+
+class _NdlArchiveRouteState extends State<_NdlArchiveRoute>
+    with _FollowsShellNavigation {
+  @override
+  VerseUiController get _shellController => widget.controller;
+
+  Future<void> _openLink(Uri uri) async {
+    try {
+      if (await launchUrl(uri, mode: LaunchMode.externalApplication)) return;
+    } catch (_) {
+      // Some platforms throw when there is no available browser.
+    }
+    if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+    final l10n = AppLocalizations.of(context);
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.ndlArchiveLinkError)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return NdlArchiveHost(
+      manifest: NdlBundledSnapshot.manifest,
+      loadLocalBytes: NdlBundledSnapshot.load,
+      onOpenLink: _openLink,
+      labels: NdlArchiveBrowserLabels(
+        title: l10n.ndlArchiveTitle,
+        metadataNotice: l10n.ndlArchiveMetadataNotice,
+        titleQuery: l10n.ndlArchiveTitleQuery,
+        search: l10n.ndlArchiveSearch,
+        loading: l10n.ndlArchiveLoading,
+        loadError: l10n.ndlArchiveLoadError,
+        retry: l10n.ndlArchiveRetry,
+        queryTooLong: l10n.ndlArchiveQueryTooLong,
+        noMatches: l10n.ndlArchiveNoMatches,
+        resultCount: l10n.ndlArchiveResultCount,
+        snapshot: l10n.ndlArchiveSnapshot,
+        documentation: l10n.ndlArchiveDocumentation,
+        contributors: l10n.ndlArchiveContributors,
+        publisher: l10n.ndlArchivePublisher,
+        publicationDate: l10n.ndlArchivePublicationDate,
+        productNumber: l10n.ndlArchiveProductNumber,
+        genre: l10n.ndlArchiveGenre,
+        historicalAccess: l10n.ndlArchiveHistoricalAccess,
+        historicalCopyright: l10n.ndlArchiveHistoricalCopyright,
+        openArchiveItem: l10n.ndlArchiveOpenItem,
+      ),
+    );
+  }
 }
 
 /// About is a regular settings destination, not a modal dialog.

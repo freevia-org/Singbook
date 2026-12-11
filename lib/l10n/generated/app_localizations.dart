@@ -3755,6 +3755,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Additional saved source evidence is not shown here.'**
   String get songInfoEvidenceOmitted;
+
+  /// No description provided for @ndlArchiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'NDL recording archive'**
+  String get ndlArchiveTitle;
+
+  /// No description provided for @ndlArchiveMetadataNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This snapshot contains public-domain bibliographic metadata from the National Diet Library of Japan. Historical access and copyright statements describe the archived records and grant no current access or reuse rights.'**
+  String get ndlArchiveMetadataNotice;
+
+  /// No description provided for @ndlArchiveTitleQuery.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording title'**
+  String get ndlArchiveTitleQuery;
+
+  /// No description provided for @ndlArchiveSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search archive'**
+  String get ndlArchiveSearch;
+
+  /// No description provided for @ndlArchiveLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching archive'**
+  String get ndlArchiveLoading;
+
+  /// No description provided for @ndlArchiveLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not search the local archive.'**
+  String get ndlArchiveLoadError;
+
+  /// No description provided for @ndlArchiveRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get ndlArchiveRetry;
+
+  /// No description provided for @ndlArchiveQueryTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a title of 256 characters or fewer.'**
+  String get ndlArchiveQueryTooLong;
+
+  /// No description provided for @ndlArchiveNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching recordings.'**
+  String get ndlArchiveNoMatches;
+
+  /// No description provided for @ndlArchiveResultCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 result shown} other{{count} results shown}}'**
+  String ndlArchiveResultCount(int count);
+
+  /// No description provided for @ndlArchiveSnapshot.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive snapshot {snapshotId}'**
+  String ndlArchiveSnapshot(String snapshotId);
+
+  /// No description provided for @ndlArchiveDocumentation.
+  ///
+  /// In en, this message translates to:
+  /// **'Open NDL dataset documentation'**
+  String get ndlArchiveDocumentation;
+
+  /// No description provided for @ndlArchiveContributors.
+  ///
+  /// In en, this message translates to:
+  /// **'Contributors'**
+  String get ndlArchiveContributors;
+
+  /// No description provided for @ndlArchivePublisher.
+  ///
+  /// In en, this message translates to:
+  /// **'Publisher'**
+  String get ndlArchivePublisher;
+
+  /// No description provided for @ndlArchivePublicationDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Publication date'**
+  String get ndlArchivePublicationDate;
+
+  /// No description provided for @ndlArchiveProductNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Product number'**
+  String get ndlArchiveProductNumber;
+
+  /// No description provided for @ndlArchiveGenre.
+  ///
+  /// In en, this message translates to:
+  /// **'Genre'**
+  String get ndlArchiveGenre;
+
+  /// No description provided for @ndlArchiveHistoricalAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Historical access statement'**
+  String get ndlArchiveHistoricalAccess;
+
+  /// No description provided for @ndlArchiveHistoricalCopyright.
+  ///
+  /// In en, this message translates to:
+  /// **'Historical copyright statement'**
+  String get ndlArchiveHistoricalCopyright;
+
+  /// No description provided for @ndlArchiveOpenItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Open NDL record {pid}'**
+  String ndlArchiveOpenItem(String pid);
+
+  /// No description provided for @ndlArchiveLinkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the NDL link.'**
+  String get ndlArchiveLinkError;
 }
 
 class _AppLocalizationsDelegate

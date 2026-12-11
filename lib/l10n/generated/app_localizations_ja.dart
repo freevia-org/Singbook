@@ -2057,4 +2057,74 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get songInfoEvidenceOmitted =>
       'Additional saved source evidence is not shown here.';
+
+  @override
+  String get ndlArchiveTitle => '国立国会図書館の歴史的音源';
+
+  @override
+  String get ndlArchiveMetadataNotice =>
+      'このスナップショットは、国立国会図書館が公開したパブリックドメインの書誌メタデータを収録しています。公開範囲と著作権に関する表示は当時の記載であり、現在のアクセスや再利用を許諾するものではありません。';
+
+  @override
+  String get ndlArchiveTitleQuery => '音源のタイトル';
+
+  @override
+  String get ndlArchiveSearch => 'アーカイブを検索';
+
+  @override
+  String get ndlArchiveLoading => 'アーカイブを検索中';
+
+  @override
+  String get ndlArchiveLoadError => '端末内のアーカイブを検索できませんでした。';
+
+  @override
+  String get ndlArchiveRetry => '再試行';
+
+  @override
+  String get ndlArchiveQueryTooLong => 'タイトルは256文字以内で入力してください。';
+
+  @override
+  String get ndlArchiveNoMatches => '一致する音源が見つかりませんでした。';
+
+  @override
+  String ndlArchiveResultCount(int count) {
+    return '$count 件の検索結果を表示';
+  }
+
+  @override
+  String ndlArchiveSnapshot(String snapshotId) {
+    return 'アーカイブのスナップショット $snapshotId';
+  }
+
+  @override
+  String get ndlArchiveDocumentation => '国立国会図書館のデータセット解説を開く';
+
+  @override
+  String get ndlArchiveContributors => '著者・演奏者など';
+
+  @override
+  String get ndlArchivePublisher => '出版者';
+
+  @override
+  String get ndlArchivePublicationDate => '出版日';
+
+  @override
+  String get ndlArchiveProductNumber => '商品番号';
+
+  @override
+  String get ndlArchiveGenre => 'ジャンル';
+
+  @override
+  String get ndlArchiveHistoricalAccess => '当時の公開範囲';
+
+  @override
+  String get ndlArchiveHistoricalCopyright => '当時の著作権区分';
+
+  @override
+  String ndlArchiveOpenItem(String pid) {
+    return '国立国会図書館で資料 $pid を開く';
+  }
+
+  @override
+  String get ndlArchiveLinkError => '国立国会図書館へのリンクを開けませんでした。';
 }

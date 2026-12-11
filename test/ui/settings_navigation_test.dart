@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:singbook/l10n/generated/app_localizations.dart';
@@ -48,7 +49,8 @@ void main() {
     addTearDown(c.dispose);
     await pumpShell(tester, c);
     final l10n = l10nOf(tester);
-    expect(find.byType(ListTile), findsNWidgets(6));
+    expect(find.byType(ListTile), findsNWidgets(kIsWeb ? 6 : 7));
+    expect(menu('ndl-archive'), kIsWeb ? findsNothing : findsOneWidget);
     expect(menu('support'), findsOneWidget);
     // The startup Songs view is the one setting available on the menu page.
     expect(find.byType(DropdownButton<String>), findsOneWidget);
