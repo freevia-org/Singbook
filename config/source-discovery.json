@@ -958,6 +958,21 @@
       ],
       "endpoint": "https://api.openopus.org",
       "reason": "Publisher documents a free anonymous API requiring no registration and links its metadata to CC0; project code has a separate GPL license. This is a classical composer/work catalog, not a lyrics, album-art or recording source: publisher explicitly says recordings are not included and its style guide groups some arrangements/editions as works. Composer portraits and third-party media rights are not established and must be excluded until separately verified. On 2026-12-10 UTC four identified local direct-work GETs returned HTTP200 JSON without retries, split between initial work-field and separate composer-identity checks: work15076 was Fantasy in C major op.17 by Robert Schumann, composer ID129; work16406 was Symphony no.5 in C minor op.67 by Ludwig van Beethoven, composer ID145. Both reported API success true, genre and work IDs; status must be checked inside JSON since docs say errors can use HTTP200. No portraits, lyrics, audio, authentication, bulk download or source documents were retained. These are HTTP field and identity observations, not two native provider/search/persistence canaries, recording identity, independent musical accuracy or coverage/overlap proof. Numerical quota, error/retry behavior, optional attribution and cloud reachability remain unverified. Defer pending bounded work-level native search/resolve, explicit composer-role and edition semantics, exact IDs, provenance, source-level attribution, persistence/export and independent device/cloud qualification. Do not copy GPL code or infer performer, recording, lyrics, art or playback timing. No registration or source activation. Follow-up 2026-12-10 UTC: two additional bounded GETs tested the distinct documented omnisearch capability. Fantasy in C major and Symphony no.5 searches each returned200 and JSON success true, including respectively work15076/Robert Schumann and work16406/Ludwig van Beethoven on the first page. These are HTTP search observations, not proof that title/composer matches establish performer, recording or edition. Independent review found the generic UI labels artist and cross-provider discovery may classify composition metadata as a song match; keep this source unregistered until composition-specific display and bidirectional discovery boundaries are implemented and tested."
+    },
+    {
+      "id": "strumsheets",
+      "name": "Strum Sheets",
+      "firstSeen": "2026-12-10",
+      "lastChecked": "2026-12-10",
+      "status": "deferred",
+      "documentation": [
+        "https://strumsheets.com/",
+        "https://strumsheets.com/about",
+        "https://strumsheets.com/terms",
+        "https://data.labs.loc.gov/jukebox/"
+      ],
+      "endpoint": "https://strumsheets.com",
+      "reason": "Primary homepage and about page describe 104 song entries with attribution and at most the first verse; six entries have attribution only, and the publisher says words and attributions are not reverified. Song chord arrangements were removed in October 2026 after source review; separate chord diagrams are not song-specific chord charts. Terms describe personal non-commercial reference use, reading and printing, and prohibit scraping that degrades service; they do not establish permission for Singbook automation, storage, export or commercial use. Public API documentation and registration or credential requirements were not found and remain unknown. The recordings section attributes its metadata to the Library of Congress National Jukebox data package, which requires separate provenance, identity and rights qualification; its presence does not establish a new independent recording source. Older indexed pages describing arrangements conflict with current publisher pages and are not current capability evidence. No song or chart bodies, API calls, extraction canaries, accounts or credentials were requested. Defer pending documented access and reuse permissions, item-specific and jurisdictional rights, stable identities, attribution, compatible capability and two independent live extraction canaries. No source registered or activated."
     }
   ]
 }
