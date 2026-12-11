@@ -276,6 +276,7 @@ bool recordingCompatible(SongCandidate selected, SourceResult result) {
     'image',
     'arrangement',
     'historicalText',
+    'releaseTrack',
   };
   final scopes = [
     selected.metadata['identityScope'],
@@ -285,6 +286,12 @@ bool recordingCompatible(SongCandidate selected, SourceResult result) {
     result.metadata['identityScope'],
     result.extra['identityScope'],
   ];
+  // CDCat IDs identify release tracks, never independently verified
+  // recordings. Do not trust a missing or forged cached scope/recording ID.
+  if (selected.providerId == 'cdcat' ||
+      result.candidate.providerId == 'cdcat') {
+    return false;
+  }
   if (selected.providerId == 'wikisource' ||
       result.candidate.providerId == 'wikisource' ||
       scopes.any((scope) => scope == 'historicalText')) {

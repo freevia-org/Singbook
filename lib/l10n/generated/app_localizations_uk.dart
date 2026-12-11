@@ -2146,4 +2146,35 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get shareCreditsZipScrollNotice =>
       'Прокрутіть, щоб прочитати все повідомлення.';
+
+  @override
+  String get cdcatTrack => 'Трек видання в CDCat';
+
+  @override
+  String get cdcatScope => 'Тотожність звукозапису не перевірено';
+
+  @override
+  String get cdcatMetadataUnverified => 'Метадані треку видання не перевірено';
+
+  @override
+  String get cdcatLicense => 'Метадані: CC BY-SA 4.0 · учасники CDCat';
+
+  @override
+  String get cdcatArtist => 'Виконавець за джерелом';
+
+  @override
+  String get cdcatVocals => 'Вокал';
+
+  @override
+  String get cdcatComposer => 'Композитор';
+
+  @override
+  String get cdcatLyricist => 'Автор тексту';
+
+  @override
+  String get cdcatArranger => 'Аранжувальник';
+
+  @override
+  String get songInfoEvidenceOmitted =>
+      'Додаткові збережені відомості про джерела тут не показано.';
 }

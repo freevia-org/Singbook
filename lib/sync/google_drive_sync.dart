@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math' as math;
 import '../data/library_repository.dart';
+import '../domain/cdcat_release_track_metadata.dart';
 import '../domain/chordpro.dart';
 import '../domain/models.dart';
 import 'drive_store.dart';
@@ -26,6 +27,43 @@ const _skippable = {
   'local_file_too_large',
 };
 
+bool _sameJsonValue(Object? a, Object? b) {
+  if (identical(a, b)) return true;
+  if (a is Map && b is Map) {
+    return a.length == b.length &&
+        a.entries.every(
+          (entry) =>
+              b.containsKey(entry.key) &&
+              _sameJsonValue(entry.value, b[entry.key]),
+        );
+  }
+  if (a is List && b is List) {
+    if (a.length != b.length) return false;
+    for (var index = 0; index < a.length; index++) {
+      if (!_sameJsonValue(a[index], b[index])) return false;
+    }
+    return true;
+  }
+  return switch (a) {
+    String value => b is String && value == b,
+    bool value => b is bool && value == b,
+    int value => b is int && value == b,
+    double value =>
+      b is double && value == b && value.isNegative == b.isNegative,
+    _ => false,
+  };
+}
+
+bool _hasRepairedTiming(SongDocument song) {
+  bool wasRepaired(TimingTrack track) =>
+      track.status == TimingStatus.invalid &&
+      track.extra['parseError'] ==
+          'Timing cues are outside the supported bounds.';
+
+  return song.timingTracks.any(wasRepaired) ||
+      song.sources.any((source) => source.timingTracks.any(wasRepaired));
+}
+
 enum _Act { none, adopt, forget, pull, push, resolve, deleteLocal, deleteCloud }
 
 class _Item {
@@ -39,7 +77,7 @@ class _Item {
   /// The (newest) cloud file of this item, or null when there is none.
   DriveFile? cloud;
 
-  /// The cloud file exists but cannot be trusted (no valid hash property).
+  /// The cloud file exists but its recorded hash cannot be trusted.
   bool cloudInvalid = false;
   SyncBaseline? base;
 
@@ -806,7 +844,9 @@ class GoogleDriveSyncService {
   /// One pass over the whole library: list, decide per item, act.
   Future<void> _round(_Run run) async {
     _check(run);
-    final files = await _folderStatus(run);
+    final refreshErrors = <String, String>{};
+    final deferredItems = <String>{};
+    final files = await _folderStatus(run, refreshErrors, deferredItems);
     _check(run);
     final local = await _localSnapshot();
     final baselines = await repository.loadSyncBaselines(run.account);
@@ -821,13 +861,22 @@ class GoogleDriveSyncService {
     if (groups.length > maxItems) {
       throw const SyncException('remote_library_too_large');
     }
-    final keys = {...local.keys, ...groups.keys, ...baselines.keys};
+    final keys = {
+      ...local.keys,
+      ...groups.keys,
+      ...baselines.keys,
+      ...deferredItems,
+    };
     if (keys.length > maxItems) {
       throw const SyncException('library_too_large');
     }
 
     final items = <_Item>[];
     for (final key in keys) {
+      if (deferredItems.contains(key)) {
+        run.skipCodes.add('remote_changed');
+        continue;
+      }
       final split = key.indexOf(':');
       final it = _Item(key.substring(0, split), key.substring(split + 1))
         ..local = local[key]
@@ -843,7 +892,15 @@ class GoogleDriveSyncService {
           return byTime != 0 ? byTime : a.id.compareTo(b.id);
         });
         it.cloud = group.last;
-        it.duplicates = group.sublist(0, group.length - 1);
+        for (final duplicate in group.take(group.length - 1)) {
+          if (_hasUnrefreshedEdit(duplicate)) {
+            run.skipCodes.add(
+              refreshErrors[duplicate.id] ?? 'invalid_remote_data',
+            );
+          } else {
+            it.duplicates.add(duplicate);
+          }
+        }
         it.cloudInvalid = !_validCloud(it);
       }
       items.add(it);
@@ -855,7 +912,7 @@ class GoogleDriveSyncService {
     final deleteCloud = <_Item>[];
     for (final it in items) {
       if (it.cloudInvalid) {
-        run.skipCodes.add('invalid_remote_data');
+        run.skipCodes.add(refreshErrors[it.cloud!.id] ?? 'invalid_remote_data');
         continue;
       }
       switch (_decide(run, it)) {
@@ -911,7 +968,11 @@ class GoogleDriveSyncService {
 
   /// Checks the visible folder on every pass and refreshes app hashes when
   /// someone edits a Singbook-managed file in Drive.
-  Future<List<DriveFile>> _folderStatus(_Run run) async {
+  Future<List<DriveFile>> _folderStatus(
+    _Run run,
+    Map<String, String> refreshErrors,
+    Set<String> deferredItems,
+  ) async {
     final store = _store;
     if (store is! DriveAppDataStore || store.folderId == null) {
       return store.listFiles();
@@ -925,22 +986,33 @@ class GoogleDriveSyncService {
       if (remoteMd5 == null || file.properties['md5'] == remoteMd5) continue;
       final identity = _itemForFile(file);
       if (identity == null) continue;
+      // A refresh of a different file can relist the folder. Preserve this
+      // deferral by item identity even if the affected file disappears.
+      final itemKey = '${identity.kind}:${identity.id}';
       final String content;
       try {
         content = await store.readFile(file.id);
       } on SyncException catch (error) {
         // One unreadable externally edited file must not stop the library.
         // Network, authorization and quota failures still end the sync.
-        if (error.code == 'remote_file_missing') continue;
+        if (error.code == 'remote_file_missing') {
+          deferredItems.add(itemKey);
+          continue;
+        }
         if (!_skippable.contains(error.code)) rethrow;
-        run.skipCodes.add(error.code);
+        refreshErrors[file.id] = error.code;
         continue;
       }
+      final String normalized;
       try {
-        final String normalized;
         if (identity.kind == 'song') {
-          normalized = _codec.encode(
-            _codec.decode(content).copyWith(id: identity.id),
+          final song = _codec.decode(content);
+          if (song.extensionError != null || _hasRepairedTiming(song)) {
+            throw const SyncException('invalid_remote_data');
+          }
+          normalized = _codec.encodeForSync(
+            song.copyWith(id: identity.id),
+            maxBytes: maxSyncFileBytes - 8192,
           );
         } else {
           final setlist = SetlistDocument.fromJson(
@@ -948,22 +1020,26 @@ class GoogleDriveSyncService {
           );
           normalized = jsonEncode(setlist.copyWith(id: identity.id).toJson());
         }
-        final latest = await store.getFile(file.id);
-        if (latest == null ||
-            latest.version != file.version ||
-            latest.md5Checksum != remoteMd5) {
-          continue;
-        }
-        await store.updateFile(file.id, normalized, {
+      } on Object {
+        refreshErrors[file.id] = 'invalid_remote_data';
+        continue;
+      }
+      try {
+        _check(run);
+        await store.updateCheckedFile(file, normalized, {
           'kind': identity.kind,
           'id': identity.id,
           'hash': syncHash(normalized),
-        });
+        }, checkRun: () => _check(run));
         refreshed = true;
-      } on _Stale {
-        continue;
-      } on Object {
-        run.skipCodes.add('invalid_remote_data');
+      } on SyncException catch (error) {
+        if (error.code == 'remote_file_missing' ||
+            error.code == 'remote_changed') {
+          deferredItems.add(itemKey);
+        } else {
+          if (!_skippable.contains(error.code)) rethrow;
+          refreshErrors[file.id] = error.code;
+        }
       }
     }
     if (refreshed) files = await store.listFiles();
@@ -1023,9 +1099,19 @@ class GoogleDriveSyncService {
 
   bool _validCloud(_Item it) {
     final file = it.cloud!;
-    if (!isSyncHash(file.hash)) return false;
+    if (!isSyncHash(file.hash) || _hasUnrefreshedEdit(file)) return false;
     final kind = file.properties['kind'];
     return kind == null || kind == it.kind;
+  }
+
+  bool _hasUnrefreshedEdit(DriveFile file) {
+    // An external edit changes Drive's checksum but leaves app properties intact.
+    final store = _store;
+    final checksum = file.md5Checksum;
+    return store is DriveAppDataStore &&
+        store.folderId != null &&
+        checksum != null &&
+        file.properties['md5'] != checksum;
   }
 
   _Act _decide(_Run run, _Item it) {
@@ -1390,7 +1476,10 @@ class GoogleDriveSyncService {
           ? _codec.encode(document)
           : jsonEncode((document as SetlistDocument).toJson()),
     );
-    if (normalized == it.local) {
+    final normalizedMatches = normalized == it.local;
+    final repairedTiming =
+        document is SongDocument && _hasRepairedTiming(document);
+    if (normalizedMatches && !repairedTiming) {
       // Same content, only spelled differently: nothing to merge.
       run.put(
         SyncBaseline(
@@ -1403,15 +1492,15 @@ class GoogleDriveSyncService {
       return;
     }
     final local = await _readLocal(it.kind, it.id);
+    _check(run);
     if (local == null || local.hash != it.local) {
       run.pending++; // edited again while we were looking
       return;
     }
-    if (syncHash(local.content) == cloud.hash) {
+    void rememberEquivalent() {
       // The local hash of a song with linked evidence is not the hash of its
-      // sync file, so equal content is only visible here. The file this
-      // device would upload is byte-identical to the cloud one: agree on it
-      // instead of keeping a conflict copy of the same song.
+      // sync file. Record the two snapshots compared, so an edit after the
+      // local read stays visible as changed against this baseline.
       run.put(
         SyncBaseline(
           kind: it.kind,
@@ -1420,26 +1509,49 @@ class GoogleDriveSyncService {
           localHash: local.hash,
         ),
       );
+    }
+
+    if (syncHash(local.content) == cloud.hash) {
+      rememberEquivalent();
       return;
     }
-    final copyId = conflictDocumentId(it.id, local.hash);
-    final Object copy;
+    if (normalizedMatches && repairedTiming) {
+      // The normalized hash matches only after the codec dropped timing cues.
+      // Exact wire equality was checked above, so keep both versions.
+      throw const SyncException('invalid_remote_data');
+    }
+    final Object localDocument;
     try {
-      copy = it.kind == 'song'
-          ? _songCopy(
-              _codec.decode(local.content),
-              copyId,
-              cloud.hash!,
-              'concurrent_edit',
-            )
-          : _setlistCopy(
-              SetlistDocument.fromJson(jsonMap(jsonDecode(local.content))),
-              copyId,
-            );
+      localDocument = it.kind == 'song'
+          ? _codec.decode(local.content)
+          : SetlistDocument.fromJson(jsonMap(jsonDecode(local.content)));
     } on FormatException {
       // A damaged local document is a local problem, not remote data.
       throw const SyncException('invalid_local_data');
     }
+    if (document is SongDocument &&
+        localDocument is SongDocument &&
+        document.extensionError == null &&
+        localDocument.extensionError == null &&
+        CdcatReleaseTrackMetadata.tryParse(
+              document.extra[CdcatReleaseTrackMetadata.extraKey],
+            ) !=
+            null &&
+        _sameJsonValue(document.toJson(), localDocument.toJson())) {
+      // ChordPro expands supported representations of the CDCat envelope.
+      // Compare the entire song, including linked sources and their evidence.
+      // Repairing invalid timing can make different raw cue lists look equal.
+      // Keep both originals while the ambiguous item needs attention.
+      if (repairedTiming) {
+        throw const SyncException('invalid_remote_data');
+      }
+      rememberEquivalent();
+      return;
+    }
+    final copyId = conflictDocumentId(it.id, local.hash);
+    final copy = localDocument is SongDocument
+        ? _songCopy(localDocument, copyId, cloud.hash!, 'concurrent_edit')
+        : _setlistCopy(localDocument as SetlistDocument, copyId);
     final result = await _apply(
       run,
       it,
@@ -1552,7 +1664,27 @@ class GoogleDriveSyncService {
           continue;
         }
       }
-      await _store.deleteFile(extra.id);
+      final store = _store;
+      if (store is DriveAppDataStore && store.folderId != null) {
+        _check(run);
+        try {
+          await store.deleteCheckedFile(extra, checkRun: () => _check(run));
+        } on SyncException catch (error) {
+          if (error.code != 'remote_changed') rethrow;
+          run.skipCodes.add('remote_changed');
+        }
+      } else {
+        final latest = await store.getFile(extra.id);
+        if (latest == null) continue;
+        if (latest.version != extra.version ||
+            latest.hash != extra.hash ||
+            latest.md5Checksum != extra.md5Checksum) {
+          run.skipCodes.add('remote_changed');
+          continue;
+        }
+        _check(run);
+        await store.deleteFile(extra.id);
+      }
     }
     it.duplicates = [];
   }

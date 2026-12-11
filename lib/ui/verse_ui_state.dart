@@ -259,9 +259,15 @@ class SongInfoSourceData {
     this.attribution = '',
     this.matchReason,
     this.url,
+    this.cdcatTrackId,
+    this.isCdcat = false,
+    this.cdcatMetadataUnverified = false,
+    this.cdcatCredits = const [],
   });
   final String providerName, attribution;
-  final String? matchReason, url;
+  final String? matchReason, url, cdcatTrackId;
+  final bool isCdcat, cdcatMetadataUnverified;
+  final List<({String role, String name})> cdcatCredits;
 }
 
 /// Read-only song details for the information sheet.
@@ -272,8 +278,10 @@ class SongInfoData {
     required this.artist,
     this.fields = const {},
     this.sources = const [],
+    this.linkedEvidenceOmitted = false,
   });
   final String title, artist;
+  final bool linkedEvidenceOmitted;
 
   /// Raw metadata keyed by `SongDocument.metadata` names, with `key` already
   /// resolved for the active setlist entry.
@@ -893,6 +901,10 @@ abstract class VerseUiController extends ChangeNotifier {
 
   Future<void> syncNow() async {}
   SongInfoData? songInfo(String id) => null;
+
+  /// Loads full persisted evidence where supported; legacy controllers retain
+  /// their existing synchronous projection.
+  Future<SongInfoData?> loadSongInfo(String id) async => songInfo(id);
 
   /// Records whether the open editor has unsaved changes.
   void setEditorDirty(bool dirty) {}

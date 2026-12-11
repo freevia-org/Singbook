@@ -166,7 +166,7 @@ void main() {
   );
 
   test(
-    'contextual title lookup does not speculate on a missing title',
+    'contextual title lookup does not issue incomplete identity searches',
     () async {
       final seen = <Uri>[];
       final fixture = ProviderTransport(
@@ -197,7 +197,7 @@ void main() {
           ),
           isEmpty,
         );
-        expect(seen, hasLength(1));
+        expect(seen, isEmpty);
       } finally {
         await fixture.close();
       }

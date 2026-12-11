@@ -2111,4 +2111,36 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get shareCreditsZipScrollNotice =>
       'Превъртете, за да прочетете цялото съобщение.';
+
+  @override
+  String get cdcatTrack => 'Издание на запис в CDCat';
+
+  @override
+  String get cdcatScope => 'Самоличността на звукозаписа не е проверена';
+
+  @override
+  String get cdcatMetadataUnverified =>
+      'Метаданните за записа в изданието не са проверени';
+
+  @override
+  String get cdcatLicense => 'Метаданни: CC BY-SA 4.0 · сътрудници на CDCat';
+
+  @override
+  String get cdcatArtist => 'Изпълнител според източника';
+
+  @override
+  String get cdcatVocals => 'Вокали';
+
+  @override
+  String get cdcatComposer => 'Композитор';
+
+  @override
+  String get cdcatLyricist => 'Автор на текста';
+
+  @override
+  String get cdcatArranger => 'Аранжор';
+
+  @override
+  String get songInfoEvidenceOmitted =>
+      'Допълнителните запазени данни за източниците не се показват тук.';
 }
