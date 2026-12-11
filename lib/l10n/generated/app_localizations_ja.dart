@@ -2011,52 +2011,51 @@ class AppLocalizationsJa extends AppLocalizations {
   String get sourceAnalysisEstimatedTempo => '推定テンポ (BPM)';
 
   @override
-  String get shareCreditsZipAction => 'Share chart with credits (ZIP)';
+  String get shareCreditsZipAction => 'クレジット付きでコード譜を共有（ZIP）';
 
   @override
   String get shareCreditsZipDisclosure =>
-      'The ZIP contains the complete ChordPro file and its saved source evidence. It may include private or signed URLs and other saved metadata. Credits cover identified Open Source Orchestrator sources only. Other sources and individual works may require separate permission.';
+      'ZIP には完全な ChordPro ファイルと保存済みの出典情報が含まれます。非公開または署名付きの URL やその他の保存済みメタデータが含まれる場合があります。クレジットの対象は、識別された Open Source Orchestrator の出典のみです。その他の出典や個々の作品には別途許諾が必要な場合があります。';
 
   @override
-  String get shareCreditsZipConfirm => 'Share ZIP';
+  String get shareCreditsZipConfirm => 'ZIP を共有';
 
   @override
   String get shareCreditsZipUnavailable =>
-      'Cannot create credits: source attribution is missing or inconsistent. The song was not changed.';
+      'クレジットを作成できません。出典の表示がないか、内容が一致しません。曲は変更されていません。';
 
   @override
-  String get shareCreditsZipScrollNotice => 'Scroll to read the full notice.';
+  String get shareCreditsZipScrollNotice => 'スクロールして注意事項をすべてお読みください。';
 
   @override
-  String get cdcatTrack => 'CDCat release track';
+  String get cdcatTrack => 'CDCat のリリーストラック';
 
   @override
-  String get cdcatScope => 'Recording identity is not verified';
+  String get cdcatScope => '録音の同一性は確認されていません';
 
   @override
-  String get cdcatMetadataUnverified => 'Release-track metadata is unverified';
+  String get cdcatMetadataUnverified => 'リリーストラックのメタデータは未確認です';
 
   @override
-  String get cdcatLicense => 'Metadata: CC BY-SA 4.0 · CDCat contributors';
+  String get cdcatLicense => 'メタデータ：CC BY-SA 4.0 · CDCat 貢献者';
 
   @override
-  String get cdcatArtist => 'Artist credit';
+  String get cdcatArtist => 'アーティスト表記';
 
   @override
-  String get cdcatVocals => 'Vocals';
+  String get cdcatVocals => 'ボーカル';
 
   @override
-  String get cdcatComposer => 'Composer';
+  String get cdcatComposer => '作曲';
 
   @override
-  String get cdcatLyricist => 'Lyricist';
+  String get cdcatLyricist => '作詞';
 
   @override
-  String get cdcatArranger => 'Arranger';
+  String get cdcatArranger => '編曲';
 
   @override
-  String get songInfoEvidenceOmitted =>
-      'Additional saved source evidence is not shown here.';
+  String get songInfoEvidenceOmitted => 'その他の保存済み出典情報はここには表示されません。';
 
   @override
   String get ndlArchiveTitle => '国立国会図書館の歴史的音源';

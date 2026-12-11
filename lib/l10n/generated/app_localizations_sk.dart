@@ -2110,127 +2110,133 @@ class AppLocalizationsSk extends AppLocalizations {
   String get sourceAnalysisEstimatedTempo => 'Odhadované tempo (BPM)';
 
   @override
-  String get shareCreditsZipAction => 'Share chart with credits (ZIP)';
+  String get shareCreditsZipAction => 'Zdieľať akordy s uvedením autorov (ZIP)';
 
   @override
   String get shareCreditsZipDisclosure =>
-      'The ZIP contains the complete ChordPro file and its saved source evidence. It may include private or signed URLs and other saved metadata. Credits cover identified Open Source Orchestrator sources only. Other sources and individual works may require separate permission.';
+      'ZIP obsahuje celý súbor ChordPro a uložené doklady o zdrojoch. Môže obsahovať súkromné alebo podpísané adresy URL a ďalšie uložené metadáta. Uvedenie autorov pokrýva len rozpoznané zdroje Open Source Orchestrator. Iné zdroje a jednotlivé diela môžu vyžadovať samostatné povolenie.';
 
   @override
-  String get shareCreditsZipConfirm => 'Share ZIP';
+  String get shareCreditsZipConfirm => 'Zdieľať ZIP';
 
   @override
   String get shareCreditsZipUnavailable =>
-      'Cannot create credits: source attribution is missing or inconsistent. The song was not changed.';
+      'Uvedenie autorov nemožno vytvoriť: priradenie zdroja chýba alebo je nekonzistentné. Skladba nebola zmenená.';
 
   @override
-  String get shareCreditsZipScrollNotice => 'Scroll to read the full notice.';
+  String get shareCreditsZipScrollNotice =>
+      'Posunutím si prečítajte celé upozornenie.';
 
   @override
-  String get cdcatTrack => 'CDCat release track';
+  String get cdcatTrack => 'Skladba vydania CDCat';
 
   @override
-  String get cdcatScope => 'Recording identity is not verified';
+  String get cdcatScope => 'Identita nahrávky nie je overená';
 
   @override
-  String get cdcatMetadataUnverified => 'Release-track metadata is unverified';
+  String get cdcatMetadataUnverified =>
+      'Metadáta skladby vydania nie sú overené';
 
   @override
-  String get cdcatLicense => 'Metadata: CC BY-SA 4.0 · CDCat contributors';
+  String get cdcatLicense => 'Metadáta: CC BY-SA 4.0 · prispievatelia CDCat';
 
   @override
-  String get cdcatArtist => 'Artist credit';
+  String get cdcatArtist => 'Uvedenie interpreta';
 
   @override
-  String get cdcatVocals => 'Vocals';
+  String get cdcatVocals => 'Spev';
 
   @override
-  String get cdcatComposer => 'Composer';
+  String get cdcatComposer => 'Skladateľ';
 
   @override
-  String get cdcatLyricist => 'Lyricist';
+  String get cdcatLyricist => 'Textár';
 
   @override
-  String get cdcatArranger => 'Arranger';
+  String get cdcatArranger => 'Aranžér';
 
   @override
   String get songInfoEvidenceOmitted =>
-      'Additional saved source evidence is not shown here.';
+      'Ďalšie uložené doklady o zdrojoch sa tu nezobrazujú.';
 
   @override
-  String get ndlArchiveTitle => 'NDL recording archive';
+  String get ndlArchiveTitle => 'Archív nahrávok NDL';
 
   @override
   String get ndlArchiveMetadataNotice =>
-      'This snapshot contains public-domain bibliographic metadata from the National Diet Library of Japan. Historical access and copyright statements describe the archived records and grant no current access or reuse rights.';
+      'Táto snímka obsahuje voľné bibliografické metadáta Národnej knižnice japonského parlamentu. Historické vyhlásenia o prístupe a autorských právach opisujú archivované záznamy a neudeľujú žiadne súčasné práva na prístup ani opätovné použitie.';
 
   @override
-  String get ndlArchiveTitleQuery => 'Recording title';
+  String get ndlArchiveTitleQuery => 'Názov nahrávky';
 
   @override
-  String get ndlArchiveSearch => 'Search archive';
+  String get ndlArchiveSearch => 'Hľadať v archíve';
 
   @override
-  String get ndlArchiveLoading => 'Searching archive';
+  String get ndlArchiveLoading => 'Hľadá sa v archíve';
 
   @override
-  String get ndlArchiveLoadError => 'Could not search the local archive.';
+  String get ndlArchiveLoadError => 'V miestnom archíve sa nedá hľadať.';
 
   @override
-  String get ndlArchiveRetry => 'Retry';
+  String get ndlArchiveRetry => 'Skúsiť znova';
 
   @override
   String get ndlArchiveQueryTooLong =>
-      'Enter a title of 256 characters or fewer.';
+      'Zadajte názov s dĺžkou najviac 256 znakov.';
 
   @override
-  String get ndlArchiveNoMatches => 'No matching recordings.';
+  String get ndlArchiveNoMatches => 'Žiadne zodpovedajúce nahrávky.';
 
   @override
   String ndlArchiveResultCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count results shown',
-      one: '1 result shown',
+      other: 'Zobrazených $count výsledkov',
+      many: 'Zobrazeného $count výsledku',
+      few: 'Zobrazené $count výsledky',
+      one: 'Zobrazený 1 výsledok',
     );
     return '$_temp0';
   }
 
   @override
   String ndlArchiveSnapshot(String snapshotId) {
-    return 'Archive snapshot $snapshotId';
+    return 'Snímka archívu $snapshotId';
   }
 
   @override
-  String get ndlArchiveDocumentation => 'Open NDL dataset documentation';
+  String get ndlArchiveDocumentation =>
+      'Otvoriť dokumentáciu množiny údajov NDL';
 
   @override
-  String get ndlArchiveContributors => 'Contributors';
+  String get ndlArchiveContributors => 'Prispievatelia';
 
   @override
-  String get ndlArchivePublisher => 'Publisher';
+  String get ndlArchivePublisher => 'Vydavateľ';
 
   @override
-  String get ndlArchivePublicationDate => 'Publication date';
+  String get ndlArchivePublicationDate => 'Dátum vydania';
 
   @override
-  String get ndlArchiveProductNumber => 'Product number';
+  String get ndlArchiveProductNumber => 'Číslo produktu';
 
   @override
-  String get ndlArchiveGenre => 'Genre';
+  String get ndlArchiveGenre => 'Žáner';
 
   @override
-  String get ndlArchiveHistoricalAccess => 'Historical access statement';
+  String get ndlArchiveHistoricalAccess => 'Historické vyhlásenie o prístupe';
 
   @override
-  String get ndlArchiveHistoricalCopyright => 'Historical copyright statement';
+  String get ndlArchiveHistoricalCopyright =>
+      'Historické vyhlásenie o autorských právach';
 
   @override
   String ndlArchiveOpenItem(String pid) {
-    return 'Open NDL record $pid';
+    return 'Otvoriť záznam NDL $pid';
   }
 
   @override
-  String get ndlArchiveLinkError => 'Could not open the NDL link.';
+  String get ndlArchiveLinkError => 'Odkaz NDL sa nedá otvoriť.';
 }

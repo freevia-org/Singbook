@@ -908,5 +908,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Becsült tempó (BPM)"
+  "sourceAnalysisEstimatedTempo": "Becsült tempó (BPM)",
+  "shareCreditsZipAction": "Akkordlap megosztása szerzői adatokkal (ZIP)",
+  "shareCreditsZipDisclosure": "A ZIP a teljes ChordPro-fájlt és a mentett forrásigazolásokat tartalmazza. Tartalmazhat privát vagy aláírt URL-eket és egyéb mentett metaadatokat. A szerzői adatok csak az azonosított Open Source Orchestrator-forrásokra vonatkoznak. Más források és egyes művek külön engedélyt igényelhetnek.",
+  "shareCreditsZipConfirm": "ZIP megosztása",
+  "shareCreditsZipUnavailable": "A szerzői adatok nem hozhatók létre: a forrásmegjelölés hiányzik vagy ellentmondásos. A dal nem változott.",
+  "shareCreditsZipScrollNotice": "Görgessen a teljes tájékoztató elolvasásához.",
+  "cdcatTrack": "CDCat-kiadvány száma",
+  "cdcatScope": "A felvétel azonossága nincs ellenőrizve",
+  "cdcatMetadataUnverified": "A kiadványszám metaadatai nincsenek ellenőrizve",
+  "cdcatLicense": "Metaadatok: CC BY-SA 4.0 · CDCat közreműködői",
+  "cdcatArtist": "Előadói adat",
+  "cdcatVocals": "Ének",
+  "cdcatComposer": "Zeneszerző",
+  "cdcatLyricist": "Szövegíró",
+  "cdcatArranger": "Hangszerelő",
+  "songInfoEvidenceOmitted": "A további mentett forrásigazolások itt nem jelennek meg.",
+  "ndlArchiveTitle": "NDL hangfelvétel-archívum",
+  "ndlArchiveMetadataNotice": "Ez a pillanatkép a Japán Nemzeti Parlamenti Könyvtár közkincsnek minősülő bibliográfiai metaadatait tartalmazza. A hozzáférésre és szerzői jogra vonatkozó történeti nyilatkozatok az archivált rekordokat írják le, és nem adnak jelenlegi hozzáférési vagy újrafelhasználási jogot.",
+  "ndlArchiveTitleQuery": "Felvétel címe",
+  "ndlArchiveSearch": "Keresés az archívumban",
+  "ndlArchiveLoading": "Keresés az archívumban folyamatban",
+  "ndlArchiveLoadError": "A helyi archívumban nem sikerült keresni.",
+  "ndlArchiveRetry": "Újra",
+  "ndlArchiveQueryTooLong": "Legfeljebb 256 karakteres címet adjon meg.",
+  "ndlArchiveNoMatches": "Nincs egyező felvétel.",
+  "ndlArchiveResultCount": "{count, plural, one{1 találat látható} other{{count} találat látható}}",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ndlArchiveSnapshot": "Archívum-pillanatkép: {snapshotId}",
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveDocumentation": "Az NDL-adatkészlet dokumentációjának megnyitása",
+  "ndlArchiveContributors": "Közreműködők",
+  "ndlArchivePublisher": "Kiadó",
+  "ndlArchivePublicationDate": "Megjelenés dátuma",
+  "ndlArchiveProductNumber": "Termékszám",
+  "ndlArchiveGenre": "Műfaj",
+  "ndlArchiveHistoricalAccess": "Történeti hozzáférési nyilatkozat",
+  "ndlArchiveHistoricalCopyright": "Történeti szerzői jogi nyilatkozat",
+  "ndlArchiveOpenItem": "NDL-rekord megnyitása: {pid}",
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveLinkError": "Nem sikerült megnyitni az NDL-hivatkozást."
 }

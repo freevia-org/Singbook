@@ -908,5 +908,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Procijenjeni tempo (BPM)"
+  "sourceAnalysisEstimatedTempo": "Procijenjeni tempo (BPM)",
+  "shareCreditsZipAction": "Podijeli akorde s navođenjem autora (ZIP)",
+  "shareCreditsZipDisclosure": "ZIP sadrži cijelu ChordPro datoteku i spremljene dokaze o izvorima. Može sadržavati privatne ili potpisane URL-ove i druge spremljene metapodatke. Navođenje autora obuhvaća samo prepoznate izvore Open Source Orchestrator. Drugi izvori i pojedina djela mogu zahtijevati zasebno dopuštenje.",
+  "shareCreditsZipConfirm": "Podijeli ZIP",
+  "shareCreditsZipUnavailable": "Navođenje autora nije moguće stvoriti: pripisivanje izvora nedostaje ili nije dosljedno. Pjesma nije promijenjena.",
+  "shareCreditsZipScrollNotice": "Pomaknite se da biste pročitali cijelu obavijest.",
+  "cdcatTrack": "Pjesma izdanja CDCat",
+  "cdcatScope": "Identitet snimke nije provjeren",
+  "cdcatMetadataUnverified": "Metapodaci pjesme izdanja nisu provjereni",
+  "cdcatLicense": "Metapodaci: CC BY-SA 4.0 · suradnici CDCat",
+  "cdcatArtist": "Navođenje izvođača",
+  "cdcatVocals": "Vokal",
+  "cdcatComposer": "Skladatelj",
+  "cdcatLyricist": "Tekstopisac",
+  "cdcatArranger": "Aranžer",
+  "songInfoEvidenceOmitted": "Ostali spremljeni dokazi o izvorima ovdje se ne prikazuju.",
+  "ndlArchiveTitle": "Arhiv snimki NDL",
+  "ndlArchiveMetadataNotice": "Ova snimka stanja sadrži bibliografske metapodatke u javnom vlasništvu Nacionalne knjižnice japanskog parlamenta. Povijesne izjave o pristupu i autorskim pravima opisuju arhivirane zapise i ne daju nikakva trenutačna prava pristupa ili ponovne upotrebe.",
+  "ndlArchiveTitleQuery": "Naslov snimke",
+  "ndlArchiveSearch": "Pretraži arhiv",
+  "ndlArchiveLoading": "Pretraživanje arhiva",
+  "ndlArchiveLoadError": "Lokalni arhiv nije moguće pretražiti.",
+  "ndlArchiveRetry": "Pokušaj ponovno",
+  "ndlArchiveQueryTooLong": "Unesite naslov od najviše 256 znakova.",
+  "ndlArchiveNoMatches": "Nema odgovarajućih snimki.",
+  "ndlArchiveResultCount": "{count, plural, one{Prikazan je {count} rezultat} few{Prikazana su {count} rezultata} other{Prikazano je {count} rezultata}}",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ndlArchiveSnapshot": "Snimka stanja arhiva {snapshotId}",
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveDocumentation": "Otvori dokumentaciju skupa podataka NDL",
+  "ndlArchiveContributors": "Suradnici",
+  "ndlArchivePublisher": "Izdavač",
+  "ndlArchivePublicationDate": "Datum izdanja",
+  "ndlArchiveProductNumber": "Broj proizvoda",
+  "ndlArchiveGenre": "Žanr",
+  "ndlArchiveHistoricalAccess": "Povijesna izjava o pristupu",
+  "ndlArchiveHistoricalCopyright": "Povijesna izjava o autorskim pravima",
+  "ndlArchiveOpenItem": "Otvori zapis NDL {pid}",
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveLinkError": "Poveznicu NDL nije moguće otvoriti."
 }

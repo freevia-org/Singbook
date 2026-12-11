@@ -2124,127 +2124,135 @@ class AppLocalizationsLt extends AppLocalizations {
   String get sourceAnalysisEstimatedTempo => 'Numatomas tempas (BPM)';
 
   @override
-  String get shareCreditsZipAction => 'Share chart with credits (ZIP)';
+  String get shareCreditsZipAction =>
+      'Bendrinti akordų lapą su autorių nuorodomis (ZIP)';
 
   @override
   String get shareCreditsZipDisclosure =>
-      'The ZIP contains the complete ChordPro file and its saved source evidence. It may include private or signed URLs and other saved metadata. Credits cover identified Open Source Orchestrator sources only. Other sources and individual works may require separate permission.';
+      'ZIP faile yra visas ChordPro failas ir išsaugoti šaltinių įrodymai. Jame gali būti privačių ar pasirašytų URL ir kitų išsaugotų metaduomenų. Autorių nuorodos apima tik nustatytus Open Source Orchestrator šaltinius. Kitiems šaltiniams ir atskiriems kūriniams gali reikėti atskiro leidimo.';
 
   @override
-  String get shareCreditsZipConfirm => 'Share ZIP';
+  String get shareCreditsZipConfirm => 'Bendrinti ZIP';
 
   @override
   String get shareCreditsZipUnavailable =>
-      'Cannot create credits: source attribution is missing or inconsistent. The song was not changed.';
+      'Nepavyko sukurti autorių nuorodų: šaltinio priskyrimo nėra arba jis nenuoseklus. Daina nepakeista.';
 
   @override
-  String get shareCreditsZipScrollNotice => 'Scroll to read the full notice.';
+  String get shareCreditsZipScrollNotice =>
+      'Slinkite, kad perskaitytumėte visą pranešimą.';
 
   @override
-  String get cdcatTrack => 'CDCat release track';
+  String get cdcatTrack => 'CDCat leidinio takelis';
 
   @override
-  String get cdcatScope => 'Recording identity is not verified';
+  String get cdcatScope => 'Įrašo tapatybė nepatvirtinta';
 
   @override
-  String get cdcatMetadataUnverified => 'Release-track metadata is unverified';
+  String get cdcatMetadataUnverified =>
+      'Leidinio takelio metaduomenys nepatvirtinti';
 
   @override
-  String get cdcatLicense => 'Metadata: CC BY-SA 4.0 · CDCat contributors';
+  String get cdcatLicense =>
+      'Metaduomenys: CC BY-SA 4.0 · CDCat bendraautoriai';
 
   @override
-  String get cdcatArtist => 'Artist credit';
+  String get cdcatArtist => 'Atlikėjo nuoroda';
 
   @override
-  String get cdcatVocals => 'Vocals';
+  String get cdcatVocals => 'Vokalas';
 
   @override
-  String get cdcatComposer => 'Composer';
+  String get cdcatComposer => 'Kompozitorius';
 
   @override
-  String get cdcatLyricist => 'Lyricist';
+  String get cdcatLyricist => 'Žodžių autorius';
 
   @override
-  String get cdcatArranger => 'Arranger';
+  String get cdcatArranger => 'Aranžuotojas';
 
   @override
   String get songInfoEvidenceOmitted =>
-      'Additional saved source evidence is not shown here.';
+      'Kiti išsaugoti šaltinių įrodymai čia nerodomi.';
 
   @override
-  String get ndlArchiveTitle => 'NDL recording archive';
+  String get ndlArchiveTitle => 'NDL garso įrašų archyvas';
 
   @override
   String get ndlArchiveMetadataNotice =>
-      'This snapshot contains public-domain bibliographic metadata from the National Diet Library of Japan. Historical access and copyright statements describe the archived records and grant no current access or reuse rights.';
+      'Šioje momentinėje kopijoje yra Japonijos nacionalinės parlamento bibliotekos viešosios nuosavybės bibliografiniai metaduomenys. Istoriniai prieigos ir autorių teisių teiginiai apibūdina archyvuotus įrašus ir nesuteikia dabartinių prieigos ar pakartotinio naudojimo teisių.';
 
   @override
-  String get ndlArchiveTitleQuery => 'Recording title';
+  String get ndlArchiveTitleQuery => 'Įrašo pavadinimas';
 
   @override
-  String get ndlArchiveSearch => 'Search archive';
+  String get ndlArchiveSearch => 'Ieškoti archyve';
 
   @override
-  String get ndlArchiveLoading => 'Searching archive';
+  String get ndlArchiveLoading => 'Ieškoma archyve';
 
   @override
-  String get ndlArchiveLoadError => 'Could not search the local archive.';
+  String get ndlArchiveLoadError => 'Nepavyko ieškoti vietiniame archyve.';
 
   @override
-  String get ndlArchiveRetry => 'Retry';
+  String get ndlArchiveRetry => 'Bandyti dar kartą';
 
   @override
   String get ndlArchiveQueryTooLong =>
-      'Enter a title of 256 characters or fewer.';
+      'Įveskite ne ilgesnį kaip 256 simbolių pavadinimą.';
 
   @override
-  String get ndlArchiveNoMatches => 'No matching recordings.';
+  String get ndlArchiveNoMatches => 'Atitinkančių įrašų nėra.';
 
   @override
   String ndlArchiveResultCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count results shown',
-      one: '1 result shown',
+      other: 'Rodoma $count rezultatų',
+      many: 'Rodoma $count rezultato',
+      few: 'Rodomi $count rezultatai',
+      one: 'Rodomas $count rezultatas',
     );
     return '$_temp0';
   }
 
   @override
   String ndlArchiveSnapshot(String snapshotId) {
-    return 'Archive snapshot $snapshotId';
+    return 'Archyvo momentinė kopija $snapshotId';
   }
 
   @override
-  String get ndlArchiveDocumentation => 'Open NDL dataset documentation';
+  String get ndlArchiveDocumentation =>
+      'Atidaryti NDL duomenų rinkinio dokumentaciją';
 
   @override
-  String get ndlArchiveContributors => 'Contributors';
+  String get ndlArchiveContributors => 'Bendraautoriai';
 
   @override
-  String get ndlArchivePublisher => 'Publisher';
+  String get ndlArchivePublisher => 'Leidėjas';
 
   @override
-  String get ndlArchivePublicationDate => 'Publication date';
+  String get ndlArchivePublicationDate => 'Išleidimo data';
 
   @override
-  String get ndlArchiveProductNumber => 'Product number';
+  String get ndlArchiveProductNumber => 'Produkto numeris';
 
   @override
-  String get ndlArchiveGenre => 'Genre';
+  String get ndlArchiveGenre => 'Žanras';
 
   @override
-  String get ndlArchiveHistoricalAccess => 'Historical access statement';
+  String get ndlArchiveHistoricalAccess => 'Istorinis prieigos teiginys';
 
   @override
-  String get ndlArchiveHistoricalCopyright => 'Historical copyright statement';
+  String get ndlArchiveHistoricalCopyright =>
+      'Istorinis autorių teisių teiginys';
 
   @override
   String ndlArchiveOpenItem(String pid) {
-    return 'Open NDL record $pid';
+    return 'Atidaryti NDL įrašą $pid';
   }
 
   @override
-  String get ndlArchiveLinkError => 'Could not open the NDL link.';
+  String get ndlArchiveLinkError => 'Nepavyko atidaryti NDL nuorodos.';
 }

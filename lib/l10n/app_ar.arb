@@ -909,5 +909,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "الإيقاع المقدّر (نبضة في الدقيقة)"
+  "sourceAnalysisEstimatedTempo": "الإيقاع المقدّر (نبضة في الدقيقة)",
+  "shareCreditsZipAction": "مشاركة المدونة مع بيانات المؤلفين (ZIP)",
+  "shareCreditsZipDisclosure": "يحتوي ملف ZIP على ملف ChordPro الكامل وأدلة المصادر المحفوظة. وقد يتضمن عناوين URL خاصة أو موقّعة وبيانات وصفية محفوظة أخرى. تغطي بيانات المؤلفين مصادر Open Source Orchestrator المحددة فقط. قد تتطلب المصادر الأخرى والأعمال الفردية إذنًا منفصلًا.",
+  "shareCreditsZipConfirm": "مشاركة ZIP",
+  "shareCreditsZipUnavailable": "تعذّر إنشاء بيانات المؤلفين: إسناد المصدر مفقود أو غير متسق. لم يتم تغيير الأغنية.",
+  "shareCreditsZipScrollNotice": "مرّر لقراءة الإشعار كاملًا.",
+  "cdcatTrack": "مسار إصدار CDCat",
+  "cdcatScope": "لم يتم التحقق من هوية التسجيل",
+  "cdcatMetadataUnverified": "لم يتم التحقق من البيانات الوصفية لمسار الإصدار",
+  "cdcatLicense": "البيانات الوصفية: CC BY-SA 4.0 · المساهمون في CDCat",
+  "cdcatArtist": "اسم الفنان",
+  "cdcatVocals": "غناء",
+  "cdcatComposer": "ملحّن",
+  "cdcatLyricist": "كاتب الكلمات",
+  "cdcatArranger": "موزّع موسيقي",
+  "songInfoEvidenceOmitted": "لا تُعرض هنا أدلة مصادر محفوظة إضافية.",
+  "ndlArchiveTitle": "أرشيف تسجيلات NDL",
+  "ndlArchiveMetadataNotice": "تحتوي هذه اللقطة على بيانات وصفية ببليوغرافية في الملك العام من مكتبة البرلمان الوطنية في اليابان. تصف بيانات الوصول وحقوق النشر التاريخية السجلات المؤرشفة ولا تمنح أي حقوق حالية للوصول أو إعادة الاستخدام.",
+  "ndlArchiveTitleQuery": "عنوان التسجيل",
+  "ndlArchiveSearch": "البحث في الأرشيف",
+  "ndlArchiveLoading": "جارٍ البحث في الأرشيف",
+  "ndlArchiveLoadError": "تعذّر البحث في الأرشيف المحلي.",
+  "ndlArchiveRetry": "إعادة المحاولة",
+  "ndlArchiveQueryTooLong": "أدخل عنوانًا لا يتجاوز 256 حرفًا.",
+  "ndlArchiveNoMatches": "لا توجد تسجيلات مطابقة.",
+  "ndlArchiveResultCount": "{count, plural, zero{لا توجد نتائج معروضة} one{نتيجة واحدة معروضة} two{نتيجتان معروضتان} few{{count} نتائج معروضة} many{{count} نتيجة معروضة} other{{count} نتيجة معروضة}}",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ndlArchiveSnapshot": "لقطة الأرشيف {snapshotId}",
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveDocumentation": "فتح وثائق مجموعة بيانات NDL",
+  "ndlArchiveContributors": "المساهمون",
+  "ndlArchivePublisher": "الناشر",
+  "ndlArchivePublicationDate": "تاريخ النشر",
+  "ndlArchiveProductNumber": "رقم المنتج",
+  "ndlArchiveGenre": "النوع",
+  "ndlArchiveHistoricalAccess": "بيان الوصول التاريخي",
+  "ndlArchiveHistoricalCopyright": "بيان حقوق النشر التاريخي",
+  "ndlArchiveOpenItem": "فتح سجل NDL {pid}",
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveLinkError": "تعذّر فتح رابط NDL."
 }

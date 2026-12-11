@@ -909,5 +909,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Tempo ước tính (BPM)"
+  "sourceAnalysisEstimatedTempo": "Tempo ước tính (BPM)",
+  "shareCreditsZipAction": "Chia sẻ bản hợp âm kèm thông tin tác giả (ZIP)",
+  "shareCreditsZipDisclosure": "Tệp ZIP chứa toàn bộ tệp ChordPro và bằng chứng nguồn đã lưu. Tệp có thể bao gồm URL riêng tư hoặc đã ký và siêu dữ liệu đã lưu khác. Thông tin tác giả chỉ bao gồm các nguồn Open Source Orchestrator đã xác định. Các nguồn khác và từng tác phẩm có thể cần sự cho phép riêng.",
+  "shareCreditsZipConfirm": "Chia sẻ ZIP",
+  "shareCreditsZipUnavailable": "Không thể tạo thông tin tác giả: thông tin ghi nguồn bị thiếu hoặc không nhất quán. Bài hát không bị thay đổi.",
+  "shareCreditsZipScrollNotice": "Cuộn để đọc toàn bộ thông báo.",
+  "cdcatTrack": "Bản nhạc phát hành trên CDCat",
+  "cdcatScope": "Danh tính bản thu chưa được xác minh",
+  "cdcatMetadataUnverified": "Siêu dữ liệu của bản nhạc phát hành chưa được xác minh",
+  "cdcatLicense": "Siêu dữ liệu: CC BY-SA 4.0 · những người đóng góp CDCat",
+  "cdcatArtist": "Ghi danh nghệ sĩ",
+  "cdcatVocals": "Giọng hát",
+  "cdcatComposer": "Nhạc sĩ",
+  "cdcatLyricist": "Người viết lời",
+  "cdcatArranger": "Người phối khí",
+  "songInfoEvidenceOmitted": "Các bằng chứng nguồn đã lưu khác không được hiển thị ở đây.",
+  "ndlArchiveTitle": "Kho lưu trữ bản thu NDL",
+  "ndlArchiveMetadataNotice": "Bản chụp này chứa siêu dữ liệu thư mục thuộc phạm vi công cộng từ Thư viện Quốc hội Quốc gia Nhật Bản. Các tuyên bố lịch sử về quyền truy cập và bản quyền mô tả các bản ghi được lưu trữ và không cấp quyền truy cập hay tái sử dụng hiện tại.",
+  "ndlArchiveTitleQuery": "Tên bản thu",
+  "ndlArchiveSearch": "Tìm trong kho lưu trữ",
+  "ndlArchiveLoading": "Đang tìm trong kho lưu trữ",
+  "ndlArchiveLoadError": "Không thể tìm trong kho lưu trữ cục bộ.",
+  "ndlArchiveRetry": "Thử lại",
+  "ndlArchiveQueryTooLong": "Nhập tên dài tối đa 256 ký tự.",
+  "ndlArchiveNoMatches": "Không có bản thu nào khớp.",
+  "ndlArchiveResultCount": "{count, plural, other{Đang hiển thị {count} kết quả}}",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ndlArchiveSnapshot": "Bản chụp kho lưu trữ {snapshotId}",
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveDocumentation": "Mở tài liệu bộ dữ liệu NDL",
+  "ndlArchiveContributors": "Người đóng góp",
+  "ndlArchivePublisher": "Nhà xuất bản",
+  "ndlArchivePublicationDate": "Ngày xuất bản",
+  "ndlArchiveProductNumber": "Mã sản phẩm",
+  "ndlArchiveGenre": "Thể loại",
+  "ndlArchiveHistoricalAccess": "Tuyên bố quyền truy cập lịch sử",
+  "ndlArchiveHistoricalCopyright": "Tuyên bố bản quyền lịch sử",
+  "ndlArchiveOpenItem": "Mở bản ghi NDL {pid}",
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveLinkError": "Không thể mở liên kết NDL."
 }

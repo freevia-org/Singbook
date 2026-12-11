@@ -2091,127 +2091,130 @@ class AppLocalizationsFi extends AppLocalizations {
   String get sourceAnalysisEstimatedTempo => 'Arvioitu tempo (BPM)';
 
   @override
-  String get shareCreditsZipAction => 'Share chart with credits (ZIP)';
+  String get shareCreditsZipAction => 'Jaa sointulehti tekijätiedoin (ZIP)';
 
   @override
   String get shareCreditsZipDisclosure =>
-      'The ZIP contains the complete ChordPro file and its saved source evidence. It may include private or signed URLs and other saved metadata. Credits cover identified Open Source Orchestrator sources only. Other sources and individual works may require separate permission.';
+      'ZIP sisältää koko ChordPro-tiedoston ja tallennetut lähdetiedot. Se voi sisältää yksityisiä tai allekirjoitettuja URL-osoitteita ja muita tallennettuja metatietoja. Tekijätiedot kattavat vain tunnistetut Open Source Orchestrator -lähteet. Muut lähteet ja yksittäiset teokset voivat vaatia erillisen luvan.';
 
   @override
-  String get shareCreditsZipConfirm => 'Share ZIP';
+  String get shareCreditsZipConfirm => 'Jaa ZIP';
 
   @override
   String get shareCreditsZipUnavailable =>
-      'Cannot create credits: source attribution is missing or inconsistent. The song was not changed.';
+      'Tekijätietoja ei voi luoda: lähteen merkintä puuttuu tai on ristiriitainen. Kappaletta ei muutettu.';
 
   @override
-  String get shareCreditsZipScrollNotice => 'Scroll to read the full notice.';
+  String get shareCreditsZipScrollNotice =>
+      'Vieritä lukeaksesi koko ilmoituksen.';
 
   @override
-  String get cdcatTrack => 'CDCat release track';
+  String get cdcatTrack => 'CDCat-julkaisun raita';
 
   @override
-  String get cdcatScope => 'Recording identity is not verified';
+  String get cdcatScope => 'Tallenteen tunnistetta ei ole vahvistettu';
 
   @override
-  String get cdcatMetadataUnverified => 'Release-track metadata is unverified';
+  String get cdcatMetadataUnverified =>
+      'Julkaisun raidan metatietoja ei ole vahvistettu';
 
   @override
-  String get cdcatLicense => 'Metadata: CC BY-SA 4.0 · CDCat contributors';
+  String get cdcatLicense => 'Metatiedot: CC BY-SA 4.0 · CDCat-osallistujat';
 
   @override
-  String get cdcatArtist => 'Artist credit';
+  String get cdcatArtist => 'Esittäjätieto';
 
   @override
-  String get cdcatVocals => 'Vocals';
+  String get cdcatVocals => 'Laulu';
 
   @override
-  String get cdcatComposer => 'Composer';
+  String get cdcatComposer => 'Säveltäjä';
 
   @override
-  String get cdcatLyricist => 'Lyricist';
+  String get cdcatLyricist => 'Sanoittaja';
 
   @override
-  String get cdcatArranger => 'Arranger';
+  String get cdcatArranger => 'Sovittaja';
 
   @override
   String get songInfoEvidenceOmitted =>
-      'Additional saved source evidence is not shown here.';
+      'Muita tallennettuja lähdetietoja ei näytetä tässä.';
 
   @override
-  String get ndlArchiveTitle => 'NDL recording archive';
+  String get ndlArchiveTitle => 'NDL:n äänitearkisto';
 
   @override
   String get ndlArchiveMetadataNotice =>
-      'This snapshot contains public-domain bibliographic metadata from the National Diet Library of Japan. Historical access and copyright statements describe the archived records and grant no current access or reuse rights.';
+      'Tämä tilannevedos sisältää Japanin kansallisen parlamenttikirjaston julkisia bibliografisia metatietoja. Historialliset käyttöoikeus- ja tekijänoikeusmerkinnät kuvaavat arkistoituja tietueita eivätkä anna nykyisiä käyttö- tai uudelleenkäyttöoikeuksia.';
 
   @override
-  String get ndlArchiveTitleQuery => 'Recording title';
+  String get ndlArchiveTitleQuery => 'Tallenteen nimi';
 
   @override
-  String get ndlArchiveSearch => 'Search archive';
+  String get ndlArchiveSearch => 'Hae arkistosta';
 
   @override
-  String get ndlArchiveLoading => 'Searching archive';
+  String get ndlArchiveLoading => 'Haetaan arkistosta';
 
   @override
-  String get ndlArchiveLoadError => 'Could not search the local archive.';
+  String get ndlArchiveLoadError => 'Paikallisesta arkistosta ei voitu hakea.';
 
   @override
-  String get ndlArchiveRetry => 'Retry';
+  String get ndlArchiveRetry => 'Yritä uudelleen';
 
   @override
-  String get ndlArchiveQueryTooLong =>
-      'Enter a title of 256 characters or fewer.';
+  String get ndlArchiveQueryTooLong => 'Anna enintään 256 merkin nimi.';
 
   @override
-  String get ndlArchiveNoMatches => 'No matching recordings.';
+  String get ndlArchiveNoMatches => 'Ei vastaavia tallenteita.';
 
   @override
   String ndlArchiveResultCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count results shown',
-      one: '1 result shown',
+      other: '$count tulosta näytetään',
+      one: '1 tulos näytetään',
     );
     return '$_temp0';
   }
 
   @override
   String ndlArchiveSnapshot(String snapshotId) {
-    return 'Archive snapshot $snapshotId';
+    return 'Arkiston tilannevedos $snapshotId';
   }
 
   @override
-  String get ndlArchiveDocumentation => 'Open NDL dataset documentation';
+  String get ndlArchiveDocumentation => 'Avaa NDL-aineiston dokumentaatio';
 
   @override
-  String get ndlArchiveContributors => 'Contributors';
+  String get ndlArchiveContributors => 'Tekijät';
 
   @override
-  String get ndlArchivePublisher => 'Publisher';
+  String get ndlArchivePublisher => 'Julkaisija';
 
   @override
-  String get ndlArchivePublicationDate => 'Publication date';
+  String get ndlArchivePublicationDate => 'Julkaisupäivä';
 
   @override
-  String get ndlArchiveProductNumber => 'Product number';
+  String get ndlArchiveProductNumber => 'Tuotenumero';
 
   @override
-  String get ndlArchiveGenre => 'Genre';
+  String get ndlArchiveGenre => 'Tyylilaji';
 
   @override
-  String get ndlArchiveHistoricalAccess => 'Historical access statement';
+  String get ndlArchiveHistoricalAccess =>
+      'Historiallinen käyttöoikeusmerkintä';
 
   @override
-  String get ndlArchiveHistoricalCopyright => 'Historical copyright statement';
+  String get ndlArchiveHistoricalCopyright =>
+      'Historiallinen tekijänoikeusmerkintä';
 
   @override
   String ndlArchiveOpenItem(String pid) {
-    return 'Open NDL record $pid';
+    return 'Avaa NDL-tietue $pid';
   }
 
   @override
-  String get ndlArchiveLinkError => 'Could not open the NDL link.';
+  String get ndlArchiveLinkError => 'NDL-linkkiä ei voitu avata.';
 }

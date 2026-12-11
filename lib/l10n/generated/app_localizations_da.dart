@@ -2088,127 +2088,128 @@ class AppLocalizationsDa extends AppLocalizations {
   String get sourceAnalysisEstimatedTempo => 'Anslået tempo (BPM)';
 
   @override
-  String get shareCreditsZipAction => 'Share chart with credits (ZIP)';
+  String get shareCreditsZipAction => 'Del akkordark med kreditering (ZIP)';
 
   @override
   String get shareCreditsZipDisclosure =>
-      'The ZIP contains the complete ChordPro file and its saved source evidence. It may include private or signed URLs and other saved metadata. Credits cover identified Open Source Orchestrator sources only. Other sources and individual works may require separate permission.';
+      'ZIP-filen indeholder hele ChordPro-filen og den gemte kildedokumentation. Den kan indeholde private eller signerede URL\'er og andre gemte metadata. Krediteringen dækker kun identificerede Open Source Orchestrator-kilder. Andre kilder og enkelte værker kan kræve særskilt tilladelse.';
 
   @override
-  String get shareCreditsZipConfirm => 'Share ZIP';
+  String get shareCreditsZipConfirm => 'Del ZIP';
 
   @override
   String get shareCreditsZipUnavailable =>
-      'Cannot create credits: source attribution is missing or inconsistent. The song was not changed.';
+      'Kan ikke oprette kreditering: kildeangivelsen mangler eller er inkonsistent. Sangen blev ikke ændret.';
 
   @override
-  String get shareCreditsZipScrollNotice => 'Scroll to read the full notice.';
+  String get shareCreditsZipScrollNotice => 'Rul for at læse hele meddelelsen.';
 
   @override
-  String get cdcatTrack => 'CDCat release track';
+  String get cdcatTrack => 'CDCat-udgivelsesnummer';
 
   @override
-  String get cdcatScope => 'Recording identity is not verified';
+  String get cdcatScope => 'Optagelsens identitet er ikke bekræftet';
 
   @override
-  String get cdcatMetadataUnverified => 'Release-track metadata is unverified';
+  String get cdcatMetadataUnverified =>
+      'Udgivelsesnummerets metadata er ikke bekræftet';
 
   @override
-  String get cdcatLicense => 'Metadata: CC BY-SA 4.0 · CDCat contributors';
+  String get cdcatLicense => 'Metadata: CC BY-SA 4.0 · CDCat-bidragydere';
 
   @override
-  String get cdcatArtist => 'Artist credit';
+  String get cdcatArtist => 'Kunstnerkreditering';
 
   @override
-  String get cdcatVocals => 'Vocals';
+  String get cdcatVocals => 'Vokal';
 
   @override
-  String get cdcatComposer => 'Composer';
+  String get cdcatComposer => 'Komponist';
 
   @override
-  String get cdcatLyricist => 'Lyricist';
+  String get cdcatLyricist => 'Tekstforfatter';
 
   @override
-  String get cdcatArranger => 'Arranger';
+  String get cdcatArranger => 'Arrangør';
 
   @override
   String get songInfoEvidenceOmitted =>
-      'Additional saved source evidence is not shown here.';
+      'Yderligere gemt kildedokumentation vises ikke her.';
 
   @override
-  String get ndlArchiveTitle => 'NDL recording archive';
+  String get ndlArchiveTitle => 'NDL-lydarkiv';
 
   @override
   String get ndlArchiveMetadataNotice =>
-      'This snapshot contains public-domain bibliographic metadata from the National Diet Library of Japan. Historical access and copyright statements describe the archived records and grant no current access or reuse rights.';
+      'Dette øjebliksbillede indeholder bibliografiske metadata i det offentlige domæne fra Japans Nationale Parlamentsbibliotek. Historiske erklæringer om adgang og ophavsret beskriver de arkiverede poster og giver ingen nuværende ret til adgang eller genbrug.';
 
   @override
-  String get ndlArchiveTitleQuery => 'Recording title';
+  String get ndlArchiveTitleQuery => 'Optagelsens titel';
 
   @override
-  String get ndlArchiveSearch => 'Search archive';
+  String get ndlArchiveSearch => 'Søg i arkivet';
 
   @override
-  String get ndlArchiveLoading => 'Searching archive';
+  String get ndlArchiveLoading => 'Søger i arkivet';
 
   @override
-  String get ndlArchiveLoadError => 'Could not search the local archive.';
+  String get ndlArchiveLoadError => 'Kunne ikke søge i det lokale arkiv.';
 
   @override
-  String get ndlArchiveRetry => 'Retry';
+  String get ndlArchiveRetry => 'Prøv igen';
 
   @override
-  String get ndlArchiveQueryTooLong =>
-      'Enter a title of 256 characters or fewer.';
+  String get ndlArchiveQueryTooLong => 'Angiv en titel på højst 256 tegn.';
 
   @override
-  String get ndlArchiveNoMatches => 'No matching recordings.';
+  String get ndlArchiveNoMatches => 'Ingen matchende optagelser.';
 
   @override
   String ndlArchiveResultCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count results shown',
-      one: '1 result shown',
+      other: '$count resultater vist',
+      one: '1 resultat vist',
     );
     return '$_temp0';
   }
 
   @override
   String ndlArchiveSnapshot(String snapshotId) {
-    return 'Archive snapshot $snapshotId';
+    return 'Arkivets øjebliksbillede $snapshotId';
   }
 
   @override
-  String get ndlArchiveDocumentation => 'Open NDL dataset documentation';
+  String get ndlArchiveDocumentation =>
+      'Åbn dokumentationen for NDL-datasættet';
 
   @override
-  String get ndlArchiveContributors => 'Contributors';
+  String get ndlArchiveContributors => 'Medvirkende';
 
   @override
-  String get ndlArchivePublisher => 'Publisher';
+  String get ndlArchivePublisher => 'Udgiver';
 
   @override
-  String get ndlArchivePublicationDate => 'Publication date';
+  String get ndlArchivePublicationDate => 'Udgivelsesdato';
 
   @override
-  String get ndlArchiveProductNumber => 'Product number';
+  String get ndlArchiveProductNumber => 'Produktnummer';
 
   @override
   String get ndlArchiveGenre => 'Genre';
 
   @override
-  String get ndlArchiveHistoricalAccess => 'Historical access statement';
+  String get ndlArchiveHistoricalAccess => 'Historisk adgangserklæring';
 
   @override
-  String get ndlArchiveHistoricalCopyright => 'Historical copyright statement';
+  String get ndlArchiveHistoricalCopyright => 'Historisk ophavsretserklæring';
 
   @override
   String ndlArchiveOpenItem(String pid) {
-    return 'Open NDL record $pid';
+    return 'Åbn NDL-posten $pid';
   }
 
   @override
-  String get ndlArchiveLinkError => 'Could not open the NDL link.';
+  String get ndlArchiveLinkError => 'Kunne ikke åbne NDL-linket.';
 }

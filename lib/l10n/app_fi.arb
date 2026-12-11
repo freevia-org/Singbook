@@ -908,5 +908,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Arvioitu tempo (BPM)"
+  "sourceAnalysisEstimatedTempo": "Arvioitu tempo (BPM)",
+  "shareCreditsZipAction": "Jaa sointulehti tekijätiedoin (ZIP)",
+  "shareCreditsZipDisclosure": "ZIP sisältää koko ChordPro-tiedoston ja tallennetut lähdetiedot. Se voi sisältää yksityisiä tai allekirjoitettuja URL-osoitteita ja muita tallennettuja metatietoja. Tekijätiedot kattavat vain tunnistetut Open Source Orchestrator -lähteet. Muut lähteet ja yksittäiset teokset voivat vaatia erillisen luvan.",
+  "shareCreditsZipConfirm": "Jaa ZIP",
+  "shareCreditsZipUnavailable": "Tekijätietoja ei voi luoda: lähteen merkintä puuttuu tai on ristiriitainen. Kappaletta ei muutettu.",
+  "shareCreditsZipScrollNotice": "Vieritä lukeaksesi koko ilmoituksen.",
+  "cdcatTrack": "CDCat-julkaisun raita",
+  "cdcatScope": "Tallenteen tunnistetta ei ole vahvistettu",
+  "cdcatMetadataUnverified": "Julkaisun raidan metatietoja ei ole vahvistettu",
+  "cdcatLicense": "Metatiedot: CC BY-SA 4.0 · CDCat-osallistujat",
+  "cdcatArtist": "Esittäjätieto",
+  "cdcatVocals": "Laulu",
+  "cdcatComposer": "Säveltäjä",
+  "cdcatLyricist": "Sanoittaja",
+  "cdcatArranger": "Sovittaja",
+  "songInfoEvidenceOmitted": "Muita tallennettuja lähdetietoja ei näytetä tässä.",
+  "ndlArchiveTitle": "NDL:n äänitearkisto",
+  "ndlArchiveMetadataNotice": "Tämä tilannevedos sisältää Japanin kansallisen parlamenttikirjaston julkisia bibliografisia metatietoja. Historialliset käyttöoikeus- ja tekijänoikeusmerkinnät kuvaavat arkistoituja tietueita eivätkä anna nykyisiä käyttö- tai uudelleenkäyttöoikeuksia.",
+  "ndlArchiveTitleQuery": "Tallenteen nimi",
+  "ndlArchiveSearch": "Hae arkistosta",
+  "ndlArchiveLoading": "Haetaan arkistosta",
+  "ndlArchiveLoadError": "Paikallisesta arkistosta ei voitu hakea.",
+  "ndlArchiveRetry": "Yritä uudelleen",
+  "ndlArchiveQueryTooLong": "Anna enintään 256 merkin nimi.",
+  "ndlArchiveNoMatches": "Ei vastaavia tallenteita.",
+  "ndlArchiveResultCount": "{count, plural, one{1 tulos näytetään} other{{count} tulosta näytetään}}",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ndlArchiveSnapshot": "Arkiston tilannevedos {snapshotId}",
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveDocumentation": "Avaa NDL-aineiston dokumentaatio",
+  "ndlArchiveContributors": "Tekijät",
+  "ndlArchivePublisher": "Julkaisija",
+  "ndlArchivePublicationDate": "Julkaisupäivä",
+  "ndlArchiveProductNumber": "Tuotenumero",
+  "ndlArchiveGenre": "Tyylilaji",
+  "ndlArchiveHistoricalAccess": "Historiallinen käyttöoikeusmerkintä",
+  "ndlArchiveHistoricalCopyright": "Historiallinen tekijänoikeusmerkintä",
+  "ndlArchiveOpenItem": "Avaa NDL-tietue {pid}",
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveLinkError": "NDL-linkkiä ei voitu avata."
 }

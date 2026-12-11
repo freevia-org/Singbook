@@ -909,5 +909,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Tahmini tempo (BPM)"
+  "sourceAnalysisEstimatedTempo": "Tahmini tempo (BPM)",
+  "shareCreditsZipAction": "Akor sayfasını künyeyle paylaş (ZIP)",
+  "shareCreditsZipDisclosure": "ZIP, ChordPro dosyasının tamamını ve kaydedilmiş kaynak kanıtlarını içerir. Özel veya imzalı URL'ler ve kaydedilmiş diğer meta veriler içerebilir. Künye yalnızca tanımlanmış Open Source Orchestrator kaynaklarını kapsar. Diğer kaynaklar ve tek tek eserler ayrı izin gerektirebilir.",
+  "shareCreditsZipConfirm": "ZIP'i paylaş",
+  "shareCreditsZipUnavailable": "Künye oluşturulamıyor: kaynak atfı eksik veya tutarsız. Şarkı değiştirilmedi.",
+  "shareCreditsZipScrollNotice": "Bildirimin tamamını okumak için kaydırın.",
+  "cdcatTrack": "CDCat yayın parçası",
+  "cdcatScope": "Kaydın kimliği doğrulanmadı",
+  "cdcatMetadataUnverified": "Yayın parçasının meta verileri doğrulanmadı",
+  "cdcatLicense": "Meta veriler: CC BY-SA 4.0 · CDCat katkıda bulunanları",
+  "cdcatArtist": "Sanatçı künyesi",
+  "cdcatVocals": "Vokal",
+  "cdcatComposer": "Besteci",
+  "cdcatLyricist": "Söz yazarı",
+  "cdcatArranger": "Düzenleyici",
+  "songInfoEvidenceOmitted": "Kaydedilmiş diğer kaynak kanıtları burada gösterilmez.",
+  "ndlArchiveTitle": "NDL kayıt arşivi",
+  "ndlArchiveMetadataNotice": "Bu anlık görüntü, Japonya Ulusal Diyet Kütüphanesi'nin kamu malı bibliyografik meta verilerini içerir. Tarihî erişim ve telif hakkı beyanları arşivlenmiş kayıtları tanımlar ve güncel bir erişim ya da yeniden kullanım hakkı vermez.",
+  "ndlArchiveTitleQuery": "Kayıt adı",
+  "ndlArchiveSearch": "Arşivde ara",
+  "ndlArchiveLoading": "Arşivde aranıyor",
+  "ndlArchiveLoadError": "Yerel arşivde arama yapılamadı.",
+  "ndlArchiveRetry": "Yeniden dene",
+  "ndlArchiveQueryTooLong": "En fazla 256 karakterlik bir ad girin.",
+  "ndlArchiveNoMatches": "Eşleşen kayıt yok.",
+  "ndlArchiveResultCount": "{count, plural, one{1 sonuç gösteriliyor} other{{count} sonuç gösteriliyor}}",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ndlArchiveSnapshot": "Arşiv anlık görüntüsü {snapshotId}",
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveDocumentation": "NDL veri kümesi belgelerini aç",
+  "ndlArchiveContributors": "Katkıda bulunanlar",
+  "ndlArchivePublisher": "Yayıncı",
+  "ndlArchivePublicationDate": "Yayın tarihi",
+  "ndlArchiveProductNumber": "Ürün numarası",
+  "ndlArchiveGenre": "Tür",
+  "ndlArchiveHistoricalAccess": "Tarihî erişim beyanı",
+  "ndlArchiveHistoricalCopyright": "Tarihî telif hakkı beyanı",
+  "ndlArchiveOpenItem": "NDL kaydını aç: {pid}",
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveLinkError": "NDL bağlantısı açılamadı."
 }

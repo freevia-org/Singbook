@@ -401,5 +401,26 @@
   "ndlArchiveHistoricalAccess": "Історичні відомості про доступ",
   "ndlArchiveHistoricalCopyright": "Історичні відомості про авторські права",
   "ndlArchiveOpenItem": "Відкрити запис {pid} у NDL",
-  "ndlArchiveLinkError": "Не вдалося відкрити посилання NDL."
+  "ndlArchiveLinkError": "Не вдалося відкрити посилання NDL.",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  }
 }

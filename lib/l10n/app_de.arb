@@ -908,5 +908,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Geschätztes Tempo (BPM)"
+  "sourceAnalysisEstimatedTempo": "Geschätztes Tempo (BPM)",
+  "shareCreditsZipAction": "Akkordblatt mit Quellenangaben teilen (ZIP)",
+  "shareCreditsZipDisclosure": "Die ZIP-Datei enthält die vollständige ChordPro-Datei und die gespeicherten Quellennachweise. Sie kann private oder signierte URLs und andere gespeicherte Metadaten enthalten. Die Quellenangaben decken nur erkannte Open Source Orchestrator-Quellen ab. Andere Quellen und einzelne Werke können eine gesonderte Genehmigung erfordern.",
+  "shareCreditsZipConfirm": "ZIP teilen",
+  "shareCreditsZipUnavailable": "Quellenangaben können nicht erstellt werden: Die Quellenzuordnung fehlt oder ist widersprüchlich. Das Lied wurde nicht geändert.",
+  "shareCreditsZipScrollNotice": "Scrolle, um den vollständigen Hinweis zu lesen.",
+  "cdcatTrack": "CDCat-Veröffentlichungstitel",
+  "cdcatScope": "Die Identität der Aufnahme ist nicht bestätigt",
+  "cdcatMetadataUnverified": "Die Metadaten des Veröffentlichungstitels sind nicht bestätigt",
+  "cdcatLicense": "Metadaten: CC BY-SA 4.0 · CDCat-Mitwirkende",
+  "cdcatArtist": "Interpretenangabe",
+  "cdcatVocals": "Gesang",
+  "cdcatComposer": "Komponist",
+  "cdcatLyricist": "Texter",
+  "cdcatArranger": "Arrangeur",
+  "songInfoEvidenceOmitted": "Weitere gespeicherte Quellennachweise werden hier nicht angezeigt.",
+  "ndlArchiveTitle": "NDL-Tonaufnahmearchiv",
+  "ndlArchiveMetadataNotice": "Dieser Schnappschuss enthält gemeinfreie bibliografische Metadaten der Japanischen Nationalparlamentsbibliothek (NDL). Historische Angaben zu Zugang und Urheberrecht beschreiben die archivierten Datensätze und gewähren keine heutigen Zugangs- oder Nutzungsrechte.",
+  "ndlArchiveTitleQuery": "Titel der Aufnahme",
+  "ndlArchiveSearch": "Archiv durchsuchen",
+  "ndlArchiveLoading": "Archiv wird durchsucht",
+  "ndlArchiveLoadError": "Das lokale Archiv konnte nicht durchsucht werden.",
+  "ndlArchiveRetry": "Erneut versuchen",
+  "ndlArchiveQueryTooLong": "Gib einen Titel mit höchstens 256 Zeichen ein.",
+  "ndlArchiveNoMatches": "Keine passenden Aufnahmen.",
+  "ndlArchiveResultCount": "{count, plural, one{1 Ergebnis angezeigt} other{{count} Ergebnisse angezeigt}}",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ndlArchiveSnapshot": "Archiv-Schnappschuss {snapshotId}",
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveDocumentation": "Dokumentation des NDL-Datensatzes öffnen",
+  "ndlArchiveContributors": "Mitwirkende",
+  "ndlArchivePublisher": "Verlag",
+  "ndlArchivePublicationDate": "Erscheinungsdatum",
+  "ndlArchiveProductNumber": "Produktnummer",
+  "ndlArchiveGenre": "Genre",
+  "ndlArchiveHistoricalAccess": "Historische Zugangsangabe",
+  "ndlArchiveHistoricalCopyright": "Historische Urheberrechtsangabe",
+  "ndlArchiveOpenItem": "NDL-Datensatz {pid} öffnen",
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveLinkError": "Der NDL-Link konnte nicht geöffnet werden."
 }

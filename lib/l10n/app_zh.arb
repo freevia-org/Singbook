@@ -909,5 +909,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "估算节奏（BPM）"
+  "sourceAnalysisEstimatedTempo": "估算节奏（BPM）",
+  "shareCreditsZipAction": "分享附带署名信息的和弦谱（ZIP）",
+  "shareCreditsZipDisclosure": "ZIP 包含完整的 ChordPro 文件及已保存的来源证据，可能含有私有或已签名的 URL 以及其他已保存的元数据。署名仅涵盖已识别的 Open Source Orchestrator 来源。其他来源和个别作品可能需要另行获得许可。",
+  "shareCreditsZipConfirm": "分享 ZIP",
+  "shareCreditsZipUnavailable": "无法生成署名信息：来源署名缺失或不一致。歌曲未被更改。",
+  "shareCreditsZipScrollNotice": "请滚动阅读完整说明。",
+  "cdcatTrack": "CDCat 发行曲目",
+  "cdcatScope": "录音身份尚未核实",
+  "cdcatMetadataUnverified": "发行曲目的元数据尚未核实",
+  "cdcatLicense": "元数据：CC BY-SA 4.0 · CDCat 贡献者",
+  "cdcatArtist": "艺人署名",
+  "cdcatVocals": "演唱",
+  "cdcatComposer": "作曲",
+  "cdcatLyricist": "作词",
+  "cdcatArranger": "编曲",
+  "songInfoEvidenceOmitted": "其他已保存的来源证据不在此显示。",
+  "ndlArchiveTitle": "NDL 录音档案",
+  "ndlArchiveMetadataNotice": "此快照包含日本国立国会图书馆的公有领域书目元数据。历史上的访问与版权声明仅描述已存档的记录，不授予任何当前的访问或再使用权利。",
+  "ndlArchiveTitleQuery": "录音标题",
+  "ndlArchiveSearch": "搜索档案",
+  "ndlArchiveLoading": "正在搜索档案",
+  "ndlArchiveLoadError": "无法搜索本地档案。",
+  "ndlArchiveRetry": "重试",
+  "ndlArchiveQueryTooLong": "请输入不超过 256 个字符的标题。",
+  "ndlArchiveNoMatches": "没有匹配的录音。",
+  "ndlArchiveResultCount": "{count, plural, other{显示 {count} 条结果}}",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ndlArchiveSnapshot": "档案快照 {snapshotId}",
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveDocumentation": "打开 NDL 数据集说明",
+  "ndlArchiveContributors": "参与者",
+  "ndlArchivePublisher": "出版者",
+  "ndlArchivePublicationDate": "出版日期",
+  "ndlArchiveProductNumber": "产品编号",
+  "ndlArchiveGenre": "类型",
+  "ndlArchiveHistoricalAccess": "历史访问声明",
+  "ndlArchiveHistoricalCopyright": "历史版权声明",
+  "ndlArchiveOpenItem": "打开 NDL 记录 {pid}",
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveLinkError": "无法打开 NDL 链接。"
 }

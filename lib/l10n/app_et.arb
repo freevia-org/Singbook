@@ -908,5 +908,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Hinnanguline tempo (BPM)"
+  "sourceAnalysisEstimatedTempo": "Hinnanguline tempo (BPM)",
+  "shareCreditsZipAction": "Jaga akordilehte koos autoriteabega (ZIP)",
+  "shareCreditsZipDisclosure": "ZIP sisaldab kogu ChordPro faili ja salvestatud allikatõendeid. See võib sisaldada privaatseid või allkirjastatud URL-e ja muid salvestatud metaandmeid. Autoriteave hõlmab ainult tuvastatud Open Source Orchestratori allikaid. Muud allikad ja üksikteosed võivad vajada eraldi luba.",
+  "shareCreditsZipConfirm": "Jaga ZIP-faili",
+  "shareCreditsZipUnavailable": "Autoriteavet ei saa luua: allika viide puudub või on vastuoluline. Laulu ei muudetud.",
+  "shareCreditsZipScrollNotice": "Kogu teate lugemiseks keri.",
+  "cdcatTrack": "CDCati väljaande lugu",
+  "cdcatScope": "Salvestise identiteet pole kinnitatud",
+  "cdcatMetadataUnverified": "Väljaande loo metaandmed pole kinnitatud",
+  "cdcatLicense": "Metaandmed: CC BY-SA 4.0 · CDCati kaastöölised",
+  "cdcatArtist": "Esitaja teave",
+  "cdcatVocals": "Vokaal",
+  "cdcatComposer": "Helilooja",
+  "cdcatLyricist": "Sõnade autor",
+  "cdcatArranger": "Arranžeerija",
+  "songInfoEvidenceOmitted": "Muid salvestatud allikatõendeid siin ei näidata.",
+  "ndlArchiveTitle": "NDL-i helisalvestiste arhiiv",
+  "ndlArchiveMetadataNotice": "See hetktõmmis sisaldab Jaapani Rahvusparlamendi Raamatukogu avalikku omandisse kuuluvaid bibliograafilisi metaandmeid. Ajaloolised juurdepääsu- ja autoriõiguse märked kirjeldavad arhiveeritud kirjeid ega anna praegust juurdepääsu- ega taaskasutusõigust.",
+  "ndlArchiveTitleQuery": "Salvestise pealkiri",
+  "ndlArchiveSearch": "Otsi arhiivist",
+  "ndlArchiveLoading": "Arhiivist otsimine",
+  "ndlArchiveLoadError": "Kohalikust arhiivist ei õnnestunud otsida.",
+  "ndlArchiveRetry": "Proovi uuesti",
+  "ndlArchiveQueryTooLong": "Sisesta kuni 256 märgi pikkune pealkiri.",
+  "ndlArchiveNoMatches": "Sobivaid salvestisi pole.",
+  "ndlArchiveResultCount": "{count, plural, one{Kuvatakse 1 tulemus} other{Kuvatakse {count} tulemust}}",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ndlArchiveSnapshot": "Arhiivi hetktõmmis {snapshotId}",
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveDocumentation": "Ava NDL-i andmestiku dokumentatsioon",
+  "ndlArchiveContributors": "Kaastöölised",
+  "ndlArchivePublisher": "Kirjastaja",
+  "ndlArchivePublicationDate": "Avaldamise kuupäev",
+  "ndlArchiveProductNumber": "Tootenumber",
+  "ndlArchiveGenre": "Žanr",
+  "ndlArchiveHistoricalAccess": "Ajalooline juurdepääsumärge",
+  "ndlArchiveHistoricalCopyright": "Ajalooline autoriõiguse märge",
+  "ndlArchiveOpenItem": "Ava NDL-i kirje {pid}",
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveLinkError": "NDL-i linki ei õnnestunud avada."
 }

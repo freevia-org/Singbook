@@ -2116,127 +2116,135 @@ class AppLocalizationsGa extends AppLocalizations {
   String get sourceAnalysisEstimatedTempo => 'Luas measta (BPM)';
 
   @override
-  String get shareCreditsZipAction => 'Share chart with credits (ZIP)';
+  String get shareCreditsZipAction => 'Comhroinn an cairt le creidiúintí (ZIP)';
 
   @override
   String get shareCreditsZipDisclosure =>
-      'The ZIP contains the complete ChordPro file and its saved source evidence. It may include private or signed URLs and other saved metadata. Credits cover identified Open Source Orchestrator sources only. Other sources and individual works may require separate permission.';
+      'Tá an comhad ChordPro iomlán agus an fhianaise foinse shábháilte sa ZIP. D\'fhéadfadh URLanna príobháideacha nó sínithe agus meiteashonraí sábháilte eile a bheith ann. Ní chlúdaíonn na creidiúintí ach foinsí aitheanta Open Source Orchestrator. D\'fhéadfadh go mbeadh cead ar leith ag teastáil le haghaidh foinsí eile agus saothar aonair.';
 
   @override
-  String get shareCreditsZipConfirm => 'Share ZIP';
+  String get shareCreditsZipConfirm => 'Comhroinn ZIP';
 
   @override
   String get shareCreditsZipUnavailable =>
-      'Cannot create credits: source attribution is missing or inconsistent. The song was not changed.';
+      'Ní féidir creidiúintí a chruthú: tá sannadh na foinse in easnamh nó neamhréireach. Níor athraíodh an t-amhrán.';
 
   @override
-  String get shareCreditsZipScrollNotice => 'Scroll to read the full notice.';
+  String get shareCreditsZipScrollNotice =>
+      'Scrollaigh chun an fógra iomlán a léamh.';
 
   @override
-  String get cdcatTrack => 'CDCat release track';
+  String get cdcatTrack => 'Rian eisiúna CDCat';
 
   @override
-  String get cdcatScope => 'Recording identity is not verified';
+  String get cdcatScope => 'Níl céannacht an taifeadta fíoraithe';
 
   @override
-  String get cdcatMetadataUnverified => 'Release-track metadata is unverified';
+  String get cdcatMetadataUnverified =>
+      'Níl meiteashonraí an riain eisiúna fíoraithe';
 
   @override
-  String get cdcatLicense => 'Metadata: CC BY-SA 4.0 · CDCat contributors';
+  String get cdcatLicense =>
+      'Meiteashonraí: CC BY-SA 4.0 · rannpháirtithe CDCat';
 
   @override
-  String get cdcatArtist => 'Artist credit';
+  String get cdcatArtist => 'Creidiúint an ealaíontóra';
 
   @override
-  String get cdcatVocals => 'Vocals';
+  String get cdcatVocals => 'Guth';
 
   @override
-  String get cdcatComposer => 'Composer';
+  String get cdcatComposer => 'Cumadóir';
 
   @override
-  String get cdcatLyricist => 'Lyricist';
+  String get cdcatLyricist => 'Liriceoir';
 
   @override
-  String get cdcatArranger => 'Arranger';
+  String get cdcatArranger => 'Cóiritheoir';
 
   @override
   String get songInfoEvidenceOmitted =>
-      'Additional saved source evidence is not shown here.';
+      'Ní thaispeántar fianaise foinse shábháilte eile anseo.';
 
   @override
-  String get ndlArchiveTitle => 'NDL recording archive';
+  String get ndlArchiveTitle => 'Cartlann taifeadtaí NDL';
 
   @override
   String get ndlArchiveMetadataNotice =>
-      'This snapshot contains public-domain bibliographic metadata from the National Diet Library of Japan. Historical access and copyright statements describe the archived records and grant no current access or reuse rights.';
+      'Tá meiteashonraí leabharliosta san fhearann poiblí ó Leabharlann Náisiúnta Diet na Seapáine sa léargas seo. Déanann ráitis stairiúla rochtana agus cóipchirt cur síos ar na taifid chartlannaithe agus ní thugann siad aon chearta reatha rochtana ná athúsáide.';
 
   @override
-  String get ndlArchiveTitleQuery => 'Recording title';
+  String get ndlArchiveTitleQuery => 'Teideal an taifeadta';
 
   @override
-  String get ndlArchiveSearch => 'Search archive';
+  String get ndlArchiveSearch => 'Cuardaigh an chartlann';
 
   @override
-  String get ndlArchiveLoading => 'Searching archive';
+  String get ndlArchiveLoading => 'Ag cuardach na cartlainne';
 
   @override
-  String get ndlArchiveLoadError => 'Could not search the local archive.';
+  String get ndlArchiveLoadError =>
+      'Níorbh fhéidir an chartlann áitiúil a chuardach.';
 
   @override
-  String get ndlArchiveRetry => 'Retry';
+  String get ndlArchiveRetry => 'Bain triail eile as';
 
   @override
   String get ndlArchiveQueryTooLong =>
-      'Enter a title of 256 characters or fewer.';
+      'Cuir isteach teideal nach faide ná 256 carachtar.';
 
   @override
-  String get ndlArchiveNoMatches => 'No matching recordings.';
+  String get ndlArchiveNoMatches => 'Níl aon taifeadadh comhoiriúnach ann.';
 
   @override
   String ndlArchiveResultCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count results shown',
-      one: '1 result shown',
+      other: '$count toradh á dtaispeáint',
+      many: '$count dtoradh á dtaispeáint',
+      few: '$count thoradh á dtaispeáint',
+      two: '$count thoradh á dtaispeáint',
+      one: '1 toradh á thaispeáint',
     );
     return '$_temp0';
   }
 
   @override
   String ndlArchiveSnapshot(String snapshotId) {
-    return 'Archive snapshot $snapshotId';
+    return 'Léargas cartlainne $snapshotId';
   }
 
   @override
-  String get ndlArchiveDocumentation => 'Open NDL dataset documentation';
+  String get ndlArchiveDocumentation =>
+      'Oscail doiciméadú an tacair sonraí NDL';
 
   @override
-  String get ndlArchiveContributors => 'Contributors';
+  String get ndlArchiveContributors => 'Rannpháirtithe';
 
   @override
-  String get ndlArchivePublisher => 'Publisher';
+  String get ndlArchivePublisher => 'Foilsitheoir';
 
   @override
-  String get ndlArchivePublicationDate => 'Publication date';
+  String get ndlArchivePublicationDate => 'Dáta foilsithe';
 
   @override
-  String get ndlArchiveProductNumber => 'Product number';
+  String get ndlArchiveProductNumber => 'Uimhir an táirge';
 
   @override
-  String get ndlArchiveGenre => 'Genre';
+  String get ndlArchiveGenre => 'Seánra';
 
   @override
-  String get ndlArchiveHistoricalAccess => 'Historical access statement';
+  String get ndlArchiveHistoricalAccess => 'Ráiteas stairiúil rochtana';
 
   @override
-  String get ndlArchiveHistoricalCopyright => 'Historical copyright statement';
+  String get ndlArchiveHistoricalCopyright => 'Ráiteas stairiúil cóipchirt';
 
   @override
   String ndlArchiveOpenItem(String pid) {
-    return 'Open NDL record $pid';
+    return 'Oscail taifead NDL $pid';
   }
 
   @override
-  String get ndlArchiveLinkError => 'Could not open the NDL link.';
+  String get ndlArchiveLinkError => 'Níorbh fhéidir nasc NDL a oscailt.';
 }

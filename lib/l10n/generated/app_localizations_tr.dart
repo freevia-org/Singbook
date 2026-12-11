@@ -2090,127 +2090,129 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sourceAnalysisEstimatedTempo => 'Tahmini tempo (BPM)';
 
   @override
-  String get shareCreditsZipAction => 'Share chart with credits (ZIP)';
+  String get shareCreditsZipAction => 'Akor sayfasını künyeyle paylaş (ZIP)';
 
   @override
   String get shareCreditsZipDisclosure =>
-      'The ZIP contains the complete ChordPro file and its saved source evidence. It may include private or signed URLs and other saved metadata. Credits cover identified Open Source Orchestrator sources only. Other sources and individual works may require separate permission.';
+      'ZIP, ChordPro dosyasının tamamını ve kaydedilmiş kaynak kanıtlarını içerir. Özel veya imzalı URL\'ler ve kaydedilmiş diğer meta veriler içerebilir. Künye yalnızca tanımlanmış Open Source Orchestrator kaynaklarını kapsar. Diğer kaynaklar ve tek tek eserler ayrı izin gerektirebilir.';
 
   @override
-  String get shareCreditsZipConfirm => 'Share ZIP';
+  String get shareCreditsZipConfirm => 'ZIP\'i paylaş';
 
   @override
   String get shareCreditsZipUnavailable =>
-      'Cannot create credits: source attribution is missing or inconsistent. The song was not changed.';
+      'Künye oluşturulamıyor: kaynak atfı eksik veya tutarsız. Şarkı değiştirilmedi.';
 
   @override
-  String get shareCreditsZipScrollNotice => 'Scroll to read the full notice.';
+  String get shareCreditsZipScrollNotice =>
+      'Bildirimin tamamını okumak için kaydırın.';
 
   @override
-  String get cdcatTrack => 'CDCat release track';
+  String get cdcatTrack => 'CDCat yayın parçası';
 
   @override
-  String get cdcatScope => 'Recording identity is not verified';
+  String get cdcatScope => 'Kaydın kimliği doğrulanmadı';
 
   @override
-  String get cdcatMetadataUnverified => 'Release-track metadata is unverified';
+  String get cdcatMetadataUnverified =>
+      'Yayın parçasının meta verileri doğrulanmadı';
 
   @override
-  String get cdcatLicense => 'Metadata: CC BY-SA 4.0 · CDCat contributors';
+  String get cdcatLicense =>
+      'Meta veriler: CC BY-SA 4.0 · CDCat katkıda bulunanları';
 
   @override
-  String get cdcatArtist => 'Artist credit';
+  String get cdcatArtist => 'Sanatçı künyesi';
 
   @override
-  String get cdcatVocals => 'Vocals';
+  String get cdcatVocals => 'Vokal';
 
   @override
-  String get cdcatComposer => 'Composer';
+  String get cdcatComposer => 'Besteci';
 
   @override
-  String get cdcatLyricist => 'Lyricist';
+  String get cdcatLyricist => 'Söz yazarı';
 
   @override
-  String get cdcatArranger => 'Arranger';
+  String get cdcatArranger => 'Düzenleyici';
 
   @override
   String get songInfoEvidenceOmitted =>
-      'Additional saved source evidence is not shown here.';
+      'Kaydedilmiş diğer kaynak kanıtları burada gösterilmez.';
 
   @override
-  String get ndlArchiveTitle => 'NDL recording archive';
+  String get ndlArchiveTitle => 'NDL kayıt arşivi';
 
   @override
   String get ndlArchiveMetadataNotice =>
-      'This snapshot contains public-domain bibliographic metadata from the National Diet Library of Japan. Historical access and copyright statements describe the archived records and grant no current access or reuse rights.';
+      'Bu anlık görüntü, Japonya Ulusal Diyet Kütüphanesi\'nin kamu malı bibliyografik meta verilerini içerir. Tarihî erişim ve telif hakkı beyanları arşivlenmiş kayıtları tanımlar ve güncel bir erişim ya da yeniden kullanım hakkı vermez.';
 
   @override
-  String get ndlArchiveTitleQuery => 'Recording title';
+  String get ndlArchiveTitleQuery => 'Kayıt adı';
 
   @override
-  String get ndlArchiveSearch => 'Search archive';
+  String get ndlArchiveSearch => 'Arşivde ara';
 
   @override
-  String get ndlArchiveLoading => 'Searching archive';
+  String get ndlArchiveLoading => 'Arşivde aranıyor';
 
   @override
-  String get ndlArchiveLoadError => 'Could not search the local archive.';
+  String get ndlArchiveLoadError => 'Yerel arşivde arama yapılamadı.';
 
   @override
-  String get ndlArchiveRetry => 'Retry';
+  String get ndlArchiveRetry => 'Yeniden dene';
 
   @override
-  String get ndlArchiveQueryTooLong =>
-      'Enter a title of 256 characters or fewer.';
+  String get ndlArchiveQueryTooLong => 'En fazla 256 karakterlik bir ad girin.';
 
   @override
-  String get ndlArchiveNoMatches => 'No matching recordings.';
+  String get ndlArchiveNoMatches => 'Eşleşen kayıt yok.';
 
   @override
   String ndlArchiveResultCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count results shown',
-      one: '1 result shown',
+      other: '$count sonuç gösteriliyor',
+      one: '1 sonuç gösteriliyor',
     );
     return '$_temp0';
   }
 
   @override
   String ndlArchiveSnapshot(String snapshotId) {
-    return 'Archive snapshot $snapshotId';
+    return 'Arşiv anlık görüntüsü $snapshotId';
   }
 
   @override
-  String get ndlArchiveDocumentation => 'Open NDL dataset documentation';
+  String get ndlArchiveDocumentation => 'NDL veri kümesi belgelerini aç';
 
   @override
-  String get ndlArchiveContributors => 'Contributors';
+  String get ndlArchiveContributors => 'Katkıda bulunanlar';
 
   @override
-  String get ndlArchivePublisher => 'Publisher';
+  String get ndlArchivePublisher => 'Yayıncı';
 
   @override
-  String get ndlArchivePublicationDate => 'Publication date';
+  String get ndlArchivePublicationDate => 'Yayın tarihi';
 
   @override
-  String get ndlArchiveProductNumber => 'Product number';
+  String get ndlArchiveProductNumber => 'Ürün numarası';
 
   @override
-  String get ndlArchiveGenre => 'Genre';
+  String get ndlArchiveGenre => 'Tür';
 
   @override
-  String get ndlArchiveHistoricalAccess => 'Historical access statement';
+  String get ndlArchiveHistoricalAccess => 'Tarihî erişim beyanı';
 
   @override
-  String get ndlArchiveHistoricalCopyright => 'Historical copyright statement';
+  String get ndlArchiveHistoricalCopyright => 'Tarihî telif hakkı beyanı';
 
   @override
   String ndlArchiveOpenItem(String pid) {
-    return 'Open NDL record $pid';
+    return 'NDL kaydını aç: $pid';
   }
 
   @override
-  String get ndlArchiveLinkError => 'Could not open the NDL link.';
+  String get ndlArchiveLinkError => 'NDL bağlantısı açılamadı.';
 }

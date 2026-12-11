@@ -398,5 +398,26 @@
   "ndlArchiveHistoricalAccess": "Исторически сведения за достъпа",
   "ndlArchiveHistoricalCopyright": "Исторически сведения за авторските права",
   "ndlArchiveOpenItem": "Отваряне на записа {pid} в NDL",
-  "ndlArchiveLinkError": "Връзката към NDL не може да се отвори."
+  "ndlArchiveLinkError": "Връзката към NDL не може да се отвори.",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  }
 }

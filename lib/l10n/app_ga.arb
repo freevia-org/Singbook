@@ -908,5 +908,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Luas measta (BPM)"
+  "sourceAnalysisEstimatedTempo": "Luas measta (BPM)",
+  "shareCreditsZipAction": "Comhroinn an cairt le creidiúintí (ZIP)",
+  "shareCreditsZipDisclosure": "Tá an comhad ChordPro iomlán agus an fhianaise foinse shábháilte sa ZIP. D'fhéadfadh URLanna príobháideacha nó sínithe agus meiteashonraí sábháilte eile a bheith ann. Ní chlúdaíonn na creidiúintí ach foinsí aitheanta Open Source Orchestrator. D'fhéadfadh go mbeadh cead ar leith ag teastáil le haghaidh foinsí eile agus saothar aonair.",
+  "shareCreditsZipConfirm": "Comhroinn ZIP",
+  "shareCreditsZipUnavailable": "Ní féidir creidiúintí a chruthú: tá sannadh na foinse in easnamh nó neamhréireach. Níor athraíodh an t-amhrán.",
+  "shareCreditsZipScrollNotice": "Scrollaigh chun an fógra iomlán a léamh.",
+  "cdcatTrack": "Rian eisiúna CDCat",
+  "cdcatScope": "Níl céannacht an taifeadta fíoraithe",
+  "cdcatMetadataUnverified": "Níl meiteashonraí an riain eisiúna fíoraithe",
+  "cdcatLicense": "Meiteashonraí: CC BY-SA 4.0 · rannpháirtithe CDCat",
+  "cdcatArtist": "Creidiúint an ealaíontóra",
+  "cdcatVocals": "Guth",
+  "cdcatComposer": "Cumadóir",
+  "cdcatLyricist": "Liriceoir",
+  "cdcatArranger": "Cóiritheoir",
+  "songInfoEvidenceOmitted": "Ní thaispeántar fianaise foinse shábháilte eile anseo.",
+  "ndlArchiveTitle": "Cartlann taifeadtaí NDL",
+  "ndlArchiveMetadataNotice": "Tá meiteashonraí leabharliosta san fhearann poiblí ó Leabharlann Náisiúnta Diet na Seapáine sa léargas seo. Déanann ráitis stairiúla rochtana agus cóipchirt cur síos ar na taifid chartlannaithe agus ní thugann siad aon chearta reatha rochtana ná athúsáide.",
+  "ndlArchiveTitleQuery": "Teideal an taifeadta",
+  "ndlArchiveSearch": "Cuardaigh an chartlann",
+  "ndlArchiveLoading": "Ag cuardach na cartlainne",
+  "ndlArchiveLoadError": "Níorbh fhéidir an chartlann áitiúil a chuardach.",
+  "ndlArchiveRetry": "Bain triail eile as",
+  "ndlArchiveQueryTooLong": "Cuir isteach teideal nach faide ná 256 carachtar.",
+  "ndlArchiveNoMatches": "Níl aon taifeadadh comhoiriúnach ann.",
+  "ndlArchiveResultCount": "{count, plural, one{1 toradh á thaispeáint} two{{count} thoradh á dtaispeáint} few{{count} thoradh á dtaispeáint} many{{count} dtoradh á dtaispeáint} other{{count} toradh á dtaispeáint}}",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ndlArchiveSnapshot": "Léargas cartlainne {snapshotId}",
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveDocumentation": "Oscail doiciméadú an tacair sonraí NDL",
+  "ndlArchiveContributors": "Rannpháirtithe",
+  "ndlArchivePublisher": "Foilsitheoir",
+  "ndlArchivePublicationDate": "Dáta foilsithe",
+  "ndlArchiveProductNumber": "Uimhir an táirge",
+  "ndlArchiveGenre": "Seánra",
+  "ndlArchiveHistoricalAccess": "Ráiteas stairiúil rochtana",
+  "ndlArchiveHistoricalCopyright": "Ráiteas stairiúil cóipchirt",
+  "ndlArchiveOpenItem": "Oscail taifead NDL {pid}",
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveLinkError": "Níorbh fhéidir nasc NDL a oscailt."
 }

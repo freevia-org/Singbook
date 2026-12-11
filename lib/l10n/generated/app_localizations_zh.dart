@@ -1983,127 +1983,123 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sourceAnalysisEstimatedTempo => '估算节奏（BPM）';
 
   @override
-  String get shareCreditsZipAction => 'Share chart with credits (ZIP)';
+  String get shareCreditsZipAction => '分享附带署名信息的和弦谱（ZIP）';
 
   @override
   String get shareCreditsZipDisclosure =>
-      'The ZIP contains the complete ChordPro file and its saved source evidence. It may include private or signed URLs and other saved metadata. Credits cover identified Open Source Orchestrator sources only. Other sources and individual works may require separate permission.';
+      'ZIP 包含完整的 ChordPro 文件及已保存的来源证据，可能含有私有或已签名的 URL 以及其他已保存的元数据。署名仅涵盖已识别的 Open Source Orchestrator 来源。其他来源和个别作品可能需要另行获得许可。';
 
   @override
-  String get shareCreditsZipConfirm => 'Share ZIP';
+  String get shareCreditsZipConfirm => '分享 ZIP';
 
   @override
-  String get shareCreditsZipUnavailable =>
-      'Cannot create credits: source attribution is missing or inconsistent. The song was not changed.';
+  String get shareCreditsZipUnavailable => '无法生成署名信息：来源署名缺失或不一致。歌曲未被更改。';
 
   @override
-  String get shareCreditsZipScrollNotice => 'Scroll to read the full notice.';
+  String get shareCreditsZipScrollNotice => '请滚动阅读完整说明。';
 
   @override
-  String get cdcatTrack => 'CDCat release track';
+  String get cdcatTrack => 'CDCat 发行曲目';
 
   @override
-  String get cdcatScope => 'Recording identity is not verified';
+  String get cdcatScope => '录音身份尚未核实';
 
   @override
-  String get cdcatMetadataUnverified => 'Release-track metadata is unverified';
+  String get cdcatMetadataUnverified => '发行曲目的元数据尚未核实';
 
   @override
-  String get cdcatLicense => 'Metadata: CC BY-SA 4.0 · CDCat contributors';
+  String get cdcatLicense => '元数据：CC BY-SA 4.0 · CDCat 贡献者';
 
   @override
-  String get cdcatArtist => 'Artist credit';
+  String get cdcatArtist => '艺人署名';
 
   @override
-  String get cdcatVocals => 'Vocals';
+  String get cdcatVocals => '演唱';
 
   @override
-  String get cdcatComposer => 'Composer';
+  String get cdcatComposer => '作曲';
 
   @override
-  String get cdcatLyricist => 'Lyricist';
+  String get cdcatLyricist => '作词';
 
   @override
-  String get cdcatArranger => 'Arranger';
+  String get cdcatArranger => '编曲';
 
   @override
-  String get songInfoEvidenceOmitted =>
-      'Additional saved source evidence is not shown here.';
+  String get songInfoEvidenceOmitted => '其他已保存的来源证据不在此显示。';
 
   @override
-  String get ndlArchiveTitle => 'NDL recording archive';
+  String get ndlArchiveTitle => 'NDL 录音档案';
 
   @override
   String get ndlArchiveMetadataNotice =>
-      'This snapshot contains public-domain bibliographic metadata from the National Diet Library of Japan. Historical access and copyright statements describe the archived records and grant no current access or reuse rights.';
+      '此快照包含日本国立国会图书馆的公有领域书目元数据。历史上的访问与版权声明仅描述已存档的记录，不授予任何当前的访问或再使用权利。';
 
   @override
-  String get ndlArchiveTitleQuery => 'Recording title';
+  String get ndlArchiveTitleQuery => '录音标题';
 
   @override
-  String get ndlArchiveSearch => 'Search archive';
+  String get ndlArchiveSearch => '搜索档案';
 
   @override
-  String get ndlArchiveLoading => 'Searching archive';
+  String get ndlArchiveLoading => '正在搜索档案';
 
   @override
-  String get ndlArchiveLoadError => 'Could not search the local archive.';
+  String get ndlArchiveLoadError => '无法搜索本地档案。';
 
   @override
-  String get ndlArchiveRetry => 'Retry';
+  String get ndlArchiveRetry => '重试';
 
   @override
-  String get ndlArchiveQueryTooLong =>
-      'Enter a title of 256 characters or fewer.';
+  String get ndlArchiveQueryTooLong => '请输入不超过 256 个字符的标题。';
 
   @override
-  String get ndlArchiveNoMatches => 'No matching recordings.';
+  String get ndlArchiveNoMatches => '没有匹配的录音。';
 
   @override
   String ndlArchiveResultCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count results shown',
-      one: '1 result shown',
+      other: '显示 $count 条结果',
     );
     return '$_temp0';
   }
 
   @override
   String ndlArchiveSnapshot(String snapshotId) {
-    return 'Archive snapshot $snapshotId';
+    return '档案快照 $snapshotId';
   }
 
   @override
-  String get ndlArchiveDocumentation => 'Open NDL dataset documentation';
+  String get ndlArchiveDocumentation => '打开 NDL 数据集说明';
 
   @override
-  String get ndlArchiveContributors => 'Contributors';
+  String get ndlArchiveContributors => '参与者';
 
   @override
-  String get ndlArchivePublisher => 'Publisher';
+  String get ndlArchivePublisher => '出版者';
 
   @override
-  String get ndlArchivePublicationDate => 'Publication date';
+  String get ndlArchivePublicationDate => '出版日期';
 
   @override
-  String get ndlArchiveProductNumber => 'Product number';
+  String get ndlArchiveProductNumber => '产品编号';
 
   @override
-  String get ndlArchiveGenre => 'Genre';
+  String get ndlArchiveGenre => '类型';
 
   @override
-  String get ndlArchiveHistoricalAccess => 'Historical access statement';
+  String get ndlArchiveHistoricalAccess => '历史访问声明';
 
   @override
-  String get ndlArchiveHistoricalCopyright => 'Historical copyright statement';
+  String get ndlArchiveHistoricalCopyright => '历史版权声明';
 
   @override
   String ndlArchiveOpenItem(String pid) {
-    return 'Open NDL record $pid';
+    return '打开 NDL 记录 $pid';
   }
 
   @override
-  String get ndlArchiveLinkError => 'Could not open the NDL link.';
+  String get ndlArchiveLinkError => '无法打开 NDL 链接。';
 }

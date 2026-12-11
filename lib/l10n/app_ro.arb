@@ -909,5 +909,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Tempo estimat (BPM)"
+  "sourceAnalysisEstimatedTempo": "Tempo estimat (BPM)",
+  "shareCreditsZipAction": "Partajează acordurile cu mențiuni de autor (ZIP)",
+  "shareCreditsZipDisclosure": "Fișierul ZIP conține fișierul ChordPro complet și dovezile de sursă salvate. Poate include URL-uri private sau semnate și alte metadate salvate. Mențiunile de autor acoperă doar sursele Open Source Orchestrator identificate. Alte surse și opere individuale pot necesita permisiune separată.",
+  "shareCreditsZipConfirm": "Partajează ZIP",
+  "shareCreditsZipUnavailable": "Nu se pot crea mențiunile de autor: atribuirea sursei lipsește sau este incoerentă. Cântecul nu a fost modificat.",
+  "shareCreditsZipScrollNotice": "Derulează pentru a citi întreaga notificare.",
+  "cdcatTrack": "Piesă de lansare CDCat",
+  "cdcatScope": "Identitatea înregistrării nu este verificată",
+  "cdcatMetadataUnverified": "Metadatele piesei de lansare nu sunt verificate",
+  "cdcatLicense": "Metadate: CC BY-SA 4.0 · contribuitori CDCat",
+  "cdcatArtist": "Mențiune artist",
+  "cdcatVocals": "Voce",
+  "cdcatComposer": "Compozitor",
+  "cdcatLyricist": "Textier",
+  "cdcatArranger": "Aranjor",
+  "songInfoEvidenceOmitted": "Alte dovezi de sursă salvate nu sunt afișate aici.",
+  "ndlArchiveTitle": "Arhiva de înregistrări NDL",
+  "ndlArchiveMetadataNotice": "Acest instantaneu conține metadate bibliografice din domeniul public de la Biblioteca Națională a Dietei din Japonia. Declarațiile istorice privind accesul și drepturile de autor descriu înregistrările arhivate și nu acordă drepturi actuale de acces sau reutilizare.",
+  "ndlArchiveTitleQuery": "Titlul înregistrării",
+  "ndlArchiveSearch": "Caută în arhivă",
+  "ndlArchiveLoading": "Se caută în arhivă",
+  "ndlArchiveLoadError": "Nu s-a putut căuta în arhiva locală.",
+  "ndlArchiveRetry": "Reîncearcă",
+  "ndlArchiveQueryTooLong": "Introdu un titlu de cel mult 256 de caractere.",
+  "ndlArchiveNoMatches": "Nicio înregistrare potrivită.",
+  "ndlArchiveResultCount": "{count, plural, one{Se afișează 1 rezultat} few{Se afișează {count} rezultate} other{Se afișează {count} de rezultate}}",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ndlArchiveSnapshot": "Instantaneu al arhivei {snapshotId}",
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveDocumentation": "Deschide documentația setului de date NDL",
+  "ndlArchiveContributors": "Contribuitori",
+  "ndlArchivePublisher": "Editor",
+  "ndlArchivePublicationDate": "Data publicării",
+  "ndlArchiveProductNumber": "Număr de produs",
+  "ndlArchiveGenre": "Gen",
+  "ndlArchiveHistoricalAccess": "Declarație istorică de acces",
+  "ndlArchiveHistoricalCopyright": "Declarație istorică privind drepturile de autor",
+  "ndlArchiveOpenItem": "Deschide înregistrarea NDL {pid}",
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveLinkError": "Nu s-a putut deschide linkul NDL."
 }

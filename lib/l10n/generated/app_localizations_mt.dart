@@ -2120,127 +2120,134 @@ class AppLocalizationsMt extends AppLocalizations {
   String get sourceAnalysisEstimatedTempo => 'Tempo stmat (BPM)';
 
   @override
-  String get shareCreditsZipAction => 'Share chart with credits (ZIP)';
+  String get shareCreditsZipAction => 'Aqsam il-kordi bil-krediti (ZIP)';
 
   @override
   String get shareCreditsZipDisclosure =>
-      'The ZIP contains the complete ChordPro file and its saved source evidence. It may include private or signed URLs and other saved metadata. Credits cover identified Open Source Orchestrator sources only. Other sources and individual works may require separate permission.';
+      'Iż-ZIP fih il-fajl ChordPro sħiħ u l-evidenza tas-sorsi salvata. Jista\' jinkludi URLs privati jew iffirmati u metadata oħra salvata. Il-krediti jkopru biss sorsi identifikati ta\' Open Source Orchestrator. Sorsi oħra u xogħlijiet individwali jistgħu jeħtieġu permess separat.';
 
   @override
-  String get shareCreditsZipConfirm => 'Share ZIP';
+  String get shareCreditsZipConfirm => 'Aqsam iż-ZIP';
 
   @override
   String get shareCreditsZipUnavailable =>
-      'Cannot create credits: source attribution is missing or inconsistent. The song was not changed.';
+      'Ma jistgħux jinħolqu l-krediti: l-attribuzzjoni tas-sors nieqsa jew inkonsistenti. Il-kanzunetta ma nbidlitx.';
 
   @override
-  String get shareCreditsZipScrollNotice => 'Scroll to read the full notice.';
+  String get shareCreditsZipScrollNotice =>
+      'Skrollja biex taqra l-avviż kollu.';
 
   @override
-  String get cdcatTrack => 'CDCat release track';
+  String get cdcatTrack => 'Korsa ta\' rilaxx ta\' CDCat';
 
   @override
-  String get cdcatScope => 'Recording identity is not verified';
+  String get cdcatScope => 'L-identità tar-reġistrazzjoni mhix ivverifikata';
 
   @override
-  String get cdcatMetadataUnverified => 'Release-track metadata is unverified';
+  String get cdcatMetadataUnverified =>
+      'Il-metadata tal-korsa ta\' rilaxx mhix ivverifikata';
 
   @override
-  String get cdcatLicense => 'Metadata: CC BY-SA 4.0 · CDCat contributors';
+  String get cdcatLicense => 'Metadata: CC BY-SA 4.0 · kontributuri ta\' CDCat';
 
   @override
-  String get cdcatArtist => 'Artist credit';
+  String get cdcatArtist => 'Kreditu tal-artist';
 
   @override
-  String get cdcatVocals => 'Vocals';
+  String get cdcatVocals => 'Vokali';
 
   @override
-  String get cdcatComposer => 'Composer';
+  String get cdcatComposer => 'Kompożitur';
 
   @override
-  String get cdcatLyricist => 'Lyricist';
+  String get cdcatLyricist => 'Lirikista';
 
   @override
-  String get cdcatArranger => 'Arranger';
+  String get cdcatArranger => 'Arranġatur';
 
   @override
   String get songInfoEvidenceOmitted =>
-      'Additional saved source evidence is not shown here.';
+      'Evidenza oħra tas-sorsi salvata mhix murija hawn.';
 
   @override
-  String get ndlArchiveTitle => 'NDL recording archive';
+  String get ndlArchiveTitle => 'Arkivju tar-reġistrazzjonijiet tal-NDL';
 
   @override
   String get ndlArchiveMetadataNotice =>
-      'This snapshot contains public-domain bibliographic metadata from the National Diet Library of Japan. Historical access and copyright statements describe the archived records and grant no current access or reuse rights.';
+      'Dan l-istantanju fih metadata bibljografika fid-dominju pubbliku mil-Librerija Nazzjonali tad-Dieta tal-Ġappun. Id-dikjarazzjonijiet storiċi dwar l-aċċess u d-drittijiet tal-awtur jiddeskrivu r-rekords arkivjati u ma jagħtu l-ebda dritt attwali ta\' aċċess jew użu mill-ġdid.';
 
   @override
-  String get ndlArchiveTitleQuery => 'Recording title';
+  String get ndlArchiveTitleQuery => 'Titlu tar-reġistrazzjoni';
 
   @override
-  String get ndlArchiveSearch => 'Search archive';
+  String get ndlArchiveSearch => 'Fittex fl-arkivju';
 
   @override
-  String get ndlArchiveLoading => 'Searching archive';
+  String get ndlArchiveLoading => 'Qed infittxu fl-arkivju';
 
   @override
-  String get ndlArchiveLoadError => 'Could not search the local archive.';
+  String get ndlArchiveLoadError =>
+      'Ma setax isir tfittxija fl-arkivju lokali.';
 
   @override
-  String get ndlArchiveRetry => 'Retry';
+  String get ndlArchiveRetry => 'Erġa\' pprova';
 
   @override
   String get ndlArchiveQueryTooLong =>
-      'Enter a title of 256 characters or fewer.';
+      'Daħħal titlu ta\' mhux aktar minn 256 karattru.';
 
   @override
-  String get ndlArchiveNoMatches => 'No matching recordings.';
+  String get ndlArchiveNoMatches => 'L-ebda reġistrazzjoni ma taqbel.';
 
   @override
   String ndlArchiveResultCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count results shown',
-      one: '1 result shown',
+      other: '$count riżultati murija',
+      many: '$count riżultat murija',
+      few: '$count riżultati murija',
+      one: 'Riżultat 1 muri',
     );
     return '$_temp0';
   }
 
   @override
   String ndlArchiveSnapshot(String snapshotId) {
-    return 'Archive snapshot $snapshotId';
+    return 'Stantanju tal-arkivju $snapshotId';
   }
 
   @override
-  String get ndlArchiveDocumentation => 'Open NDL dataset documentation';
+  String get ndlArchiveDocumentation =>
+      'Iftaħ id-dokumentazzjoni tas-sett tad-data tal-NDL';
 
   @override
-  String get ndlArchiveContributors => 'Contributors';
+  String get ndlArchiveContributors => 'Kontributuri';
 
   @override
-  String get ndlArchivePublisher => 'Publisher';
+  String get ndlArchivePublisher => 'Pubblikatur';
 
   @override
-  String get ndlArchivePublicationDate => 'Publication date';
+  String get ndlArchivePublicationDate => 'Data tal-pubblikazzjoni';
 
   @override
-  String get ndlArchiveProductNumber => 'Product number';
+  String get ndlArchiveProductNumber => 'Numru tal-prodott';
 
   @override
-  String get ndlArchiveGenre => 'Genre';
+  String get ndlArchiveGenre => 'Ġeneru';
 
   @override
-  String get ndlArchiveHistoricalAccess => 'Historical access statement';
+  String get ndlArchiveHistoricalAccess => 'Dikjarazzjoni storika tal-aċċess';
 
   @override
-  String get ndlArchiveHistoricalCopyright => 'Historical copyright statement';
+  String get ndlArchiveHistoricalCopyright =>
+      'Dikjarazzjoni storika tad-drittijiet tal-awtur';
 
   @override
   String ndlArchiveOpenItem(String pid) {
-    return 'Open NDL record $pid';
+    return 'Iftaħ ir-rekord tal-NDL $pid';
   }
 
   @override
-  String get ndlArchiveLinkError => 'Could not open the NDL link.';
+  String get ndlArchiveLinkError => 'Ma setax jinfetaħ il-link tal-NDL.';
 }

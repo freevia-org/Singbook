@@ -908,5 +908,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "अनुमानित टेम्पो (BPM)"
+  "sourceAnalysisEstimatedTempo": "अनुमानित टेम्पो (BPM)",
+  "shareCreditsZipAction": "क्रेडिट के साथ कॉर्ड चार्ट साझा करें (ZIP)",
+  "shareCreditsZipDisclosure": "ZIP में पूरी ChordPro फ़ाइल और सहेजे गए स्रोत प्रमाण होते हैं। इसमें निजी या हस्ताक्षरित URL और अन्य सहेजा गया मेटाडेटा हो सकता है। क्रेडिट केवल पहचाने गए Open Source Orchestrator स्रोतों को शामिल करते हैं। अन्य स्रोतों और अलग-अलग रचनाओं के लिए अलग अनुमति की ज़रूरत हो सकती है।",
+  "shareCreditsZipConfirm": "ZIP साझा करें",
+  "shareCreditsZipUnavailable": "क्रेडिट नहीं बनाए जा सकते: स्रोत का श्रेय मौजूद नहीं है या असंगत है। गीत में कोई बदलाव नहीं किया गया।",
+  "shareCreditsZipScrollNotice": "पूरी सूचना पढ़ने के लिए स्क्रॉल करें।",
+  "cdcatTrack": "CDCat रिलीज़ ट्रैक",
+  "cdcatScope": "रिकॉर्डिंग की पहचान सत्यापित नहीं है",
+  "cdcatMetadataUnverified": "रिलीज़ ट्रैक का मेटाडेटा सत्यापित नहीं है",
+  "cdcatLicense": "मेटाडेटा: CC BY-SA 4.0 · CDCat योगदानकर्ता",
+  "cdcatArtist": "कलाकार का श्रेय",
+  "cdcatVocals": "गायन",
+  "cdcatComposer": "संगीतकार",
+  "cdcatLyricist": "गीतकार",
+  "cdcatArranger": "अरेंजर",
+  "songInfoEvidenceOmitted": "सहेजे गए अतिरिक्त स्रोत प्रमाण यहाँ नहीं दिखाए जाते।",
+  "ndlArchiveTitle": "NDL रिकॉर्डिंग संग्रह",
+  "ndlArchiveMetadataNotice": "इस स्नैपशॉट में जापान की नेशनल डाइट लाइब्रेरी का सार्वजनिक डोमेन ग्रंथसूची मेटाडेटा है। ऐतिहासिक पहुँच और कॉपीराइट विवरण संग्रहीत रिकॉर्ड का वर्णन करते हैं और कोई वर्तमान पहुँच या पुन: उपयोग अधिकार नहीं देते।",
+  "ndlArchiveTitleQuery": "रिकॉर्डिंग का शीर्षक",
+  "ndlArchiveSearch": "संग्रह में खोजें",
+  "ndlArchiveLoading": "संग्रह में खोजा जा रहा है",
+  "ndlArchiveLoadError": "स्थानीय संग्रह में खोज नहीं हो सकी।",
+  "ndlArchiveRetry": "फिर से कोशिश करें",
+  "ndlArchiveQueryTooLong": "256 या उससे कम वर्णों का शीर्षक दर्ज करें।",
+  "ndlArchiveNoMatches": "कोई मेल खाती रिकॉर्डिंग नहीं।",
+  "ndlArchiveResultCount": "{count, plural, one{1 परिणाम दिखाया गया} other{{count} परिणाम दिखाए गए}}",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ndlArchiveSnapshot": "संग्रह स्नैपशॉट {snapshotId}",
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveDocumentation": "NDL डेटासेट दस्तावेज़ खोलें",
+  "ndlArchiveContributors": "योगदानकर्ता",
+  "ndlArchivePublisher": "प्रकाशक",
+  "ndlArchivePublicationDate": "प्रकाशन तिथि",
+  "ndlArchiveProductNumber": "उत्पाद संख्या",
+  "ndlArchiveGenre": "शैली",
+  "ndlArchiveHistoricalAccess": "ऐतिहासिक पहुँच विवरण",
+  "ndlArchiveHistoricalCopyright": "ऐतिहासिक कॉपीराइट विवरण",
+  "ndlArchiveOpenItem": "NDL रिकॉर्ड {pid} खोलें",
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveLinkError": "NDL लिंक नहीं खुल सका।"
 }

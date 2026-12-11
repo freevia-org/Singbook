@@ -909,5 +909,62 @@
       }
     }
   },
-  "sourceAnalysisEstimatedTempo": "Aprēķinātais temps (BPM)"
+  "sourceAnalysisEstimatedTempo": "Aprēķinātais temps (BPM)",
+  "shareCreditsZipAction": "Kopīgot akordu lapu ar autoru norādēm (ZIP)",
+  "shareCreditsZipDisclosure": "ZIP failā ir pilns ChordPro fails un saglabātie avotu pierādījumi. Tajā var būt privāti vai parakstīti URL un citi saglabātie metadati. Autoru norādes attiecas tikai uz identificētiem Open Source Orchestrator avotiem. Citiem avotiem un atsevišķiem darbiem var būt nepieciešama atsevišķa atļauja.",
+  "shareCreditsZipConfirm": "Kopīgot ZIP",
+  "shareCreditsZipUnavailable": "Nevar izveidot autoru norādes: avota norāde trūkst vai ir pretrunīga. Dziesma netika mainīta.",
+  "shareCreditsZipScrollNotice": "Ritiniet, lai izlasītu visu paziņojumu.",
+  "cdcatTrack": "CDCat izdevuma ieraksts",
+  "cdcatScope": "Ieraksta identitāte nav pārbaudīta",
+  "cdcatMetadataUnverified": "Izdevuma ieraksta metadati nav pārbaudīti",
+  "cdcatLicense": "Metadati: CC BY-SA 4.0 · CDCat līdzautori",
+  "cdcatArtist": "Izpildītāja norāde",
+  "cdcatVocals": "Vokāls",
+  "cdcatComposer": "Komponists",
+  "cdcatLyricist": "Vārdu autors",
+  "cdcatArranger": "Aranžētājs",
+  "songInfoEvidenceOmitted": "Citi saglabātie avotu pierādījumi šeit netiek rādīti.",
+  "ndlArchiveTitle": "NDL skaņu ierakstu arhīvs",
+  "ndlArchiveMetadataNotice": "Šajā momentuzņēmumā ir Japānas Nacionālās parlamenta bibliotēkas publiskā īpašuma bibliogrāfiskie metadati. Vēsturiskās piekļuves un autortiesību norādes apraksta arhivētos ierakstus un nepiešķir pašreizējas piekļuves vai atkalizmantošanas tiesības.",
+  "ndlArchiveTitleQuery": "Ieraksta nosaukums",
+  "ndlArchiveSearch": "Meklēt arhīvā",
+  "ndlArchiveLoading": "Meklē arhīvā",
+  "ndlArchiveLoadError": "Neizdevās meklēt lokālajā arhīvā.",
+  "ndlArchiveRetry": "Mēģināt vēlreiz",
+  "ndlArchiveQueryTooLong": "Ievadiet nosaukumu, kas nav garāks par 256 rakstzīmēm.",
+  "ndlArchiveNoMatches": "Nav atbilstošu ierakstu.",
+  "ndlArchiveResultCount": "{count, plural, zero{Parādīti {count} rezultāti} one{Parādīts {count} rezultāts} other{Parādīti {count} rezultāti}}",
+  "@ndlArchiveResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ndlArchiveSnapshot": "Arhīva momentuzņēmums {snapshotId}",
+  "@ndlArchiveSnapshot": {
+    "placeholders": {
+      "snapshotId": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveDocumentation": "Atvērt NDL datu kopas dokumentāciju",
+  "ndlArchiveContributors": "Līdzautori",
+  "ndlArchivePublisher": "Izdevējs",
+  "ndlArchivePublicationDate": "Izdošanas datums",
+  "ndlArchiveProductNumber": "Produkta numurs",
+  "ndlArchiveGenre": "Žanrs",
+  "ndlArchiveHistoricalAccess": "Vēsturiskā piekļuves norāde",
+  "ndlArchiveHistoricalCopyright": "Vēsturiskā autortiesību norāde",
+  "ndlArchiveOpenItem": "Atvērt NDL ierakstu {pid}",
+  "@ndlArchiveOpenItem": {
+    "placeholders": {
+      "pid": {
+        "type": "String"
+      }
+    }
+  },
+  "ndlArchiveLinkError": "Neizdevās atvērt NDL saiti."
 }
