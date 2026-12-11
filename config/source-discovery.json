@@ -973,6 +973,21 @@
       ],
       "endpoint": "https://strumsheets.com",
       "reason": "Primary homepage and about page describe 104 song entries with attribution and at most the first verse; six entries have attribution only, and the publisher says words and attributions are not reverified. Song chord arrangements were removed in October 2026 after source review; separate chord diagrams are not song-specific chord charts. Terms describe personal non-commercial reference use, reading and printing, and prohibit scraping that degrades service; they do not establish permission for Singbook automation, storage, export or commercial use. Public API documentation and registration or credential requirements were not found and remain unknown. The recordings section attributes its metadata to the Library of Congress National Jukebox data package, which requires separate provenance, identity and rights qualification; its presence does not establish a new independent recording source. Older indexed pages describing arrangements conflict with current publisher pages and are not current capability evidence. No song or chart bodies, API calls, extraction canaries, accounts or credentials were requested. Defer pending documented access and reuse permissions, item-specific and jurisdictional rights, stable identities, attribution, compatible capability and two independent live extraction canaries. No source registered or activated."
+    },
+    {
+      "id": "jam-jam",
+      "name": "Jam Jam",
+      "firstSeen": "2026-10-27",
+      "lastChecked": "2026-12-10",
+      "status": "deferred",
+      "documentation": [
+        "https://jam-jam.org/developers/",
+        "https://jam-jam.org/blog/api-access/",
+        "https://jam-jam.org/privacy-policy/",
+        "https://jam-jam.org/terms/"
+      ],
+      "endpoint": "https://jam-jam.org/developers/",
+      "reason": "Updates the existing Jam Jam assessment in docs/source-discovery-review-20261027.md. The developer guide describes scoped conversion of supplied files, text or URLs, personal songbook access, and songs on a specified public profile; it does not establish a globally searchable lyrics or chords catalog or permission to reuse public songs. A free account and API key are required for these account and conversion features; the formats endpoint is public. Free usage is quota-limited and shared with the account, with some features requiring Premium; exact allowances and intended commercial integration terms need confirmation. The privacy policy distinguishes conversion input deletion and up-to-24-hour result availability from queued audio retention and longer-lived audio-analysis results; optional online searches may transmit song information and short lyric excerpts to external services. Whether API flows can disable those searches needs confirmation. Terms place content rights responsibility on users; public access alone does not grant redistribution rights. Defer as a catalog source; assess any user-initiated conversion or personal notebook integration separately, including informed consent, credentials, quotas, privacy, rights, identity and two independent rights-cleared canaries. Documentation only: no API requests, song content, uploads, signup, credentials or canaries. No source registered or activated."
     }
   ]
 }
