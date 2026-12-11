@@ -34,9 +34,9 @@ void main() {
       expect(row['probes'], hasLength(2));
       expect(
         SourceCatalogClient.bundledAsset,
-        'config/source-catalog-v11.json',
+        'config/source-catalog-v12.json',
       );
-      expect(SourceCatalogClient.cacheKey, 'sourceCatalog:v11');
+      expect(SourceCatalogClient.cacheKey, 'sourceCatalog:v12');
       expect(SourceCatalogClient.channel9CacheKey, 'sourceCatalog:v9');
     },
   );

@@ -248,6 +248,7 @@ bool sameSearchRecording(SongCandidate a, SongCandidate b) {
 bool _ungroupable(SongCandidate candidate) {
   const scopes = {'historicalText', 'composition', 'work', 'artist', 'image'};
   return candidate.providerId == 'wikisource' ||
+      candidate.providerId == 'openopus' ||
       (_isArrangement(candidate) &&
           candidate.metadata['artistCreditRole'] == 'composer') ||
       scopes.contains(candidate.metadata['identityScope']) ||

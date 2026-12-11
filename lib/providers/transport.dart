@@ -110,6 +110,27 @@ class ProviderTransport {
     allowedHosts: allowedHosts,
   );
 
+  /// Rejects redirects before following any target, including the same host.
+  Future<String> getTextNoRedirects(
+    Uri url, {
+    Map<String, String> headers = const {},
+    CancellationToken? cancel,
+    int? maxBytes,
+    Duration? timeout,
+    Set<String>? allowedHosts,
+  }) async {
+    final reply = await _requestBytes(
+      url,
+      headers: headers,
+      cancel: cancel,
+      maxBytes: maxBytes,
+      timeout: timeout,
+      allowedHosts: allowedHosts,
+      followRedirects: false,
+    );
+    return _decode(reply.bytes!, reply.headers['content-type']);
+  }
+
   Future<Uint8List> getBytes(
     Uri url, {
     Map<String, String> headers = const {},
@@ -125,6 +146,25 @@ class ProviderTransport {
     maxBytes: maxBytes,
     timeout: timeout,
     allowedHosts: allowedHosts,
+  )).bytes!;
+
+  /// Byte equivalent of [getTextNoRedirects].
+  Future<Uint8List> getBytesNoRedirects(
+    Uri url, {
+    Map<String, String> headers = const {},
+    CancellationToken? cancel,
+    int? maxBytes,
+    Duration? timeout,
+    Set<String>? allowedHosts,
+  }) async => (await _requestBytes(
+    url,
+    method: 'GET',
+    headers: headers,
+    cancel: cancel,
+    maxBytes: maxBytes,
+    timeout: timeout,
+    allowedHosts: allowedHosts,
+    followRedirects: false,
   )).bytes!;
 
   Future<dynamic> requestJson(
@@ -266,6 +306,7 @@ class ProviderTransport {
     Duration? timeout,
     Set<String>? allowedHosts,
     bool acceptNotModified = false,
+    bool followRedirects = true,
   }) async {
     if (_closed) throw const ProviderException('transport_closed');
     if (!_validUrl(url)) throw const ProviderException('invalid_url');
@@ -290,6 +331,7 @@ class ProviderTransport {
         timeout,
         hostPolicy,
         acceptNotModified,
+        followRedirects,
       ),
     );
     _queues[queueKey] = result.then<void>((_) {}, onError: (Object _) {});
@@ -401,6 +443,7 @@ class ProviderTransport {
     Duration? timeout,
     Set<String>? allowedHosts,
     bool acceptNotModified,
+    bool followRedirects,
   ) async {
     if (_closed) throw const ProviderException('transport_closed');
     cancel?.throwIfCancelled();
@@ -422,6 +465,7 @@ class ProviderTransport {
       if (code >= 200 && code < 300) return reply;
       if (code == 304 && acceptNotModified && verb == 'GET') return reply;
       if ({301, 302, 303, 307, 308}.contains(code)) {
+        if (!followRedirects) throw ProviderException('redirect', 'HTTP $code');
         final location = reply.headers['location'];
         final parsed = location == null || location.trim().isEmpty
             ? null

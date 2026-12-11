@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../composition_work_details_view.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import '../../l10n/generated/app_localizations.dart';
@@ -329,6 +330,28 @@ class _VerseHomeScreenState extends State<VerseHomeScreen> {
   Widget _content(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final state = widget.state;
+    final work = state.compositionWorkDetails;
+    if (state.homeListMode == HomeListMode.online && work != null) {
+      return Column(
+        children: [
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: widget.controller.closeCompositionWork,
+              icon: const Icon(Icons.arrow_back),
+              label: Text(l10n.navBack),
+            ),
+          ),
+          Expanded(child: CompositionWorkDetailsView(state: work)),
+          if (!work.isLoading && work.details == null)
+            TextButton(
+              onPressed: () =>
+                  unawaited(widget.controller.retryCompositionWork()),
+              child: Text(l10n.actionRetry),
+            ),
+        ],
+      );
+    }
     if (state.homeListMode == HomeListMode.online && state.comparison != null) {
       return _comparison(context, l10n, state.comparison!);
     }
@@ -894,7 +917,9 @@ class _VerseHomeScreenState extends State<VerseHomeScreen> {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Text(
-                        item.artist,
+                        item.isComposition && item.composer != null
+                            ? '${l10n.editorComposerField}: ${item.composer}'
+                            : item.artist,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -927,6 +952,11 @@ class _VerseHomeScreenState extends State<VerseHomeScreen> {
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
                       ),
+                    ),
+                  if (item.isComposition)
+                    Text(
+                      l10n.providerDescCompositionMetadataOnly,
+                      style: Theme.of(context).textTheme.bodySmall,
                     ),
                   if (item.isHistoricalText)
                     Text(

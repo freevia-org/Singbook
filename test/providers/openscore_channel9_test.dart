@@ -25,7 +25,9 @@ List<LyricsProvider> _providers(ProviderTransport transport) => [
   ...createExtraProviders(transport: transport).where(
     (p) =>
         p.definition.id != 'acousticbrainz' &&
-        p.definition.id != 'wikibooksliederbuch',
+        p.definition.id != 'wikibooksliederbuch' &&
+        p.definition.id != 'cdcat' &&
+        p.definition.id != 'orchestrator',
   ),
 ];
 
@@ -92,12 +94,12 @@ void main() {
         containsAll(['identityScope', 'artistCreditRole', 'composer']),
       );
     }
-    expect(SourceCatalogClient.bundledAsset, 'config/source-catalog-v11.json');
-    expect(SourceCatalogClient.cacheKey, 'sourceCatalog:v11');
+    expect(SourceCatalogClient.bundledAsset, 'config/source-catalog-v12.json');
+    expect(SourceCatalogClient.cacheKey, 'sourceCatalog:v12');
     expect(SourceCatalogClient.channel8CacheKey, 'sourceCatalog:v8');
     expect(
       SourceCatalogClient.defaultEndpoint,
-      endsWith('/source-catalog-v11.json'),
+      endsWith('/source-catalog-v12.json'),
     );
     expect(
       File('pubspec.yaml').readAsStringSync(),

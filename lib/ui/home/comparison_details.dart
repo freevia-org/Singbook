@@ -15,6 +15,8 @@ void showComparisonVersionInfo(
   required SourceVersionData version,
 }) {
   final referenceId = controller.state.comparison?.reference.id;
+  final initialComposition =
+      controller.state.comparison?.reference.isComposition == true;
   final id = versionSelectionId(version);
   _showDetails(context, controller, (context) {
     final comparison = controller.state.comparison;
@@ -28,44 +30,50 @@ void showComparisonVersionInfo(
         : null;
     final value = current ?? version;
     final l10n = AppLocalizations.of(context);
+    final isComposition =
+        initialComposition || comparison?.reference.isComposition == true;
     return [
       _heading(context, l10n.searchVersionDetails),
       _field(l10n.searchSourceLabel, versionName(l10n, value)),
       _field(l10n.editorTitleField, value.title),
-      _field(l10n.editorArtistField, value.artist),
-      _field(l10n.editorAlbumField, value.album),
-      if (value.durationSeconds != null)
+      if (!isComposition) _field(l10n.editorArtistField, value.artist),
+      if (!isComposition) _field(l10n.editorAlbumField, value.album),
+      if (!isComposition && value.durationSeconds != null)
         _field(
           l10n.searchVersionDuration,
           formatDuration(value.durationSeconds!),
         ),
-      _field(
-        l10n.searchSongMatch,
-        value.isChecking
-            ? l10n.searchVersionChecking
-            : value.sameRecording
-            ? l10n.searchMatchExact
-            : value.matchSummary.isEmpty
-            ? l10n.searchMatchUnverified
-            : localizedMatchReason(l10n, value.matchSummary),
-      ),
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-        child: Wrap(
-          spacing: 8,
-          runSpacing: 4,
-          children: [
-            if (value.hasLyrics)
-              Chip(label: Text(l10n.providerCapabilityLyrics)),
-            if (value.hasChords)
-              Chip(label: Text(l10n.providerCapabilityChords)),
-            if (value.hasTiming) Chip(label: Text(l10n.playerTimedLyrics)),
-          ],
+      if (!isComposition)
+        _field(
+          l10n.searchSongMatch,
+          value.isChecking
+              ? l10n.searchVersionChecking
+              : value.sameRecording
+              ? l10n.searchMatchExact
+              : value.matchSummary.isEmpty
+              ? l10n.searchMatchUnverified
+              : localizedMatchReason(l10n, value.matchSummary),
         ),
-      ),
-      ..._metadataFields(l10n, value.metadata),
-      ..._recordingAnalysisFields(l10n, value),
-      if (value.rating != null)
+      if (!isComposition)
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              if (value.hasLyrics)
+                Chip(label: Text(l10n.providerCapabilityLyrics)),
+              if (value.hasChords)
+                Chip(label: Text(l10n.providerCapabilityChords)),
+              if (value.hasTiming) Chip(label: Text(l10n.playerTimedLyrics)),
+            ],
+          ),
+        ),
+      if (!isComposition) ...[
+        ..._metadataFields(l10n, value.metadata),
+        ..._recordingAnalysisFields(l10n, value),
+      ],
+      if (!isComposition && value.rating != null)
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
           child: Text(
@@ -87,9 +95,17 @@ void showComparisonVersionInfo(
         ],
       ],
       if (comparison != null && comparison.reference.id == referenceId) ...[
-        _section(context, l10n.searchSelectedRecording),
+        _section(
+          context,
+          comparison.reference.isComposition
+              ? l10n.providerDescCompositionMetadataOnly
+              : l10n.searchSelectedRecording,
+        ),
         _field(l10n.editorTitleField, comparison.reference.title),
-        _field(l10n.editorArtistField, comparison.reference.artist),
+        if (comparison.reference.isComposition)
+          _field(l10n.editorComposerField, comparison.reference.composer)
+        else
+          _field(l10n.editorArtistField, comparison.reference.artist),
         _field(l10n.editorAlbumField, comparison.reference.album),
         if (comparison.reference.durationSeconds != null)
           _field(

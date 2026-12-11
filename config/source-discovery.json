@@ -311,10 +311,10 @@
         "https://musicbrainz.org/doc/Cover_Art_Archive/API",
         "https://musicbrainz.org/doc/Cover_Art_Archive"
       ],
-      "status": "deferred",
-      "reason": "Optional exact-release prototype implemented in MusicBrainzProvider, not a new independently selectable provider. Two documented release references passed live recording/release identity and track membership checks on2026-10-27T12:18:37Z-12:18:42Z (4HTTP200, no retries/network failures); both fixed CAA front-500 routes returned decodable JPEG images through normal published redirects on2026-10-27T12:21:39Z-12:21:45Z. Unknown image rights remain explicit; no blanket CC0/offline/redistribution grant. Exact explicit release or one untruncated matching release required; never first release/group cover. Darkened/missing/mismatched art is omitted, and a short child-cancellation deadline preserves recording metadata during slow optional fetches. ProviderTransport redirect policy unchanged; the existing image renderer receives only the canonical fixed CAA URL. Initial QA diagnostic stopped on previously unreviewed dn*.ca.archive.org hosts, then confirmed the trusted archive.org-issued redirect family and exact release item before the successful bounded re-probe. Candidate catalog5 revision17 adds artwork capability plus two canaries; older catalogs unchanged. Still deferred pending combined checks, independent final review, Android UI/persistence, public integration, compatible production distribution and actual cloud qualification. Final review repaired optional-call deadline and mixed schema-loss classification;721combined checks plus30focused transport/maintenance cases and2controller SQLite/ChordPro cases pass. NumericRetryAfter now remains a shared-host cooldown aftercancel/exhaustion, preventing premature subsequentcalls.",
+      "status": "accepted",
+      "reason": "Optional exact-release prototype implemented in MusicBrainzProvider, not a new independently selectable provider. Two documented release references passed live recording/release identity and track membership checks on2026-10-27T12:18:37Z-12:18:42Z (4HTTP200, no retries/network failures); both fixed CAA front-500 routes returned decodable JPEG images through normal published redirects on2026-10-27T12:21:39Z-12:21:45Z. Unknown image rights remain explicit; no blanket CC0/offline/redistribution grant. Exact explicit release or one untruncated matching release required; never first release/group cover. Darkened/missing/mismatched art is omitted, and a short child-cancellation deadline preserves recording metadata during slow optional fetches. ProviderTransport redirect policy unchanged; the existing image renderer receives only the canonical fixed CAA URL. Initial QA diagnostic stopped on previously unreviewed dn*.ca.archive.org hosts, then confirmed the trusted archive.org-issued redirect family and exact release item before the successful bounded re-probe. Candidate catalog5 revision17 adds artwork capability plus two canaries; older catalogs unchanged. Still deferred pending combined checks, independent final review, Android UI/persistence, public integration, compatible production distribution and actual cloud qualification. Final review repaired optional-call deadline and mixed schema-loss classification;721combined checks plus30focused transport/maintenance cases and2controller SQLite/ChordPro cases pass. NumericRetryAfter now remains a shared-host cooldown aftercancel/exhaustion, preventing premature subsequentcalls. Reconciliation 2026-12-10 UTC: public main 11236bc8 bundles v11 revision25 with MusicBrainz active/default-on and artwork capability; the served raw catalog returned200 and its bytes matched fetched public main (SHA-256 681e7f09ab06a2820358fbdfddf4c79c45e440890ac241ef9fce54234df30262). The existing MusicBrainz adapter supplies optional exact-release Cover Art Archive artwork; this is not a separate source ID. Earlier defer language records the state at that time, not current catalog integration. No image or song source was re-probed in this reconciliation; the catalog check alone does not establish installed binary behavior, current cloud reachability, image licensing, recording match or persistence. Existing ambiguity, unavailable art and rights safeguards remain.",
       "firstSeen": "2026-10-26",
-      "lastChecked": "2026-10-27",
+      "lastChecked": "2026-12-10",
       "name": "Cover Art Archive"
     },
     {
@@ -575,9 +575,9 @@
         "https://github.com/lemara98/karalyr"
       ],
       "endpoint": "https://karalyr.com/api",
-      "reason": "Official docs provide anonymous LRCLIB-compatible search/get, word-synced lyrics, revision tiers, and separate machine-detected chord segments with confidence. Read limits are600 per5minutes/IP and300/minute burst, with429/Retry-After; client identification is encouraged and misses should be cached. Homepage currently reports52 library songs, so this is a small emerging source rather than a large-corpus coverage claim. No API-content, media, publishing, feedback, queue or account request was made. Native payload/chord semantics, exact identity, two live canaries and app persistence are unqualified. MIT covers code rather than contributed song text; per-item rights and machine-generation provenance must remain explicit. Deferred, no activation.",
+      "reason": "Official docs provide anonymous LRCLIB-compatible search/get, word-synced lyrics, revision tiers, and separate machine-detected chord segments with confidence. Read limits are600 per5minutes/IP and300/minute burst, with429/Retry-After; client identification is encouraged and misses should be cached. Homepage currently reports52 library songs, so this is a small emerging source rather than a large-corpus coverage claim. No API-content, media, publishing, feedback, queue or account request was made. Native payload/chord semantics, exact identity, two live canaries and app persistence are unqualified. MIT covers code rather than contributed song text; per-item rights and machine-generation provenance must remain explicit. Deferred, no activation. Follow-up 2026-12-09 UTC: Four identified local read-only GETs, no retries: two API searches and two direct track-ID gets all returned 200 JSON. Search and get agreed on Eye of the Tiger / Survivor / Eye of the Tiger (ID53, 245s) and Car Crash / jigitz, Charlotte Plank / 50 ballerinas (ID52, 160s). Both gets returned plain and enhanced-LRC fields, with 32/54 line timestamps and 295/434 word timestamps respectively. They advertise community tier, user_submission/correction provenance and revision IDs 59/58; neither advertises chords. These are HTTP field/identity observations, not app extraction, independent timing accuracy, broader coverage, chord qualification or rights clearance. No lyric text was retained. Content reuse/storage/export permission and matching recording/edition remain unresolved; software licensing does not settle song rights. Defer activation pending those gates, native persistence and full two-canary qualification. Follow-up native-parser qualification: two additional direct GETs were necessary to exercise a new capability, and both returned 200. Current public-main parseLrc accepted each actual enhanced-LRC payload as unverified word timing and preserved its exact raw text through in-memory JSON serialization: ID53 yielded32 line cues and263 nonempty word cues; ID52 yielded54 and380. The earlier marker counts include empty/end markers and are not word-cue counts. Lyrics were not logged or retained. This exercises the parser and model only, not a provider, song save/reopen, device playback, or timing accuracy. Karalyr rights page expressly disclaims ownership of lyrics and says attribution is not a license; no grant for Singbook storage or export has been established.",
       "firstSeen": "2026-10-27",
-      "lastChecked": "2026-10-27",
+      "lastChecked": "2026-12-09",
       "status": "deferred"
     },
     {
@@ -850,13 +850,13 @@
       "id": "cdcat",
       "name": "CDCat",
       "firstSeen": "2026-11-27",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-10",
       "status": "deferred",
       "documentation": [
         "https://cdcat.net/docs/api?lang=en"
       ],
       "endpoint": "https://api.cdcat.net/v1",
-      "reason": "Publisher documents a beta read-only JSON API for music catalog search, albums, artists and lyrics, without signup or API key. Catalog data is described as CC BY-SA 4.0 with attribution, but publisher explicitly excludes lyrics and artwork from that license and limits those to reference and identification. Public documentation specifies request pacing, identifying User-Agent and rate limits; changing API fields and merged IDs need handling. Defer lyrics integration pending clear permission for intended app use; assess a metadata-only candidate separately for attribution/share-alike, recording identity, overlap and two independent live extraction canaries. Documentation reviewed, but no API canaries or app qualification performed."
+      "reason": "Publisher documents a beta read-only JSON API for music catalog search, albums, artists and lyrics, without signup or API key. Catalog data is described as CC BY-SA 4.0 with attribution, but publisher explicitly excludes lyrics and artwork from that license and limits those to reference and identification. Public documentation specifies request pacing, identifying User-Agent and rate limits; changing API fields and merged IDs need handling. Defer lyrics integration pending clear permission for intended app use; assess a metadata-only candidate separately for attribution/share-alike, recording identity, overlap and two independent live extraction canaries. Documentation reviewed, but no API canaries or app qualification performed. Metadata qualification on 2026-12-10: the publisher documents keyless beta JSON search, 120 anonymous requests/minute and a separate 60/minute search limit, with identifying User-Agent, attribution and CC BY-SA 4.0 for catalog data. Lyrics and cover art remain excluded and restricted to reference/identification. Bounded live metadata requests returned HTTP 200: mixed search Hatsune Miku resolved artist ID 90 and Touhou resolved album ID 200; corresponding artist/album details returned matching IDs, album release date and tracklist container. The documentation example album ID 1287 returned 404. Typed track search for Bad Apple returned zero; Lemon returned a differently titled track, so that is not an identity canary. Mixed search nests polymorphic groups; typed search uses data.results, while track results did not establish reliable performer identity. Search/resolve integration, two independent same-capability exact recording canaries, share-alike and attribution through saved/exported data, catalog overlap, and app/cloud support remain unverified. No lyrics or artwork were imported; these metadata checks do not qualify a source for activation. Follow-up 2026-12-10: two exact Japanese-title typed track searches independently returned IDs 2289 and 2290; each direct track detail returned HTTP 200, matched its title and ID, and retained album ID 200 and durations 136 and 173 seconds respectively. Both examples are from the same album, and independent artist/recording identity, rights and attribution through actual Singbook storage, wider coverage, and wider independent recording identity remain unverified. These are HTTP metadata canaries, not end-to-end app adapter canaries. Additional 2026-12-10 independent-album HTTP check: exact typed search and detail matched track ID 2560, album ID 231 and duration 327 seconds; detail exposed composer and lyricist credits, with no ISRC. Its album artist is album-level evidence only, not automatically a track performer. This supports three exact track HTTP lookups across two albums, but not verified recording identity, an end-to-end Singbook adapter, or rights/attribution persistence. Additional 2026-12-10 artist-credit qualification: exact typed searches found track 1855 (album 166) and track 3098 (album 252). Direct track detail for 1855 names an artist and featured vocalist; 3098 names a vocalist alongside composers, lyricist and instrumental performers. A third inspected track, 3083, had composer and arranger only, demonstrating that album-level artist and instrumental performer roles cannot safely fill a missing track vocalist. These HTTP checks establish role fields for examples, not exact recording identity, preservation or end-to-end app behavior."
     },
     {
       "id": "noise-song-catalog",
@@ -901,6 +901,172 @@
       ],
       "endpoint": "https://ja.chordwiki.org",
       "reason": "Japanese lyrics/chord-sheet candidate reviewed through primary documentation only. Publisher-indexed snapshots advertise roughly 27,000 charts, but the direct homepage reader omitted its dynamic count; current usable/unique size and overlap are unmeasured. Help describes ChordPro with local extensions; guidelines distinguish same-title songs by singer and request lyricist/composer/singer credits. Terms dated 26 June 2023 restrict JASRAC-managed lyrics to licensed website streaming and prohibit download/copy/print; remaining chart/source rights belong to contributors. The terms' API section concerns external YouTube services, not a verified public chart API. No chart bodies, machine extraction requests, credentials, accounts, age-gate interaction or canaries were requested. Defer automated app import/persistence/export pending explicit publisher-supported access and applicable rights, stable identity/attribution, compatible grammar and two independent live extractions plus native/cloud qualification. No source is registered or activated."
+    },
+    {
+      "id": "chordhop",
+      "name": "ChordHop Public Domain Songbook",
+      "firstSeen": "2026-12-09",
+      "lastChecked": "2026-12-09",
+      "status": "deferred",
+      "documentation": [
+        "https://www.chordhop.com/",
+        "https://www.chordhop.com/about",
+        "https://www.chordhop.com/robots.txt"
+      ],
+      "endpoint": "https://www.chordhop.com",
+      "reason": "Publisher describes a collection of public-domain hymns, folk songs and carols with newly made arrangements and transposable chords. An indexed homepage snapshot advertises 206 songs and no login; this is not an independent current catalog count or registration guarantee for an undocumented API. The publisher describes the compositions as public domain in the United States and arrangements as newly made; this does not establish a license for Singbook to copy, store or export each arrangement, or song status in every jurisdiction. On 2026-12-09 UTC, three identified local read-only GETs without retries returned 200: robots.txt allowed the user agent, while two song URLs served HTML shells with no h1 and seven scripts each. These requests did not extract songs or prove search, identity, lyrics, chords or app support. Search-indexed song pages describe generated arrangements and exhibit chord placement inside words, requiring exact source-position handling rather than inferred word boundaries. No account, media, dynamic API, source code, raw song text or further requests were used or retained. Defer pending publisher-supported automated access and arrangement reuse permission, item/jurisdiction rights, robust lyric/chord alignment and identity, two independent complete live canaries, attribution and native persistence. No source registered or activated."
+    },
+    {
+      "id": "seanmcgrathmusic",
+      "name": "Sean McGrath Music",
+      "firstSeen": "2026-12-09",
+      "lastChecked": "2026-12-09",
+      "status": "accepted",
+      "documentation": [
+        "https://seanmcgrathmusic.com/",
+        "https://seanmcgrathmusic.com/songs_and_poems/",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "endpoint": "https://seanmcgrathmusic.com",
+      "reason": "Existing registered single-artist original-song provider; current public-main bundled v11 catalog marks it active and enabled by default. This record documents additional evidence, not a new provider. Publisher explicitly offers its songs and materials under CC BY 4.0, asks credit to @seanmcgrathmusic, and links individual ChordPro downloads; no sign-in was required for the two observed files. Scope is the publisher's original songs, not a blanket grant for covers or third-party assets. On 2026-12-09 UTC an identified local robots request returned404; this does not establish a robots permission. Two publisher-linked downloads returned200 without retries: be_here_soon.pro and aint_no_rush_on_me.pro. Their title and key matched the respective publisher pages; the files contained17 and13 chord tokens. For the distinct native-parser capability, two further GETs returned200 and public-main-equivalent ChordProCodec parsed both, preserving chord token order and exact decoded body/metadata across encode/decode; two tests passed. Neither file supplied an artist or copyright directive, so automatic attribution and CC BY license provenance cannot be inferred from the file alone and must be carried explicitly from the publisher. No song text or media retained. These new observations test HTTP and parser behavior only; they do not establish current live provider search/resolve, app save/reopen, device, timing or recording-identity qualification. Existing adapter supplies source attribution and CC BY evidence; persistence and export of those fields require separate verification. Catalog coverage and current cloud reachability remain unmeasured by these checks. Preserve the existing stable ID, activation and preferences."
+    },
+    {
+      "id": "open-source-orchestrator",
+      "name": "Open Source Orchestrator community songbooks",
+      "firstSeen": "2026-12-09",
+      "lastChecked": "2026-12-10",
+      "status": "deferred",
+      "documentation": [
+        "https://github.com/ShakaLei/open-source-orchestrator/blob/ef8a5447a7610e9d4d7efcc4fb390032a29db8f7/README.md",
+        "https://github.com/ShakaLei/open-source-orchestrator/blob/ef8a5447a7610e9d4d7efcc4fb390032a29db8f7/NOTICE",
+        "https://github.com/ShakaLei/open-source-orchestrator/blob/ef8a5447a7610e9d4d7efcc4fb390032a29db8f7/catalog/index.json"
+      ],
+      "endpoint": "https://raw.githubusercontent.com/ShakaLei/open-source-orchestrator/ef8a5447a7610e9d4d7efcc4fb390032a29db8f7/catalog/index.json",
+      "reason": "Public repository songbook candidate, not present in the compiled public-main registry. Pinned upstream revision ef8a5447a7610e9d4d7efcc4fb390032a29db8f7 lists32 entries across3 artist directories; this is a small index snapshot, not verified coverage or unique recording count. Publisher states content CC BY-SA 4.0 with credit to Shaka Lei Kaumaka and the ohana, GPL-3.0 code, and earlier CC0 releases retain earlier rights; maker-specific terms and third-party carve-outs still apply. Stale repository description says CC0, so do not generalize it to current content. Index marks some chord loops artist-blessed but describes placement as a guide; other charts are unblessed machine drafts. On 2026-12-09 UTC two pinned public ChordPro file GETs returned200 without retries: Todo Es Posible and A Planet We Share As One, both title/artist matched their index entries, with12 and58 chord tokens. Two additional direct GETs exercised the distinct public-main-equivalent parser capability; both parsed, retained title/artist/key, preserved chord token order and round-tripped decoded body/metadata. No song content retained. Public reads required no account in these checks; no general API, native search/resolve, saved rights propagation, device/cloud behavior, per-file rights clearance, or actual chord timing correctness was proved. Catalog directory/file identity identifies a chart, not a recording. Defer pending bounded native search and identity checks, per-work attribution/license and draft provenance through save/export, two full provider canaries and device/cloud qualification. Do not copy upstream GPL code or elevate machine estimates to verified facts; no source registered or activated. Follow-up 2026-12-10 UTC: two additional pinned-file GETs for the distinct per-file licensing-metadata check returned200 without retries. Both checked charts contain a comment directive mentioning CC BY-SA 4.0. This supports provenance for these two files but does not independently establish author authority, resolve maker or third-party exceptions, or establish permissions for every other chart. No song text was retained."
+    },
+    {
+      "id": "openopus",
+      "name": "Open Opus classical work metadata",
+      "firstSeen": "2026-12-10",
+      "lastChecked": "2026-12-10",
+      "status": "deferred",
+      "documentation": [
+        "https://openopus.org/",
+        "https://github.com/openopus-org/openopus_api/blob/master/USAGE.md",
+        "https://github.com/openopus-org/openopus_api/blob/master/STYLE.md",
+        "https://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "endpoint": "https://api.openopus.org",
+      "reason": "Publisher documents a free anonymous API requiring no registration and links its metadata to CC0; project code has a separate GPL license. This is a classical composer/work catalog, not a lyrics, album-art or recording source: publisher explicitly says recordings are not included and its style guide groups some arrangements/editions as works. Composer portraits and third-party media rights are not established and must be excluded until separately verified. On 2026-12-10 UTC four identified local direct-work GETs returned HTTP200 JSON without retries, split between initial work-field and separate composer-identity checks: work15076 was Fantasy in C major op.17 by Robert Schumann, composer ID129; work16406 was Symphony no.5 in C minor op.67 by Ludwig van Beethoven, composer ID145. Both reported API success true, genre and work IDs; status must be checked inside JSON since docs say errors can use HTTP200. No portraits, lyrics, audio, authentication, bulk download or source documents were retained. These are HTTP field and identity observations, not two native provider/search/persistence canaries, recording identity, independent musical accuracy or coverage/overlap proof. Numerical quota, error/retry behavior, optional attribution and cloud reachability remain unverified. Defer pending bounded work-level native search/resolve, explicit composer-role and edition semantics, exact IDs, provenance, source-level attribution, persistence/export and independent device/cloud qualification. Do not copy GPL code or infer performer, recording, lyrics, art or playback timing. No registration or source activation. Follow-up 2026-12-10 UTC: two additional bounded GETs tested the distinct documented omnisearch capability. Fantasy in C major and Symphony no.5 searches each returned200 and JSON success true, including respectively work15076/Robert Schumann and work16406/Ludwig van Beethoven on the first page. These are HTTP search observations, not proof that title/composer matches establish performer, recording or edition. Independent review found the generic UI labels artist and cross-provider discovery may classify composition metadata as a song match; keep this source unregistered until composition-specific display and bidirectional discovery boundaries are implemented and tested."
+    },
+    {
+      "id": "strumsheets",
+      "name": "Strum Sheets",
+      "firstSeen": "2026-12-10",
+      "lastChecked": "2026-12-10",
+      "status": "deferred",
+      "documentation": [
+        "https://strumsheets.com/",
+        "https://strumsheets.com/about",
+        "https://strumsheets.com/terms",
+        "https://data.labs.loc.gov/jukebox/"
+      ],
+      "endpoint": "https://strumsheets.com",
+      "reason": "Primary homepage and about page describe 104 song entries with attribution and at most the first verse; six entries have attribution only, and the publisher says words and attributions are not reverified. Song chord arrangements were removed in October 2026 after source review; separate chord diagrams are not song-specific chord charts. Terms describe personal non-commercial reference use, reading and printing, and prohibit scraping that degrades service; they do not establish permission for Singbook automation, storage, export or commercial use. Public API documentation and registration or credential requirements were not found and remain unknown. The recordings section attributes its metadata to the Library of Congress National Jukebox data package, which requires separate provenance, identity and rights qualification; its presence does not establish a new independent recording source. Older indexed pages describing arrangements conflict with current publisher pages and are not current capability evidence. No song or chart bodies, API calls, extraction canaries, accounts or credentials were requested. Defer pending documented access and reuse permissions, item-specific and jurisdictional rights, stable identities, attribution, compatible capability and two independent live extraction canaries. No source registered or activated."
+    },
+    {
+      "id": "jam-jam",
+      "name": "Jam Jam",
+      "firstSeen": "2026-10-27",
+      "lastChecked": "2026-12-10",
+      "status": "deferred",
+      "documentation": [
+        "https://jam-jam.org/developers/",
+        "https://jam-jam.org/blog/api-access/",
+        "https://jam-jam.org/privacy-policy/",
+        "https://jam-jam.org/terms/"
+      ],
+      "endpoint": "https://jam-jam.org/developers/",
+      "reason": "Updates the existing Jam Jam assessment in docs/source-discovery-review-20261027.md. The developer guide describes scoped conversion of supplied files, text or URLs, personal songbook access, and songs on a specified public profile; it does not establish a globally searchable lyrics or chords catalog or permission to reuse public songs. A free account and API key are required for these account and conversion features; the formats endpoint is public. Free usage is quota-limited and shared with the account, with some features requiring Premium; exact allowances and intended commercial integration terms need confirmation. The privacy policy distinguishes conversion input deletion and up-to-24-hour result availability from queued audio retention and longer-lived audio-analysis results; optional online searches may transmit song information and short lyric excerpts to external services. Whether API flows can disable those searches needs confirmation. Terms place content rights responsibility on users; public access alone does not grant redistribution rights. Defer as a catalog source; assess any user-initiated conversion or personal notebook integration separately, including informed consent, credentials, quotas, privacy, rights, identity and two independent rights-cleared canaries. Documentation only: no API requests, song content, uploads, signup, credentials or canaries. No source registered or activated."
+    },
+    {
+      "id": "national-jukebox",
+      "name": "Library of Congress National Jukebox",
+      "firstSeen": "2026-12-10",
+      "lastChecked": "2026-12-10",
+      "status": "deferred",
+      "documentation": [
+        "https://data.labs.loc.gov/jukebox/",
+        "https://data.labs.loc.gov/jukebox/README.html",
+        "https://www.loc.gov/apis/json-and-yaml/",
+        "https://www.loc.gov/apis/json-and-yaml/working-within-limits/"
+      ],
+      "endpoint": "https://www.loc.gov/collections/national-jukebox/",
+      "reason": "Metadata-only historical recording candidate. The LC Labs package describes 5,882 1900–1922 recording records drawn from a scoped 2022 extraction, not the entire or current National Jukebox; titles, contributors, dates, matrix, take and catalog numbers are recording-level information and contributor roles must not be conflated with composers, performances or independent recordings. The publisher assumes recordings within this limited dataset public domain in the United States; composition, image, other jurisdiction and wider collection rights remain separate. The documented loc.gov JSON/YAML API requires no key or authentication and states a 20 requests/minute limit that may decrease, with blocking or CAPTCHA under load; this is distinct from the Congress.gov API. On 2026-12-10 at 02:35:44 UTC, one local metadata search returned HTTP 403 text/html; the cause is unknown, no retry or further search or detail request was made, and no credentials, audio or images were requested. No live extraction, item identity, overlap or cloud reachability has been qualified. Defer pending restored documented access, metadata-use and attribution review, correct recording/take identity and contributor roles, compatible app boundaries and two independent live search/detail canaries. No source registered or activated."
+    },
+    {
+      "id": "podillia-symbolic-corpus",
+      "name": "Symbolic Corpus of Ukrainian Folk Songs — Podillia",
+      "firstSeen": "2026-12-10",
+      "lastChecked": "2026-12-10",
+      "status": "deferred",
+      "documentation": [
+        "https://github.com/aljanaki/Symbolic_Corpus_Of_Ukrainian_Folk_Music",
+        "https://symbolic-corpus-of-ukrainian-folk-music.readthedocs.io/en/latest/",
+        "https://symbolic-corpus-of-ukrainian-folk-music.readthedocs.io/en/latest/metadata/metadata.html",
+        "https://symbolic-corpus-of-ukrainian-folk-music.readthedocs.io/en/latest/lyrics/lyrics.html",
+        "https://symbolic-corpus-of-ukrainian-folk-music.readthedocs.io/en/latest/musicxml/musicxml.html"
+      ],
+      "endpoint": "https://github.com/aljanaki/Symbolic_Corpus_Of_Ukrainian_Folk_Music",
+      "reason": "Publisher documentation describes 1,802 Ukrainian symbolic folk-song entries from the Podillia region, with MusicXML scores, separate Unicode lyric text and CSV metadata; this is a publisher count, not an independently measured unique-song or overlap count. Metadata distinguishes catalog/filename identity, performer, collector, recording year and location; these roles and individual variants must remain distinct. The publisher notes that some melody variants do not have a corresponding lyric variant. The public repository can be browsed without registration, but automated access terms, API quota and registration requirements depend on the chosen access method and are not established. Repository metadata reports no detected license, and no corpus reuse license was found in the reviewed primary documentation; a separate article license must not be assumed to license corpus files. Commercial use, app persistence/export, individual transcription, archival and performer rights remain unverified. A user-directed metadata or text import may be investigated after permissions and identity/attribution review; MusicXML is not proven compatible with Singbook chord or timed-lyrics capabilities, and no recording identity or timing may be inferred. No corpus, song bodies or audio were downloaded, no item or extraction probes were made, and no credentials were used. Defer pending documented access and rights, variant-safe parsing and persistence, attribution and two independent authorized extraction canaries. No source registered or activated."
+    },
+    {
+      "id": "europeana-search",
+      "name": "Europeana Search API",
+      "firstSeen": "2026-12-10",
+      "lastChecked": "2026-12-10",
+      "status": "deferred",
+      "documentation": [
+        "https://europeana.atlassian.net/wiki/spaces/EF/pages/2385739812",
+        "https://www.europeana.eu/en/how-to-register-for-and-manage-an-api-key",
+        "https://www.europeana.eu/en/rights/europeana-data-sources",
+        "https://www.europeana.eu/en/rights/terms-of-use"
+      ],
+      "endpoint": "https://api.europeana.eu/record/v2/search.json",
+      "reason": "European cultural heritage search candidate for sound and music-related descriptive metadata, not a documented lyrics, chords or timing source. Search records identify cultural objects and contributing institutions; recording identity, creator roles, regional coverage and source-to-song matching require qualification. Europeana states descriptive metadata is published under CC0 and encourages attribution and links to original providers; media, images and scores have separate item-level rights. An account and personal API key are needed for development; production project keys require an application and review. Documentation only: no registration, API requests, extraction canaries, credentials or app qualification. Defer pending project access, two independent live identity and metadata canaries, rights and attribution handling, compatible integration, and native/cloud validation."
+    },
+    {
+      "id": "ndl-search-historical-recordings",
+      "name": "National Diet Library Search / Historical Recordings",
+      "firstSeen": "2026-12-10",
+      "lastChecked": "2026-12-10",
+      "status": "deferred",
+      "documentation": [
+        "https://ndlsearch.ndl.go.jp/en/help/api/",
+        "https://ndlsearch.ndl.go.jp/help/api/specifications",
+        "https://ndlsearch.ndl.go.jp/help/api/provider",
+        "https://www.ndl.go.jp/en/dlib/standards/opendataset",
+        "https://www.ndl.go.jp/dlib/standards/opendataset",
+        "https://www.ndl.go.jp/en/use/reproduction"
+      ],
+      "endpoint": "https://ndlsearch.ndl.go.jp/api/sru",
+      "reason": "Japanese historical recording-reference metadata candidate. NDL documents SRU XML and OpenSearch RSS; official request examples do not show an API key. Its Historical Recordings dataset lists title, lyricist, composer, performer, label, release date, product number, genre and digital persistent ID, but the collection also includes non-music recordings. NDL describes the downloadable bibliographic dataset as public domain without procedures, excluding referenced media; this does not establish a license for all API providers. Commercial API users generally must apply except for licensed provider metadata, and the thumbnail API has separate requirements; attribution and access conditions apply. A single public metadata ZIP request returned HTTP 200 on 10 December 2026; two distinct PID rows extracted from its one TSV had overlapping product numbers and missing dates, demonstrating that catalog number alone is not identity. No media or general API was requested; these samples are not independent app extraction canaries. Defer pending provider-specific access/rights, explicit recording identity and role handling, two independent live app canaries, compatible integration, and native/cloud validation."
+    },
+    {
+      "id": "songline-songbook",
+      "name": "Songline public-domain songbook",
+      "firstSeen": "2026-12-10",
+      "lastChecked": "2026-12-10",
+      "status": "deferred",
+      "documentation": [
+        "https://github.com/mbhewitt/songline",
+        "https://github.com/mbhewitt/songline/blob/main/docs/song-format.md",
+        "https://github.com/mbhewitt/songline/blob/main/CONTRIBUTING.md",
+        "https://github.com/mbhewitt/songline/blob/578df2c44b81ddee812079407372edb4914ba14c/songs/amazing_grace.txt",
+        "https://github.com/mbhewitt/songline/blob/578df2c44b81ddee812079407372edb4914ba14c/songs/twinkle_twinkle.txt"
+      ],
+      "endpoint": "https://github.com/mbhewitt/songline",
+      "reason": "Small curated songbook candidate with documented text-to-JSON conversion, bar chords, note-linked lyric syllables, key, tempo and meter. Timing is score-relative and does not establish synchronization to a particular recording. The maintainer describes bundled songs as public domain and requires source provenance and free arrangements; original contributions are under project MIT terms. Per-work words, tune and arrangement rights in intended territories remain to be verified before persistence or export. Public repository clone is documented without an account; supported third-party API and automated polling terms are not established. One shallow public clone at commit 578df2c44b81ddee812079407372edb4914ba14c and local reference-tool conversion of two distinct songs succeeded; upstream converter tests also passed. Generated JSON omits the item provenance comments, so those must be retained separately. The clone checked out bundled piano sample files, which were not opened, played or imported. Two static conversion samples are not app extraction, recording timing, native or cloud qualification. Defer pending item-specific rights, bounded compatible import, provenance/notices and app save/export qualification."
     }
   ]
 }
