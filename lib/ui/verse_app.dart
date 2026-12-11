@@ -509,6 +509,13 @@ class _VerseAppShellState extends State<VerseAppShell>
 
   Future<void> _goBack() async {
     final state = widget.controller.state;
+    if (state.route == VerseRoute.main &&
+        state.activeTab == VerseTab.home &&
+        state.compositionWorkDetails != null) {
+      _disarmExitBack();
+      widget.controller.closeCompositionWork();
+      return;
+    }
     if (state.route == VerseRoute.reader && _playerFullScreen) {
       _setPlayerFullScreen(false);
       return;
@@ -784,7 +791,7 @@ class _VerseAppShellState extends State<VerseAppShell>
         (size.width >= 600 || (size.width >= 500 && size.height <= 600)) &&
         availableNavigationHeight >= railHeight;
     return PopScope(
-      canPop: homeRoot && !comparisonMode && _exitBackArmed,
+      canPop: homeRoot && !comparisonMode && state.compositionWorkDetails == null && _exitBackArmed,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _requestBack();
       },

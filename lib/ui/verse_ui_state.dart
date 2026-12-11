@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'composition_work_details_state.dart';
 
 import '../domain/acousticbrainz_analysis.dart';
 import '../sync/sync_provider.dart';
@@ -286,13 +287,16 @@ class SearchReferenceData {
     this.artworkUrl,
     this.matchReason,
     this.isHistoricalText = false,
+    this.isComposition = false,
+    this.composer,
     this.sourceNames = const [],
     this.sourceVariantLabel,
   });
   final String id, title, artist, providerId, providerName;
   final String? album, artworkUrl, matchReason;
   final double? durationSeconds;
-  final bool isHistoricalText;
+  final bool isHistoricalText, isComposition;
+  final String? composer;
 
   /// Publisher's literal label for the selected source text, not a language
   /// or recording claim. This stays separate from the work's title and album.
@@ -483,6 +487,7 @@ class VerseUiState {
     this.searchState = LoadState.idle,
     this.searchError,
     this.comparison,
+    this.compositionWorkDetails,
     this.recent = const [],
     this.recentHasMore = false,
     this.loadingMoreRecent = false,
@@ -564,6 +569,7 @@ class VerseUiState {
       searchState = o.searchState,
       searchError = o.searchError,
       comparison = o.comparison,
+      compositionWorkDetails = o.compositionWorkDetails,
       recent = o.recent,
       recentHasMore = o.recentHasMore,
       loadingMoreRecent = o.loadingMoreRecent,
@@ -638,6 +644,7 @@ class VerseUiState {
   final LoadState searchState;
   final String? searchError;
   final SearchComparisonData? comparison;
+  final CompositionWorkDetailsState? compositionWorkDetails;
   final List<RecentItemData> recent;
   final bool recentHasMore, loadingMoreRecent;
   final List<SongCardData> songs;
@@ -748,6 +755,8 @@ abstract class VerseUiController extends ChangeNotifier {
   void clearHistory();
   Future<void> selectReference(SearchReferenceData reference);
   Future<void> retrySelectedSongDiscovery() async {}
+  Future<void> retryCompositionWork() async {}
+  void closeCompositionWork() {}
   void selectVersion(String versionId);
   Future<void> saveSelectedVersion();
   Future<void> saveVersion(String versionId) {
