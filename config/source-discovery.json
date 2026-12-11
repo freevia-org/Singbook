@@ -1003,6 +1003,22 @@
       ],
       "endpoint": "https://www.loc.gov/collections/national-jukebox/",
       "reason": "Metadata-only historical recording candidate. The LC Labs package describes 5,882 1900–1922 recording records drawn from a scoped 2022 extraction, not the entire or current National Jukebox; titles, contributors, dates, matrix, take and catalog numbers are recording-level information and contributor roles must not be conflated with composers, performances or independent recordings. The publisher assumes recordings within this limited dataset public domain in the United States; composition, image, other jurisdiction and wider collection rights remain separate. The documented loc.gov JSON/YAML API requires no key or authentication and states a 20 requests/minute limit that may decrease, with blocking or CAPTCHA under load; this is distinct from the Congress.gov API. On 2026-12-10 at 02:35:44 UTC, one local metadata search returned HTTP 403 text/html; the cause is unknown, no retry or further search or detail request was made, and no credentials, audio or images were requested. No live extraction, item identity, overlap or cloud reachability has been qualified. Defer pending restored documented access, metadata-use and attribution review, correct recording/take identity and contributor roles, compatible app boundaries and two independent live search/detail canaries. No source registered or activated."
+    },
+    {
+      "id": "podillia-symbolic-corpus",
+      "name": "Symbolic Corpus of Ukrainian Folk Songs — Podillia",
+      "firstSeen": "2026-12-10",
+      "lastChecked": "2026-12-10",
+      "status": "deferred",
+      "documentation": [
+        "https://github.com/aljanaki/Symbolic_Corpus_Of_Ukrainian_Folk_Music",
+        "https://symbolic-corpus-of-ukrainian-folk-music.readthedocs.io/en/latest/",
+        "https://symbolic-corpus-of-ukrainian-folk-music.readthedocs.io/en/latest/metadata/metadata.html",
+        "https://symbolic-corpus-of-ukrainian-folk-music.readthedocs.io/en/latest/lyrics/lyrics.html",
+        "https://symbolic-corpus-of-ukrainian-folk-music.readthedocs.io/en/latest/musicxml/musicxml.html"
+      ],
+      "endpoint": "https://github.com/aljanaki/Symbolic_Corpus_Of_Ukrainian_Folk_Music",
+      "reason": "Publisher documentation describes 1,802 Ukrainian symbolic folk-song entries from the Podillia region, with MusicXML scores, separate Unicode lyric text and CSV metadata; this is a publisher count, not an independently measured unique-song or overlap count. Metadata distinguishes catalog/filename identity, performer, collector, recording year and location; these roles and individual variants must remain distinct. The publisher notes that some melody variants do not have a corresponding lyric variant. The public repository can be browsed without registration, but automated access terms, API quota and registration requirements depend on the chosen access method and are not established. Repository metadata reports no detected license, and no corpus reuse license was found in the reviewed primary documentation; a separate article license must not be assumed to license corpus files. Commercial use, app persistence/export, individual transcription, archival and performer rights remain unverified. A user-directed metadata or text import may be investigated after permissions and identity/attribution review; MusicXML is not proven compatible with Singbook chord or timed-lyrics capabilities, and no recording identity or timing may be inferred. No corpus, song bodies or audio were downloaded, no item or extraction probes were made, and no credentials were used. Defer pending documented access and rights, variant-safe parsing and persistence, attribution and two independent authorized extraction canaries. No source registered or activated."
     }
   ]
 }
