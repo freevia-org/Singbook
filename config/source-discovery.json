@@ -1019,6 +1019,54 @@
       ],
       "endpoint": "https://github.com/aljanaki/Symbolic_Corpus_Of_Ukrainian_Folk_Music",
       "reason": "Publisher documentation describes 1,802 Ukrainian symbolic folk-song entries from the Podillia region, with MusicXML scores, separate Unicode lyric text and CSV metadata; this is a publisher count, not an independently measured unique-song or overlap count. Metadata distinguishes catalog/filename identity, performer, collector, recording year and location; these roles and individual variants must remain distinct. The publisher notes that some melody variants do not have a corresponding lyric variant. The public repository can be browsed without registration, but automated access terms, API quota and registration requirements depend on the chosen access method and are not established. Repository metadata reports no detected license, and no corpus reuse license was found in the reviewed primary documentation; a separate article license must not be assumed to license corpus files. Commercial use, app persistence/export, individual transcription, archival and performer rights remain unverified. A user-directed metadata or text import may be investigated after permissions and identity/attribution review; MusicXML is not proven compatible with Singbook chord or timed-lyrics capabilities, and no recording identity or timing may be inferred. No corpus, song bodies or audio were downloaded, no item or extraction probes were made, and no credentials were used. Defer pending documented access and rights, variant-safe parsing and persistence, attribution and two independent authorized extraction canaries. No source registered or activated."
+    },
+    {
+      "id": "europeana-search",
+      "name": "Europeana Search API",
+      "firstSeen": "2026-12-10",
+      "lastChecked": "2026-12-10",
+      "status": "deferred",
+      "documentation": [
+        "https://europeana.atlassian.net/wiki/spaces/EF/pages/2385739812",
+        "https://www.europeana.eu/en/how-to-register-for-and-manage-an-api-key",
+        "https://www.europeana.eu/en/rights/europeana-data-sources",
+        "https://www.europeana.eu/en/rights/terms-of-use"
+      ],
+      "endpoint": "https://api.europeana.eu/record/v2/search.json",
+      "reason": "European cultural heritage search candidate for sound and music-related descriptive metadata, not a documented lyrics, chords or timing source. Search records identify cultural objects and contributing institutions; recording identity, creator roles, regional coverage and source-to-song matching require qualification. Europeana states descriptive metadata is published under CC0 and encourages attribution and links to original providers; media, images and scores have separate item-level rights. An account and personal API key are needed for development; production project keys require an application and review. Documentation only: no registration, API requests, extraction canaries, credentials or app qualification. Defer pending project access, two independent live identity and metadata canaries, rights and attribution handling, compatible integration, and native/cloud validation."
+    },
+    {
+      "id": "ndl-search-historical-recordings",
+      "name": "National Diet Library Search / Historical Recordings",
+      "firstSeen": "2026-12-10",
+      "lastChecked": "2026-12-10",
+      "status": "deferred",
+      "documentation": [
+        "https://ndlsearch.ndl.go.jp/en/help/api/",
+        "https://ndlsearch.ndl.go.jp/help/api/specifications",
+        "https://ndlsearch.ndl.go.jp/help/api/provider",
+        "https://www.ndl.go.jp/en/dlib/standards/opendataset",
+        "https://www.ndl.go.jp/dlib/standards/opendataset",
+        "https://www.ndl.go.jp/en/use/reproduction"
+      ],
+      "endpoint": "https://ndlsearch.ndl.go.jp/api/sru",
+      "reason": "Japanese historical recording-reference metadata candidate. NDL documents SRU XML and OpenSearch RSS; official request examples do not show an API key. Its Historical Recordings dataset lists title, lyricist, composer, performer, label, release date, product number, genre and digital persistent ID, but the collection also includes non-music recordings. NDL describes the downloadable bibliographic dataset as public domain without procedures, excluding referenced media; this does not establish a license for all API providers. Commercial API users generally must apply except for licensed provider metadata, and the thumbnail API has separate requirements; attribution and access conditions apply. A single public metadata ZIP request returned HTTP 200 on 10 December 2026; two distinct PID rows extracted from its one TSV had overlapping product numbers and missing dates, demonstrating that catalog number alone is not identity. No media or general API was requested; these samples are not independent app extraction canaries. Defer pending provider-specific access/rights, explicit recording identity and role handling, two independent live app canaries, compatible integration, and native/cloud validation."
+    },
+    {
+      "id": "songline-songbook",
+      "name": "Songline public-domain songbook",
+      "firstSeen": "2026-12-10",
+      "lastChecked": "2026-12-10",
+      "status": "deferred",
+      "documentation": [
+        "https://github.com/mbhewitt/songline",
+        "https://github.com/mbhewitt/songline/blob/main/docs/song-format.md",
+        "https://github.com/mbhewitt/songline/blob/main/CONTRIBUTING.md",
+        "https://github.com/mbhewitt/songline/blob/578df2c44b81ddee812079407372edb4914ba14c/songs/amazing_grace.txt",
+        "https://github.com/mbhewitt/songline/blob/578df2c44b81ddee812079407372edb4914ba14c/songs/twinkle_twinkle.txt"
+      ],
+      "endpoint": "https://github.com/mbhewitt/songline",
+      "reason": "Small curated songbook candidate with documented text-to-JSON conversion, bar chords, note-linked lyric syllables, key, tempo and meter. Timing is score-relative and does not establish synchronization to a particular recording. The maintainer describes bundled songs as public domain and requires source provenance and free arrangements; original contributions are under project MIT terms. Per-work words, tune and arrangement rights in intended territories remain to be verified before persistence or export. Public repository clone is documented without an account; supported third-party API and automated polling terms are not established. One shallow public clone at commit 578df2c44b81ddee812079407372edb4914ba14c and local reference-tool conversion of two distinct songs succeeded; upstream converter tests also passed. Generated JSON omits the item provenance comments, so those must be retained separately. The clone checked out bundled piano sample files, which were not opened, played or imported. Two static conversion samples are not app extraction, recording timing, native or cloud qualification. Defer pending item-specific rights, bounded compatible import, provenance/notices and app save/export qualification."
     }
   ]
 }
