@@ -1067,6 +1067,21 @@
       ],
       "endpoint": "https://github.com/mbhewitt/songline",
       "reason": "Small curated songbook candidate with documented text-to-JSON conversion, bar chords, note-linked lyric syllables, key, tempo and meter. Timing is score-relative and does not establish synchronization to a particular recording. The maintainer describes bundled songs as public domain and requires source provenance and free arrangements; original contributions are under project MIT terms. Per-work words, tune and arrangement rights in intended territories remain to be verified before persistence or export. Public repository clone is documented without an account; supported third-party API and automated polling terms are not established. One shallow public clone at commit 578df2c44b81ddee812079407372edb4914ba14c and local reference-tool conversion of two distinct songs succeeded; upstream converter tests also passed. Generated JSON omits the item provenance comments, so those must be retained separately. The clone checked out bundled piano sample files, which were not opened, played or imported. Two static conversion samples are not app extraction, recording timing, native or cloud qualification. Defer pending item-specific rights, bounded compatible import, provenance/notices and app save/export qualification."
+    },
+    {
+      "id": "loc-traditional-music-spoken-word-cards",
+      "name": "Library of Congress Traditional Music and Spoken Word Card Catalog",
+      "firstSeen": "2026-12-12",
+      "lastChecked": "2026-12-12",
+      "status": "deferred",
+      "documentation": [
+        "https://www.loc.gov/collections/traditional-music-and-spoken-word/about-this-collection/",
+        "https://www.loc.gov/collections/traditional-music-and-spoken-word/about-this-collection/rights-and-access/",
+        "https://www.loc.gov/apis/json-and-yaml/working-within-limits/",
+        "https://www.loc.gov/item/afc9999005.6228/"
+      ],
+      "endpoint": "https://www.loc.gov/collections/traditional-music-and-spoken-word/",
+      "reason": "Separate American Folklife Center index of US and international folk performances; cards are descriptive records, not recordings or evidence of lyric or chord availability. The Library identifies catalog cards as public domain and requests credit; underlying recordings and represented works require separate rights review. Its public JSON API requires no account or key and currently sets a 20 requests per minute limit, potentially lower under load. Overlaps the existing National Jukebox discovery only as a Library of Congress collection; this index is a separate collection. Deferred pending two independent app extraction canaries, performer versus recordist identity checks, native compatibility, attribution and item-specific rights; no app extraction or recording access qualified."
     }
   ]
 }
