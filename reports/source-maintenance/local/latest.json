@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 27,
-  "measuredAt": "2026-12-14T06:59:43.091433Z",
+  "measuredAt": "2026-12-15T06:59:54.133642Z",
   "offline": false,
   "summary": {
     "healthy": 24,
@@ -235,7 +235,7 @@
         {
           "id": "wonderwall-oasis-studio",
           "status": "healthy",
-          "candidateId": "sha256:bd497d65da155996",
+          "candidateId": "sha256:ad5556970e586d6e",
           "providerId": "lyricsovh",
           "bodyCharacters": 1307,
           "metadataFields": [
@@ -2066,13 +2066,13 @@
         "databaseLag": {}
       },
       "musicbrainz.org": {
-        "requests": 9,
+        "requests": 7,
         "statuses": {
           "200": 6,
-          "503": 3
+          "503": 1
         },
         "retryAfterSeconds": {
-          "1": 3
+          "1": 1
         },
         "databaseLag": {}
       },
@@ -2208,7 +2208,7 @@
     "separateFileImportPhase": "see separate dated host test report; native picker untested"
   },
   "comparisonEvidence": {
-    "priorLocalMeasuredAt": "2026-12-13T07:01:39Z",
+    "priorLocalMeasuredAt": "2026-12-14T06:59:43Z",
     "priorLocalSourceCommit": "4391cd6ace12e3b3aaba2ce10acc5384f7e2d770",
     "priorLocalSummary": {
       "healthy": 24,
@@ -2225,6 +2225,7 @@
     "cloudStatus": "environment_unavailable; zero current probes; historical December 4 live run used v10"
   },
   "roadblocks": [
+    "Welsh Ballads Online discovery page returned a verification challenge; not bypassed, access and reuse unverified.",
     "Better Lyrics ambiguous candidate: no selection inferred; coverage unverified.",
     "Chordie returned empty search results; unavailable without proof of a schema regression.",
     "Wikisource file import capability unverified despite healthy search and lyrics.",
