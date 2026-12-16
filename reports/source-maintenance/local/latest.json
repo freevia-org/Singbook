@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 27,
-  "measuredAt": "2026-12-15T06:59:54.133642Z",
+  "measuredAt": "2026-12-16T06:58:34.341532Z",
   "offline": false,
   "summary": {
     "healthy": 24,
@@ -235,7 +235,7 @@
         {
           "id": "wonderwall-oasis-studio",
           "status": "healthy",
-          "candidateId": "sha256:ad5556970e586d6e",
+          "candidateId": "sha256:6a308ef281fcb89f",
           "providerId": "lyricsovh",
           "bodyCharacters": 1307,
           "metadataFields": [
@@ -2066,13 +2066,13 @@
         "databaseLag": {}
       },
       "musicbrainz.org": {
-        "requests": 7,
+        "requests": 8,
         "statuses": {
           "200": 6,
-          "503": 1
+          "503": 2
         },
         "retryAfterSeconds": {
-          "1": 1
+          "1": 2
         },
         "databaseLag": {}
       },
@@ -2208,7 +2208,7 @@
     "separateFileImportPhase": "see separate dated host test report; native picker untested"
   },
   "comparisonEvidence": {
-    "priorLocalMeasuredAt": "2026-12-14T06:59:43Z",
+    "priorLocalMeasuredAt": "2026-12-15T06:59:54Z",
     "priorLocalSourceCommit": "4391cd6ace12e3b3aaba2ce10acc5384f7e2d770",
     "priorLocalSummary": {
       "healthy": 24,
@@ -2221,11 +2221,10 @@
       "disabled": 5
     },
     "priorHistoricalGeniusRecheck": "healthy after dedicated credential setup",
-    "cloudStatusObservedAt": "2026-12-14T06:55:10Z",
+    "cloudStatusObservedAt": "2026-12-15T07:04:47Z",
     "cloudStatus": "environment_unavailable; zero current probes; historical December 4 live run used v10"
   },
   "roadblocks": [
-    "Welsh Ballads Online discovery page returned a verification challenge; not bypassed, access and reuse unverified.",
     "Better Lyrics ambiguous candidate: no selection inferred; coverage unverified.",
     "Chordie returned empty search results; unavailable without proof of a schema regression.",
     "Wikisource file import capability unverified despite healthy search and lyrics.",
@@ -2233,6 +2232,6 @@
     "Ozbcoz native picker and other untested import paths remain unverified.",
     "LRCLIB installed-app word timing and source-specific rights remain unverified.",
     "Pisni, OpenScore Lieder, Wikibooks Liederbuch, CDCat and Orchestrator remain disabled pending qualification.",
-    "Managed-cloud December 14 environment unavailable with zero probes; not current cloud source health."
+    "Managed-cloud December 15 environment unavailable with zero probes; not current cloud source health."
   ]
 }
