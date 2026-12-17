@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 27,
-  "measuredAt": "2026-12-16T06:58:34.341532Z",
+  "measuredAt": "2026-12-17T06:58:58.361077Z",
   "offline": false,
   "summary": {
     "healthy": 24,
@@ -235,9 +235,9 @@
         {
           "id": "wonderwall-oasis-studio",
           "status": "healthy",
-          "candidateId": "sha256:6a308ef281fcb89f",
+          "candidateId": "sha256:66b627230c199ea6",
           "providerId": "lyricsovh",
-          "bodyCharacters": 1307,
+          "bodyCharacters": 1316,
           "metadataFields": [
             "album",
             "artworkUrl",
@@ -2208,7 +2208,7 @@
     "separateFileImportPhase": "see separate dated host test report; native picker untested"
   },
   "comparisonEvidence": {
-    "priorLocalMeasuredAt": "2026-12-15T06:59:54Z",
+    "priorLocalMeasuredAt": "2026-12-16T06:58:34Z",
     "priorLocalSourceCommit": "4391cd6ace12e3b3aaba2ce10acc5384f7e2d770",
     "priorLocalSummary": {
       "healthy": 24,
@@ -2221,8 +2221,8 @@
       "disabled": 5
     },
     "priorHistoricalGeniusRecheck": "healthy after dedicated credential setup",
-    "cloudStatusObservedAt": "2026-12-15T07:04:47Z",
-    "cloudStatus": "environment_unavailable; zero current probes; historical December 4 live run used v10"
+    "cloudStatusObservedAt": "2026-12-16T07:04:36Z",
+    "cloudStatus": "recovered managed-cloud mixed v2 and selected v12 measurements, 21 healthy, five network or upstream transient errors; not a single full v12 run"
   },
   "roadblocks": [
     "Better Lyrics ambiguous candidate: no selection inferred; coverage unverified.",
@@ -2232,6 +2232,6 @@
     "Ozbcoz native picker and other untested import paths remain unverified.",
     "LRCLIB installed-app word timing and source-specific rights remain unverified.",
     "Pisni, OpenScore Lieder, Wikibooks Liederbuch, CDCat and Orchestrator remain disabled pending qualification.",
-    "Managed-cloud December 15 environment unavailable with zero probes; not current cloud source health."
+    "Managed-cloud December 16 recovered but Genius, Ultimate Guitar, YouTube Music and Chordie network attempts failed without HTTP status; LyricsPlus HTTP 530 and Ozbcoz import HTTP 400. Mixed v2 and selected v12 phases are not a full v12 suite."
   ]
 }
