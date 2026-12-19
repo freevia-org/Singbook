@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 27,
-  "measuredAt": "2026-12-18T06:59:11.601775Z",
+  "measuredAt": "2026-12-19T07:06:24.908342Z",
   "offline": false,
   "summary": {
-    "healthy": 24,
+    "healthy": 23,
     "coverage_gap": 1,
     "import_only": 1,
     "unavailable": 1,
     "retired": 1,
+    "transient_error": 2,
     "partial_coverage": 1,
-    "transient_error": 1,
     "disabled": 5
   },
   "sources": [
@@ -235,7 +235,7 @@
         {
           "id": "wonderwall-oasis-studio",
           "status": "healthy",
-          "candidateId": "sha256:a58a1170940cf0b0",
+          "candidateId": "sha256:2498be31ccb4f6d0",
           "providerId": "lyricsovh",
           "bodyCharacters": 1307,
           "metadataFields": [
@@ -675,15 +675,16 @@
     {
       "id": "musicbrainz",
       "name": "MusicBrainz",
-      "status": "healthy",
+      "status": "transient_error",
       "coverage": {
-        "status": "complete",
+        "status": "partial",
         "verifiedCapabilities": [
-          "artwork",
           "catalog",
           "metadata"
         ],
-        "unverifiedCapabilities": []
+        "unverifiedCapabilities": [
+          "artwork"
+        ]
       },
       "probes": [
         {
@@ -714,68 +715,33 @@
         },
         {
           "id": "exact-release-artwork-b5558485-68a8-4c6c-8283-60e6ae940e06",
-          "status": "healthy",
-          "candidateId": "b5558485-68a8-4c6c-8283-60e6ae940e06",
-          "providerId": "musicbrainz",
-          "bodyCharacters": 0,
-          "metadataFields": [
-            "album",
-            "artistCredits",
-            "artworkAssets",
-            "artworkUrl",
-            "durationSeconds",
-            "identityScope",
-            "isrcs",
-            "musicbrainzRecordingId",
+          "status": "transient_error",
+          "reason": "timeout",
+          "capability": "artwork",
+          "recordingMetadataAvailable": true,
+          "missingMetadataFields": [
             "musicbrainzReleaseId",
-            "musicbrainzWorks",
-            "relationships",
-            "releases"
+            "artworkUrl",
+            "artworkAssets"
           ],
-          "verifiedCapabilities": [
-            "artwork",
-            "metadata"
-          ],
-          "timingTrackCount": 0,
-          "timingGranularities": [],
-          "timingRawRetained": false,
-          "hasChords": false,
-          "artworkEvidence": "source_declared_location_and_provenance",
-          "artworkImageBytesValidated": false
+          "missingIdentityFields": [
+            "album"
+          ]
         },
         {
           "id": "exact-release-artwork-b5d7d380-f43a-4c1f-a5de-694150b093ac",
-          "status": "healthy",
-          "candidateId": "b5d7d380-f43a-4c1f-a5de-694150b093ac",
-          "providerId": "musicbrainz",
-          "bodyCharacters": 0,
-          "metadataFields": [
-            "album",
-            "artistCredits",
-            "artworkAssets",
-            "artworkUrl",
-            "credits",
-            "durationSeconds",
-            "identityScope",
-            "isrcs",
-            "mediaLinks",
-            "musicbrainzRecordingId",
+          "status": "transient_error",
+          "reason": "timeout",
+          "capability": "artwork",
+          "recordingMetadataAvailable": true,
+          "missingMetadataFields": [
             "musicbrainzReleaseId",
-            "musicbrainzWorks",
-            "relationships",
-            "releases",
-            "writers"
+            "artworkUrl",
+            "artworkAssets"
           ],
-          "verifiedCapabilities": [
-            "artwork",
-            "metadata"
-          ],
-          "timingTrackCount": 0,
-          "timingGranularities": [],
-          "timingRawRetained": false,
-          "hasChords": false,
-          "artworkEvidence": "source_declared_location_and_provenance",
-          "artworkImageBytesValidated": false
+          "missingIdentityFields": [
+            "album"
+          ]
         }
       ]
     },
@@ -1951,7 +1917,7 @@
     }
   ],
   "httpDiagnostics": {
-    "networkFailures": 0,
+    "networkFailures": 2,
     "hosts": {
       "acousticbrainz.org": {
         "requests": 4,
@@ -2068,7 +2034,7 @@
       "musicbrainz.org": {
         "requests": 9,
         "statuses": {
-          "200": 6,
+          "200": 4,
           "503": 3
         },
         "retryAfterSeconds": {
@@ -2209,7 +2175,7 @@
     "separateFileImportPhase": "see separate dated host test report; native picker untested"
   },
   "comparisonEvidence": {
-    "priorLocalMeasuredAt": "2026-12-17T06:58:58Z",
+    "priorLocalMeasuredAt": "2026-12-18T06:59:11Z",
     "priorLocalSourceCommit": "4391cd6ace12e3b3aaba2ce10acc5384f7e2d770",
     "priorLocalSummary": {
       "healthy": 24,
@@ -2222,11 +2188,11 @@
       "disabled": 5
     },
     "priorHistoricalGeniusRecheck": "healthy after dedicated credential setup",
-    "cloudStatusObservedAt": "2026-12-17T07:03:10Z",
-    "cloudStatus": "recovered managed-cloud mixed v2 and selected v12 measurements, 21 healthy, five network or upstream transient errors; not a single full v12 run"
+    "cloudStatusObservedAt": "2026-12-19T07:05:19Z",
+    "cloudStatus": "managed-cloud mixed v2 and selected v12 measurements: 20 healthy, six transient errors; not a single full v12 run"
   },
   "roadblocks": [
-    "County Clare discovery item page presented a verification challenge; not bypassed, access and reuse unverified.",
+    "MusicBrainz recording metadata passed but both release artwork canaries timed out; artwork unverified, transient failure retained.",
     "Better Lyrics ambiguous candidate: no selection inferred; coverage unverified.",
     "Chordie returned empty search results; unavailable without proof of a schema regression.",
     "Wikisource file import capability unverified despite healthy search and lyrics.",
@@ -2234,6 +2200,6 @@
     "Ozbcoz native picker and other untested import paths remain unverified.",
     "LRCLIB installed-app word timing and source-specific rights remain unverified.",
     "Pisni, OpenScore Lieder, Wikibooks Liederbuch, CDCat and Orchestrator remain disabled pending qualification.",
-    "Managed-cloud December 17 recovered but Genius, Ultimate Guitar, YouTube Music and Chordie network attempts failed without HTTP status; LyricsPlus HTTP 530 and Ozbcoz import HTTP 400. Mixed v2 and selected v12 phases are not a full v12 suite."
+    "Managed-cloud December 19: Genius, Ultimate Guitar, YouTube Music and Chordie network attempts failed without HTTP status; LyricsPlus HTTP 530, MusicBrainz catalog retries HTTP 503 and Ozbcoz import HTTP 400. MusicBrainz direct artwork canaries passed. Mixed v2 and selected v12 phases are not a full v12 suite."
   ]
 }
