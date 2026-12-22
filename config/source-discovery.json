@@ -1067,6 +1067,18 @@
       ],
       "endpoint": "https://github.com/mbhewitt/songline",
       "reason": "Small curated songbook candidate with documented text-to-JSON conversion, bar chords, note-linked lyric syllables, key, tempo and meter. Timing is score-relative and does not establish synchronization to a particular recording. The maintainer describes bundled songs as public domain and requires source provenance and free arrangements; original contributions are under project MIT terms. Per-work words, tune and arrangement rights in intended territories remain to be verified before persistence or export. Public repository clone is documented without an account; supported third-party API and automated polling terms are not established. One shallow public clone at commit 578df2c44b81ddee812079407372edb4914ba14c and local reference-tool conversion of two distinct songs succeeded; upstream converter tests also passed. Generated JSON omits the item provenance comments, so those must be retained separately. The clone checked out bundled piano sample files, which were not opened, played or imported. Two static conversion samples are not app extraction, recording timing, native or cloud qualification. Defer pending item-specific rights, bounded compatible import, provenance/notices and app save/export qualification."
+    },
+    {
+      "id": "ibadan-african-studies-sound-vision",
+      "name": "University of Ibadan Archive of Sound and Vision",
+      "firstSeen": "2026-12-22",
+      "lastChecked": "2026-12-22",
+      "status": "deferred",
+      "documentation": [
+        "https://iasuiarchive.com/"
+      ],
+      "endpoint": "https://iasuiarchive.com/",
+      "reason": "The Institute of African Studies at the University of Ibadan describes a digital archive with African songs and poetry and audio, video and PDF materials. Public description does not establish machine-readable lyrics, recording identity, item rights or a licence for app import. Automated-access terms, integration API and registration requirements remain unverified. Deferred pending institutional and rights-holder clarification, attribution and identity checks, compatible adapter and two independent app extraction canaries. No provider activated."
     }
   ]
 }
