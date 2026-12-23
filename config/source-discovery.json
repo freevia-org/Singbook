@@ -1067,6 +1067,20 @@
       ],
       "endpoint": "https://github.com/mbhewitt/songline",
       "reason": "Small curated songbook candidate with documented text-to-JSON conversion, bar chords, note-linked lyric syllables, key, tempo and meter. Timing is score-relative and does not establish synchronization to a particular recording. The maintainer describes bundled songs as public domain and requires source provenance and free arrangements; original contributions are under project MIT terms. Per-work words, tune and arrangement rights in intended territories remain to be verified before persistence or export. Public repository clone is documented without an account; supported third-party API and automated polling terms are not established. One shallow public clone at commit 578df2c44b81ddee812079407372edb4914ba14c and local reference-tool conversion of two distinct songs succeeded; upstream converter tests also passed. Generated JSON omits the item provenance comments, so those must be retained separately. The clone checked out bundled piano sample files, which were not opened, played or imported. Two static conversion samples are not app extraction, recording timing, native or cloud qualification. Defer pending item-specific rights, bounded compatible import, provenance/notices and app save/export qualification."
+    },
+    {
+      "id": "tobar-an-dualchais",
+      "name": "Tobar an Dualchais / Kist o Riches",
+      "firstSeen": "2026-12-16",
+      "lastChecked": "2026-12-23",
+      "status": "deferred",
+      "documentation": [
+        "https://gaelic.ed.ac.uk/gaelic-collections/tobar-an-dualchais-kist-o-riches",
+        "https://www.smo.uhi.ac.uk/clar-ur-nan-oran-gaidhlig-air-a-chruthachadh-le-tobar-an-dualchais-agus-am-bbc/?lang=en",
+        "https://www.tobarandualchais.co.uk/"
+      ],
+      "endpoint": "https://www.tobarandualchais.co.uk/",
+      "reason": "University of Edinburgh describes a searchable collection of oral recordings including Scottish Gaelic and Scots songs and music. A February 2026 publisher announcement describes a Gaelic song portal with lyrics and recordings; the article page returned a verification challenge on this review, while indexed primary text remained available. This does not establish app import rights, chord availability or recording identity. Integration API, automated-access terms, registration requirements, recording and item rights, identity and attribution remain unverified. Deferred pending publisher access clarification, item-specific rights, compatible adapter and two independent app extraction canaries. No provider activated."
     }
   ]
 }
