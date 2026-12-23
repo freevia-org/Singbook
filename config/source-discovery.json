@@ -1072,11 +1072,11 @@
       "id": "tobar-an-dualchais",
       "name": "Tobar an Dualchais / Kist o Riches",
       "firstSeen": "2026-12-16",
-      "lastChecked": "2026-12-16",
+      "lastChecked": "2026-12-23",
       "status": "deferred",
       "documentation": [
         "https://gaelic.ed.ac.uk/gaelic-collections/tobar-an-dualchais-kist-o-riches",
-      "https://www.smo.uhi.ac.uk/clar-ur-nan-oran-gaidhlig-air-a-chruthachadh-le-tobar-an-dualchais-agus-am-bbc/?lang=en",
+        "https://www.smo.uhi.ac.uk/clar-ur-nan-oran-gaidhlig-air-a-chruthachadh-le-tobar-an-dualchais-agus-am-bbc/?lang=en",
         "https://www.tobarandualchais.co.uk/"
       ],
       "endpoint": "https://www.tobarandualchais.co.uk/",
