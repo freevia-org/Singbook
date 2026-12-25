@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "runtime": "host-flutter-test",
+  "measuredAt": "2026-12-25T07:04:00.002370Z",
+  "userLibraryAccessed": false,
+  "documentsRetained": false,
+  "httpDiagnostics": {
+    "networkFailures": 0,
+    "hosts": {
+      "ozbcoz.com": {
+        "requests": 1,
+        "statuses": {
+          "400": 1
+        },
+        "retryAfterSeconds": {},
+        "databaseLag": {}
+      }
+    }
+  },
+  "probes": [
+    {
+      "id": "sha256:c4ac5b91b3d9f98b",
+      "source": "ozbcoz",
+      "expectedTitle": "Wild Rover [C]",
+      "expectedArtist": "The Dubliners",
+      "measuredAt": "2026-12-25T07:03:59.981137Z",
+      "nativeFilePickerTested": false,
+      "status": "unverified",
+      "reason": "network",
+      "sourceWebsite": "https://ozbcoz.com"
+    }
+  ],
+  "execution": {
+    "runtime": "managed-cloud",
+    "environmentId": "359a771083f8819195b1648c6b3ad865",
+    "baseSha": "4391cd6ace12e3b3aaba2ce10acc5384f7e2d770",
+    "command": "SINGBOOK_LIVE_IMPORT_CHECK=1 flutter test --no-pub tool/source_import_maintenance_test.dart --reporter compact",
+    "exitCode": 1
+  }
+}
