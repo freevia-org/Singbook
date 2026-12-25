@@ -1080,6 +1080,20 @@
       ],
       "endpoint": "https://bacor.github.io/catafolk/",
       "reason": "University of Amsterdam researchers describe a cross-cultural index of folk music corpora with normalized metadata and a static web interface. Their 2021 paper describes CSV and GraphQL access; this does not establish a supported current integration API or automated-access permission. The index links existing collections, including Finnish folk tunes and historical transcriptions, rather than establishing recording identity, lyric availability or rights in each underlying item. Public browsing does not grant app reuse or redistribution rights. Defer pending publisher access and registration clarification, metadata and item-specific rights, attribution and identity mapping, compatible integration and two independent live app extraction canaries. No corpus, score, audio or song text requested and no provider activated."
+    },
+    {
+      "id": "rwc-music-database",
+      "name": "RWC Music Database",
+      "firstSeen": "2026-12-25",
+      "lastChecked": "2026-12-25",
+      "status": "deferred",
+      "documentation": [
+        "https://staff.aist.go.jp/m.goto/RWC-MDB/",
+        "https://transactions.ismir.net/articles/10.5334/tismir.326",
+        "https://zenodo.org/communities/rwc-music/"
+      ],
+      "endpoint": "https://zenodo.org/communities/rwc-music/",
+      "reason": "AIST marks its original site archival and points to a 2026 online re-release. The current dataset paper specifies CC BY-NC 4.0 for recordings, distinct from the article licence; do not apply obsolete physical-media ordering rules or assume blanket rights for lyrics, MIDI and annotations. This is a research corpus, not a qualified song-lookup API. The Zenodo community could not be opened by the research tool; current API, registration and automated access remain unverified. Defer pending app-use eligibility, component-specific rights and attribution, recording and alignment identity, compatible integration and two independent live app extraction canaries. No recording, score, MIDI, lyrics or dataset requested; no provider activated."
     }
   ]
 }
