@@ -1067,6 +1067,33 @@
       ],
       "endpoint": "https://github.com/mbhewitt/songline",
       "reason": "Small curated songbook candidate with documented text-to-JSON conversion, bar chords, note-linked lyric syllables, key, tempo and meter. Timing is score-relative and does not establish synchronization to a particular recording. The maintainer describes bundled songs as public domain and requires source provenance and free arrangements; original contributions are under project MIT terms. Per-work words, tune and arrangement rights in intended territories remain to be verified before persistence or export. Public repository clone is documented without an account; supported third-party API and automated polling terms are not established. One shallow public clone at commit 578df2c44b81ddee812079407372edb4914ba14c and local reference-tool conversion of two distinct songs succeeded; upstream converter tests also passed. Generated JSON omits the item provenance comments, so those must be retained separately. The clone checked out bundled piano sample files, which were not opened, played or imported. Two static conversion samples are not app extraction, recording timing, native or cloud qualification. Defer pending item-specific rights, bounded compatible import, provenance/notices and app save/export qualification."
+    },
+    {
+      "id": "catafolk",
+      "name": "Catafolk folk music corpus index",
+      "firstSeen": "2026-12-24",
+      "lastChecked": "2026-12-24",
+      "status": "deferred",
+      "documentation": [
+        "https://bacor.github.io/catafolk/",
+        "https://pure.uva.nl/ws/files/67945373/SysMus21_Catafolk.pdf"
+      ],
+      "endpoint": "https://bacor.github.io/catafolk/",
+      "reason": "University of Amsterdam researchers describe a cross-cultural index of folk music corpora with normalized metadata and a static web interface. Their 2021 paper describes CSV and GraphQL access; this does not establish a supported current integration API or automated-access permission. The index links existing collections, including Finnish folk tunes and historical transcriptions, rather than establishing recording identity, lyric availability or rights in each underlying item. Public browsing does not grant app reuse or redistribution rights. Defer pending publisher access and registration clarification, metadata and item-specific rights, attribution and identity mapping, compatible integration and two independent live app extraction canaries. No corpus, score, audio or song text requested and no provider activated."
+    },
+    {
+      "id": "rwc-music-database",
+      "name": "RWC Music Database",
+      "firstSeen": "2026-12-25",
+      "lastChecked": "2026-12-25",
+      "status": "deferred",
+      "documentation": [
+        "https://staff.aist.go.jp/m.goto/RWC-MDB/",
+        "https://transactions.ismir.net/articles/10.5334/tismir.326",
+        "https://zenodo.org/communities/rwc-music/"
+      ],
+      "endpoint": "https://zenodo.org/communities/rwc-music/",
+      "reason": "AIST marks its original site archival and points to a 2026 online re-release. The current dataset paper specifies CC BY-NC 4.0 for recordings, distinct from the article licence; do not apply obsolete physical-media ordering rules or assume blanket rights for lyrics, MIDI and annotations. This is a research corpus, not a qualified song-lookup API. The Zenodo community could not be opened by the research tool; current API, registration and automated access remain unverified. Defer pending app-use eligibility, component-specific rights and attribution, recording and alignment identity, compatible integration and two independent live app extraction canaries. No recording, score, MIDI, lyrics or dataset requested; no provider activated."
     }
   ]
 }
