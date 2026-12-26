@@ -4,7 +4,7 @@
   "catalogPath": "config/source-catalog-v12.json",
   "catalogChannel": 12,
   "catalogRevision": 27,
-  "measuredAt": "2026-12-25T07:03:55.694184Z",
+  "measuredAt": "2026-12-26T07:04:53.427425Z",
   "offline": false,
   "summary": {
     "transient_error": 5,
@@ -37,7 +37,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:02:04.466694Z",
+        "measuredAt": "2026-12-26T07:03:01.483485Z",
         "catalogPath": "config/source-catalog-v2.json",
         "catalogRevision": 13
       },
@@ -81,7 +81,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:02:04.466694Z",
+        "measuredAt": "2026-12-26T07:03:01.483485Z",
         "catalogPath": "config/source-catalog-v2.json",
         "catalogRevision": 13
       },
@@ -109,7 +109,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:02:04.466694Z",
+        "measuredAt": "2026-12-26T07:03:01.483485Z",
         "catalogPath": "config/source-catalog-v2.json",
         "catalogRevision": 13
       },
@@ -156,7 +156,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:02:04.466694Z",
+        "measuredAt": "2026-12-26T07:03:01.483485Z",
         "catalogPath": "config/source-catalog-v2.json",
         "catalogRevision": 13
       },
@@ -183,7 +183,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:02:04.466694Z",
+        "measuredAt": "2026-12-26T07:03:01.483485Z",
         "catalogPath": "config/source-catalog-v2.json",
         "catalogRevision": 13
       },
@@ -207,7 +207,7 @@
           "id": "wonderwall-oasis-studio",
           "status": "healthy",
           "providerId": "lyricsovh",
-          "bodyCharacters": 1316,
+          "bodyCharacters": 1307,
           "metadataFields": [
             "album",
             "artworkUrl",
@@ -226,7 +226,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:02:04.466694Z",
+        "measuredAt": "2026-12-26T07:03:01.483485Z",
         "catalogPath": "config/source-catalog-v2.json",
         "catalogRevision": 13
       },
@@ -329,7 +329,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:02:04.466694Z",
+        "measuredAt": "2026-12-26T07:03:01.483485Z",
         "catalogPath": "config/source-catalog-v2.json",
         "catalogRevision": 13
       },
@@ -358,7 +358,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:02:04.466694Z",
+        "measuredAt": "2026-12-26T07:03:01.483485Z",
         "catalogPath": "config/source-catalog-v2.json",
         "catalogRevision": 13
       },
@@ -436,7 +436,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:02:04.466694Z",
+        "measuredAt": "2026-12-26T07:03:01.483485Z",
         "catalogPath": "config/source-catalog-v2.json",
         "catalogRevision": 13
       },
@@ -463,7 +463,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:02:04.466694Z",
+        "measuredAt": "2026-12-26T07:03:01.483485Z",
         "catalogPath": "config/source-catalog-v2.json",
         "catalogRevision": 13
       },
@@ -492,7 +492,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:02:04.466694Z",
+        "measuredAt": "2026-12-26T07:03:01.483485Z",
         "catalogPath": "config/source-catalog-v2.json",
         "catalogRevision": 13
       },
@@ -550,7 +550,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:02:04.466694Z",
+        "measuredAt": "2026-12-26T07:03:01.483485Z",
         "catalogPath": "config/source-catalog-v2.json",
         "catalogRevision": 13
       },
@@ -594,7 +594,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:02:04.466694Z",
+        "measuredAt": "2026-12-26T07:03:01.483485Z",
         "catalogPath": "config/source-catalog-v2.json",
         "catalogRevision": 13
       },
@@ -659,7 +659,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:02:04.466694Z",
+        "measuredAt": "2026-12-26T07:03:01.483485Z",
         "catalogPath": "config/source-catalog-v2.json",
         "catalogRevision": 13
       },
@@ -686,7 +686,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:02:04.466694Z",
+        "measuredAt": "2026-12-26T07:03:01.483485Z",
         "catalogPath": "config/source-catalog-v2.json",
         "catalogRevision": 13
       },
@@ -796,7 +796,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:02:29.068936Z",
+        "measuredAt": "2026-12-26T07:03:19.654236Z",
         "catalogPath": "config/source-catalog-v12.json",
         "catalogRevision": 27
       },
@@ -878,7 +878,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:02:04.466694Z",
+        "measuredAt": "2026-12-26T07:03:01.483485Z",
         "catalogPath": "config/source-catalog-v2.json",
         "catalogRevision": 13
       },
@@ -916,7 +916,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:02:04.466694Z",
+        "measuredAt": "2026-12-26T07:03:01.483485Z",
         "catalogPath": "config/source-catalog-v2.json",
         "catalogRevision": 13
       },
@@ -984,7 +984,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:02:04.466694Z",
+        "measuredAt": "2026-12-26T07:03:01.483485Z",
         "catalogPath": "config/source-catalog-v2.json",
         "catalogRevision": 13
       },
@@ -1072,7 +1072,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:02:04.466694Z",
+        "measuredAt": "2026-12-26T07:03:01.483485Z",
         "catalogPath": "config/source-catalog-v2.json",
         "catalogRevision": 13
       },
@@ -1146,7 +1146,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:02:04.466694Z",
+        "measuredAt": "2026-12-26T07:03:01.483485Z",
         "catalogPath": "config/source-catalog-v2.json",
         "catalogRevision": 13
       },
@@ -1260,7 +1260,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:02:04.466694Z",
+        "measuredAt": "2026-12-26T07:03:01.483485Z",
         "catalogPath": "config/source-catalog-v2.json",
         "catalogRevision": 13
       },
@@ -1426,7 +1426,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:02:38.024118Z",
+        "measuredAt": "2026-12-26T07:03:28.317840Z",
         "catalogPath": "config/source-catalog-v12.json",
         "catalogRevision": 27
       },
@@ -1542,7 +1542,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:02:50.371656Z",
+        "measuredAt": "2026-12-26T07:03:41.046097Z",
         "catalogPath": "config/source-catalog-v12.json",
         "catalogRevision": 27
       },
@@ -1608,7 +1608,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:02:59.050281Z",
+        "measuredAt": "2026-12-26T07:03:51.379637Z",
         "catalogPath": "config/source-catalog-v12.json",
         "catalogRevision": 27
       },
@@ -1676,7 +1676,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:03:05.870071Z",
+        "measuredAt": "2026-12-26T07:03:58.825829Z",
         "catalogPath": "config/source-catalog-v12.json",
         "catalogRevision": 27
       },
@@ -1746,7 +1746,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:03:12.321659Z",
+        "measuredAt": "2026-12-26T07:04:05.404267Z",
         "catalogPath": "config/source-catalog-v12.json",
         "catalogRevision": 27
       },
@@ -1780,7 +1780,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:03:17.051444Z",
+        "measuredAt": "2026-12-26T07:04:10.835044Z",
         "catalogPath": "config/source-catalog-v12.json",
         "catalogRevision": 27
       },
@@ -1847,7 +1847,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:03:27.307722Z",
+        "measuredAt": "2026-12-26T07:04:21.801189Z",
         "catalogPath": "config/source-catalog-v12.json",
         "catalogRevision": 27
       },
@@ -1869,7 +1869,7 @@
       },
       "probes": [],
       "measurement": {
-        "measuredAt": "2026-12-25T07:03:31.841129Z",
+        "measuredAt": "2026-12-26T07:04:26.139789Z",
         "catalogPath": "config/source-catalog-v12.json",
         "catalogRevision": 27
       },
@@ -1899,7 +1899,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:03:36.015637Z",
+        "measuredAt": "2026-12-26T07:04:30.933226Z",
         "catalogPath": "config/source-catalog-v12.json",
         "catalogRevision": 27
       },
@@ -1957,7 +1957,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:03:43.616553Z",
+        "measuredAt": "2026-12-26T07:04:39.909154Z",
         "catalogPath": "config/source-catalog-v12.json",
         "catalogRevision": 27
       },
@@ -1988,7 +1988,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:03:47.452274Z",
+        "measuredAt": "2026-12-26T07:04:44.667065Z",
         "catalogPath": "config/source-catalog-v12.json",
         "catalogRevision": 27
       },
@@ -2021,7 +2021,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:03:51.573797Z",
+        "measuredAt": "2026-12-26T07:04:48.951357Z",
         "catalogPath": "config/source-catalog-v12.json",
         "catalogRevision": 27
       },
@@ -2051,7 +2051,7 @@
         }
       ],
       "measurement": {
-        "measuredAt": "2026-12-25T07:03:55.694184Z",
+        "measuredAt": "2026-12-26T07:04:53.427425Z",
         "catalogPath": "config/source-catalog-v12.json",
         "catalogRevision": 27
       },
@@ -2138,14 +2138,13 @@
         "databaseLag": {}
       },
       "musicbrainz.org": {
-        "requests": 15,
+        "requests": 12,
         "statuses": {
           "200": 8,
-          "503": 7
+          "503": 4
         },
         "retryAfterSeconds": {
-          "1": 6,
-          "2": 1
+          "1": 4
         },
         "databaseLag": {}
       },
@@ -3395,7 +3394,7 @@
     "runtime": "managed-cloud",
     "environmentId": "359a771083f8819195b1648c6b3ad865",
     "baseSha": "4391cd6ace12e3b3aaba2ce10acc5384f7e2d770",
-    "sourceState": "Started clean on current public main base; only owned config/source-discovery.json documentation delta extends existing review PR406. Catalogs and adapters unchanged; original checkout and previous worktrees preserved.",
+    "sourceState": "Clean detached current-public-main worktree; original checkout and previous owned work preserved.",
     "environment": {
       "specRevision": "8",
       "phase": "running",
@@ -3421,13 +3420,13 @@
           "--catalog",
           "config/source-catalog-v2.json",
           "--report",
-          "artifacts/source-maintenance/2026-12-25-v2-live.json"
+          "artifacts/source-maintenance/2026-12-26-v2-live.json"
         ],
         "source": null,
         "catalogPath": "config/source-catalog-v2.json",
         "exitCode": 1,
-        "reportPath": "artifacts/source-maintenance/2026-12-25-v2-live.json",
-        "measuredAt": "2026-12-25T07:02:04.466694Z",
+        "reportPath": "artifacts/source-maintenance/2026-12-26-v2-live.json",
+        "measuredAt": "2026-12-26T07:03:01.483485Z",
         "catalogRevision": 13,
         "summary": {
           "transient_error": 4,
@@ -3517,13 +3516,13 @@
               "databaseLag": {}
             },
             "musicbrainz.org": {
-              "requests": 4,
+              "requests": 3,
               "statuses": {
                 "200": 2,
-                "503": 2
+                "503": 1
               },
               "retryAfterSeconds": {
-                "1": 2
+                "1": 1
               },
               "databaseLag": {}
             },
@@ -3608,13 +3607,13 @@
           "--source",
           "musicbrainz",
           "--report",
-          "artifacts/source-maintenance/2026-12-25-musicbrainz-live.json"
+          "artifacts/source-maintenance/2026-12-26-musicbrainz-live.json"
         ],
         "source": "musicbrainz",
         "catalogPath": "config/source-catalog-v12.json",
         "exitCode": 0,
-        "reportPath": "artifacts/source-maintenance/2026-12-25-musicbrainz-live.json",
-        "measuredAt": "2026-12-25T07:02:29.068936Z",
+        "reportPath": "artifacts/source-maintenance/2026-12-26-musicbrainz-live.json",
+        "measuredAt": "2026-12-26T07:03:19.654236Z",
         "catalogRevision": 27,
         "summary": {
           "healthy": 1
@@ -3623,14 +3622,13 @@
           "networkFailures": 0,
           "hosts": {
             "musicbrainz.org": {
-              "requests": 11,
+              "requests": 9,
               "statuses": {
                 "200": 6,
-                "503": 5
+                "503": 3
               },
               "retryAfterSeconds": {
-                "1": 4,
-                "2": 1
+                "1": 3
               },
               "databaseLag": {}
             }
@@ -3647,13 +3645,13 @@
           "--source",
           "amll",
           "--report",
-          "artifacts/source-maintenance/2026-12-25-amll-live.json"
+          "artifacts/source-maintenance/2026-12-26-amll-live.json"
         ],
         "source": "amll",
         "catalogPath": "config/source-catalog-v12.json",
         "exitCode": 0,
-        "reportPath": "artifacts/source-maintenance/2026-12-25-amll-live.json",
-        "measuredAt": "2026-12-25T07:02:38.024118Z",
+        "reportPath": "artifacts/source-maintenance/2026-12-26-amll-live.json",
+        "measuredAt": "2026-12-26T07:03:28.317840Z",
         "catalogRevision": 27,
         "summary": {
           "healthy": 1
@@ -3682,13 +3680,13 @@
           "--source",
           "vocadb",
           "--report",
-          "artifacts/source-maintenance/2026-12-25-vocadb-live.json"
+          "artifacts/source-maintenance/2026-12-26-vocadb-live.json"
         ],
         "source": "vocadb",
         "catalogPath": "config/source-catalog-v12.json",
         "exitCode": 0,
-        "reportPath": "artifacts/source-maintenance/2026-12-25-vocadb-live.json",
-        "measuredAt": "2026-12-25T07:02:50.371656Z",
+        "reportPath": "artifacts/source-maintenance/2026-12-26-vocadb-live.json",
+        "measuredAt": "2026-12-26T07:03:41.046097Z",
         "catalogRevision": 27,
         "summary": {
           "healthy": 1
@@ -3717,13 +3715,13 @@
           "--source",
           "touhoudb",
           "--report",
-          "artifacts/source-maintenance/2026-12-25-touhoudb-live.json"
+          "artifacts/source-maintenance/2026-12-26-touhoudb-live.json"
         ],
         "source": "touhoudb",
         "catalogPath": "config/source-catalog-v12.json",
         "exitCode": 0,
-        "reportPath": "artifacts/source-maintenance/2026-12-25-touhoudb-live.json",
-        "measuredAt": "2026-12-25T07:02:59.050281Z",
+        "reportPath": "artifacts/source-maintenance/2026-12-26-touhoudb-live.json",
+        "measuredAt": "2026-12-26T07:03:51.379637Z",
         "catalogRevision": 27,
         "summary": {
           "healthy": 1
@@ -3752,13 +3750,13 @@
           "--source",
           "utaitedb",
           "--report",
-          "artifacts/source-maintenance/2026-12-25-utaitedb-live.json"
+          "artifacts/source-maintenance/2026-12-26-utaitedb-live.json"
         ],
         "source": "utaitedb",
         "catalogPath": "config/source-catalog-v12.json",
         "exitCode": 0,
-        "reportPath": "artifacts/source-maintenance/2026-12-25-utaitedb-live.json",
-        "measuredAt": "2026-12-25T07:03:05.870071Z",
+        "reportPath": "artifacts/source-maintenance/2026-12-26-utaitedb-live.json",
+        "measuredAt": "2026-12-26T07:03:58.825829Z",
         "catalogRevision": 27,
         "summary": {
           "healthy": 1
@@ -3787,13 +3785,13 @@
           "--source",
           "startjamming",
           "--report",
-          "artifacts/source-maintenance/2026-12-25-startjamming-live.json"
+          "artifacts/source-maintenance/2026-12-26-startjamming-live.json"
         ],
         "source": "startjamming",
         "catalogPath": "config/source-catalog-v12.json",
         "exitCode": 0,
-        "reportPath": "artifacts/source-maintenance/2026-12-25-startjamming-live.json",
-        "measuredAt": "2026-12-25T07:03:12.321659Z",
+        "reportPath": "artifacts/source-maintenance/2026-12-26-startjamming-live.json",
+        "measuredAt": "2026-12-26T07:04:05.404267Z",
         "catalogRevision": 27,
         "summary": {
           "healthy": 1
@@ -3822,13 +3820,13 @@
           "--source",
           "lyricsplus",
           "--report",
-          "artifacts/source-maintenance/2026-12-25-lyricsplus-live.json"
+          "artifacts/source-maintenance/2026-12-26-lyricsplus-live.json"
         ],
         "source": "lyricsplus",
         "catalogPath": "config/source-catalog-v12.json",
         "exitCode": 1,
-        "reportPath": "artifacts/source-maintenance/2026-12-25-lyricsplus-live.json",
-        "measuredAt": "2026-12-25T07:03:17.051444Z",
+        "reportPath": "artifacts/source-maintenance/2026-12-26-lyricsplus-live.json",
+        "measuredAt": "2026-12-26T07:04:10.835044Z",
         "catalogRevision": 27,
         "summary": {
           "transient_error": 1
@@ -3857,13 +3855,13 @@
           "--source",
           "chordsandtabs",
           "--report",
-          "artifacts/source-maintenance/2026-12-25-chordsandtabs-live.json"
+          "artifacts/source-maintenance/2026-12-26-chordsandtabs-live.json"
         ],
         "source": "chordsandtabs",
         "catalogPath": "config/source-catalog-v12.json",
         "exitCode": 0,
-        "reportPath": "artifacts/source-maintenance/2026-12-25-chordsandtabs-live.json",
-        "measuredAt": "2026-12-25T07:03:27.307722Z",
+        "reportPath": "artifacts/source-maintenance/2026-12-26-chordsandtabs-live.json",
+        "measuredAt": "2026-12-26T07:04:21.801189Z",
         "catalogRevision": 27,
         "summary": {
           "healthy": 1
@@ -3893,13 +3891,13 @@
           "--source",
           "pisni",
           "--report",
-          "artifacts/source-maintenance/2026-12-25-pisni-live.json"
+          "artifacts/source-maintenance/2026-12-26-pisni-live.json"
         ],
         "source": "pisni",
         "catalogPath": "config/source-catalog-v12.json",
         "exitCode": 0,
-        "reportPath": "artifacts/source-maintenance/2026-12-25-pisni-live.json",
-        "measuredAt": "2026-12-25T07:03:31.841129Z",
+        "reportPath": "artifacts/source-maintenance/2026-12-26-pisni-live.json",
+        "measuredAt": "2026-12-26T07:04:26.139789Z",
         "catalogRevision": 27,
         "summary": {
           "disabled": 1
@@ -3919,13 +3917,13 @@
           "--source",
           "openscorelieder",
           "--report",
-          "artifacts/source-maintenance/2026-12-25-openscorelieder-live.json"
+          "artifacts/source-maintenance/2026-12-26-openscorelieder-live.json"
         ],
         "source": "openscorelieder",
         "catalogPath": "config/source-catalog-v12.json",
         "exitCode": 0,
-        "reportPath": "artifacts/source-maintenance/2026-12-25-openscorelieder-live.json",
-        "measuredAt": "2026-12-25T07:03:36.015637Z",
+        "reportPath": "artifacts/source-maintenance/2026-12-26-openscorelieder-live.json",
+        "measuredAt": "2026-12-26T07:04:30.933226Z",
         "catalogRevision": 27,
         "summary": {
           "disabled": 1
@@ -3945,13 +3943,13 @@
           "--source",
           "acousticbrainz",
           "--report",
-          "artifacts/source-maintenance/2026-12-25-acousticbrainz-live.json"
+          "artifacts/source-maintenance/2026-12-26-acousticbrainz-live.json"
         ],
         "source": "acousticbrainz",
         "catalogPath": "config/source-catalog-v12.json",
         "exitCode": 0,
-        "reportPath": "artifacts/source-maintenance/2026-12-25-acousticbrainz-live.json",
-        "measuredAt": "2026-12-25T07:03:43.616553Z",
+        "reportPath": "artifacts/source-maintenance/2026-12-26-acousticbrainz-live.json",
+        "measuredAt": "2026-12-26T07:04:39.909154Z",
         "catalogRevision": 27,
         "summary": {
           "healthy": 1
@@ -3980,13 +3978,13 @@
           "--source",
           "wikibooksliederbuch",
           "--report",
-          "artifacts/source-maintenance/2026-12-25-wikibooksliederbuch-live.json"
+          "artifacts/source-maintenance/2026-12-26-wikibooksliederbuch-live.json"
         ],
         "source": "wikibooksliederbuch",
         "catalogPath": "config/source-catalog-v12.json",
         "exitCode": 0,
-        "reportPath": "artifacts/source-maintenance/2026-12-25-wikibooksliederbuch-live.json",
-        "measuredAt": "2026-12-25T07:03:47.452274Z",
+        "reportPath": "artifacts/source-maintenance/2026-12-26-wikibooksliederbuch-live.json",
+        "measuredAt": "2026-12-26T07:04:44.667065Z",
         "catalogRevision": 27,
         "summary": {
           "disabled": 1
@@ -4006,13 +4004,13 @@
           "--source",
           "cdcat",
           "--report",
-          "artifacts/source-maintenance/2026-12-25-cdcat-live.json"
+          "artifacts/source-maintenance/2026-12-26-cdcat-live.json"
         ],
         "source": "cdcat",
         "catalogPath": "config/source-catalog-v12.json",
         "exitCode": 0,
-        "reportPath": "artifacts/source-maintenance/2026-12-25-cdcat-live.json",
-        "measuredAt": "2026-12-25T07:03:51.573797Z",
+        "reportPath": "artifacts/source-maintenance/2026-12-26-cdcat-live.json",
+        "measuredAt": "2026-12-26T07:04:48.951357Z",
         "catalogRevision": 27,
         "summary": {
           "disabled": 1
@@ -4032,13 +4030,13 @@
           "--source",
           "orchestrator",
           "--report",
-          "artifacts/source-maintenance/2026-12-25-orchestrator-live.json"
+          "artifacts/source-maintenance/2026-12-26-orchestrator-live.json"
         ],
         "source": "orchestrator",
         "catalogPath": "config/source-catalog-v12.json",
         "exitCode": 0,
-        "reportPath": "artifacts/source-maintenance/2026-12-25-orchestrator-live.json",
-        "measuredAt": "2026-12-25T07:03:55.694184Z",
+        "reportPath": "artifacts/source-maintenance/2026-12-26-orchestrator-live.json",
+        "measuredAt": "2026-12-26T07:04:53.427425Z",
         "catalogRevision": 27,
         "summary": {
           "disabled": 1
@@ -4053,8 +4051,7 @@
     "scope": "Requested v2 invocation once plus selected current-channel missing/changed entries; 21 identical shared entries reused after exact configuration comparison. No additional selected rechecks or targeted diagnostics this run. All current catalog IDs accounted for.",
     "youtubeMode": "anonymous HTTP only; no browser, session or consent flow",
     "canonicalStatusEnvironmentId": "ccarenv_b64_Y2NhcmVudl8zNTlhNzcxMDgzZjg4MTkxOTViMTY0OGM2YjNhZDg2NQ",
-    "environmentIdentityEvidence": "Attached selected ID matches the decoded canonical status ID suffix; selected executor ready and current status running/connected. No alternate runtime provisioned.",
-    "reviewHead": "0ab64b98e7cad50787995eb0608906bd4436dc54"
+    "environmentIdentityEvidence": "Attached selected ID matches the decoded canonical status ID suffix; selected executor ready and current status running/connected. No alternate runtime provisioned."
   },
   "validation": {
     "dependencies": {
@@ -4062,7 +4059,7 @@
       "exitCode": 0
     },
     "offline": {
-      "command": "dart run tool/source_maintenance.dart --offline --catalog config/source-catalog-v12.json --report artifacts/source-maintenance/2026-12-25-offline.json",
+      "command": "dart run tool/source_maintenance.dart --offline --catalog config/source-catalog-v12.json --report artifacts/source-maintenance/2026-12-26-offline.json",
       "exitCode": 0,
       "summary": {
         "offline_unverified": 28,
@@ -4081,17 +4078,11 @@
     "analyzer": {
       "command": "flutter analyze --no-pub",
       "exitCode": 0,
-      "result": "Analyzing cloud-maintenance-20261225...                         \nNo issues found! (ran in 12.1s)"
+      "result": "Analyzing cloud-maintenance-20261226...                         \nNo issues found! (ran in 13.0s)"
     },
     "fullSuite": {
       "executedThisRun": false,
       "reason": "No maintenance core/model/source/code changes; current provider/catalog/controller regressions executed."
-    },
-    "discovery": {
-      "jsonParsed": true,
-      "uniqueCandidateIds": 81,
-      "diffCheckExitCode": 0,
-      "change": "Extend existing discovery PR406 with one RWC deferral; prior Catafolk entry unchanged. Catalogs and adapters unchanged."
     },
     "publisherImports": {
       "command": "SINGBOOK_LIVE_IMPORT_CHECK=1 flutter test --no-pub tool/source_import_maintenance_test.dart --reporter compact",
@@ -4099,7 +4090,7 @@
       "report": {
         "schemaVersion": 1,
         "runtime": "host-flutter-test",
-        "measuredAt": "2026-12-25T07:04:00.002370Z",
+        "measuredAt": "2026-12-26T07:04:58.096590Z",
         "userLibraryAccessed": false,
         "documentsRetained": false,
         "httpDiagnostics": {
@@ -4121,7 +4112,7 @@
             "source": "ozbcoz",
             "expectedTitle": "Wild Rover [C]",
             "expectedArtist": "The Dubliners",
-            "measuredAt": "2026-12-25T07:03:59.981137Z",
+            "measuredAt": "2026-12-26T07:04:58.077203Z",
             "nativeFilePickerTested": false,
             "status": "unverified",
             "reason": "network",
@@ -4135,13 +4126,13 @@
     "priorCloud": {
       "runtime": "managed-cloud",
       "runtimeImplementation": "managed-cloud",
-      "path": "reports/source-maintenance/2026-12-24T071057Z.json",
+      "path": "reports/source-maintenance/2026-12-25T070355Z.json",
       "baseSha": "4391cd6ace12e3b3aaba2ce10acc5384f7e2d770",
       "catalogPath": "config/source-catalog-v12.json",
       "catalogChannel": 12,
       "catalogRevision": 27,
-      "measuredAt": "2026-12-24T07:10:57.497327Z",
-      "ageSecondsAtCurrentMeasurement": 85978.197,
+      "measuredAt": "2026-12-25T07:03:55.694184Z",
+      "ageSecondsAtCurrentMeasurement": 86457.733,
       "summary": {
         "transient_error": 5,
         "healthy": 21,
@@ -4185,9 +4176,9 @@
             "databaseLag": {}
           },
           "en.wikisource.org": {
-            "requests": 6,
+            "requests": 4,
             "statuses": {
-              "200": 6
+              "200": 4
             },
             "retryAfterSeconds": {},
             "databaseLag": {}
@@ -4231,13 +4222,14 @@
             "databaseLag": {}
           },
           "musicbrainz.org": {
-            "requests": 12,
+            "requests": 15,
             "statuses": {
               "200": 8,
-              "503": 4
+              "503": 7
             },
             "retryAfterSeconds": {
-              "1": 4
+              "1": 6,
+              "2": 1
             },
             "databaseLag": {}
           },
@@ -4391,7 +4383,7 @@
             ]
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:06:04.805640Z",
+            "measuredAt": "2026-12-25T07:02:04.466694Z",
             "catalogPath": "config/source-catalog-v2.json",
             "catalogRevision": 13
           },
@@ -4418,7 +4410,7 @@
             "unverifiedCapabilities": []
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:06:04.805640Z",
+            "measuredAt": "2026-12-25T07:02:04.466694Z",
             "catalogPath": "config/source-catalog-v2.json",
             "catalogRevision": 13
           },
@@ -4460,7 +4452,7 @@
             ]
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:06:04.805640Z",
+            "measuredAt": "2026-12-25T07:02:04.466694Z",
             "catalogPath": "config/source-catalog-v2.json",
             "catalogRevision": 13
           },
@@ -4487,7 +4479,7 @@
             "unverifiedCapabilities": []
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:06:04.805640Z",
+            "measuredAt": "2026-12-25T07:02:04.466694Z",
             "catalogPath": "config/source-catalog-v2.json",
             "catalogRevision": 13
           },
@@ -4531,7 +4523,7 @@
             ]
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:06:04.805640Z",
+            "measuredAt": "2026-12-25T07:02:04.466694Z",
             "catalogPath": "config/source-catalog-v2.json",
             "catalogRevision": 13
           },
@@ -4557,7 +4549,7 @@
             "unverifiedCapabilities": []
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:06:04.805640Z",
+            "measuredAt": "2026-12-25T07:02:04.466694Z",
             "catalogPath": "config/source-catalog-v2.json",
             "catalogRevision": 13
           },
@@ -4570,7 +4562,7 @@
                 "lyrics",
                 "metadata"
               ],
-              "bodyCharacters": 1307,
+              "bodyCharacters": 1316,
               "metadataFields": [
                 "album",
                 "artworkUrl",
@@ -4600,7 +4592,7 @@
             "unverifiedCapabilities": []
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:06:04.805640Z",
+            "measuredAt": "2026-12-25T07:02:04.466694Z",
             "catalogPath": "config/source-catalog-v2.json",
             "catalogRevision": 13
           },
@@ -4699,7 +4691,7 @@
             ]
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:06:04.805640Z",
+            "measuredAt": "2026-12-25T07:02:04.466694Z",
             "catalogPath": "config/source-catalog-v2.json",
             "catalogRevision": 13
           },
@@ -4726,7 +4718,7 @@
             "unverifiedCapabilities": []
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:06:04.805640Z",
+            "measuredAt": "2026-12-25T07:02:04.466694Z",
             "catalogPath": "config/source-catalog-v2.json",
             "catalogRevision": 13
           },
@@ -4800,7 +4792,7 @@
             ]
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:06:04.805640Z",
+            "measuredAt": "2026-12-25T07:02:04.466694Z",
             "catalogPath": "config/source-catalog-v2.json",
             "catalogRevision": 13
           },
@@ -4827,7 +4819,7 @@
             ]
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:06:04.805640Z",
+            "measuredAt": "2026-12-25T07:02:04.466694Z",
             "catalogPath": "config/source-catalog-v2.json",
             "catalogRevision": 13
           },
@@ -4855,7 +4847,7 @@
             "unverifiedCapabilities": []
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:06:04.805640Z",
+            "measuredAt": "2026-12-25T07:02:04.466694Z",
             "catalogPath": "config/source-catalog-v2.json",
             "catalogRevision": 13
           },
@@ -4910,7 +4902,7 @@
             "unverifiedCapabilities": []
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:06:04.805640Z",
+            "measuredAt": "2026-12-25T07:02:04.466694Z",
             "catalogPath": "config/source-catalog-v2.json",
             "catalogRevision": 13
           },
@@ -4952,7 +4944,7 @@
             "unverifiedCapabilities": []
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:06:04.805640Z",
+            "measuredAt": "2026-12-25T07:02:04.466694Z",
             "catalogPath": "config/source-catalog-v2.json",
             "catalogRevision": 13
           },
@@ -5014,7 +5006,7 @@
             ]
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:06:04.805640Z",
+            "measuredAt": "2026-12-25T07:02:04.466694Z",
             "catalogPath": "config/source-catalog-v2.json",
             "catalogRevision": 13
           },
@@ -5039,7 +5031,7 @@
             "unverifiedCapabilities": []
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:06:24.619042Z",
+            "measuredAt": "2026-12-25T07:02:29.068936Z",
             "catalogPath": "config/source-catalog-v12.json",
             "catalogRevision": 27
           },
@@ -5140,7 +5132,7 @@
             "unverifiedCapabilities": []
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:06:04.805640Z",
+            "measuredAt": "2026-12-25T07:02:04.466694Z",
             "catalogPath": "config/source-catalog-v2.json",
             "catalogRevision": 13
           },
@@ -5219,7 +5211,7 @@
             "unverifiedCapabilities": []
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:06:04.805640Z",
+            "measuredAt": "2026-12-25T07:02:04.466694Z",
             "catalogPath": "config/source-catalog-v2.json",
             "catalogRevision": 13
           },
@@ -5258,9 +5250,9 @@
             ]
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:10:57.497327Z",
-            "catalogPath": "config/source-catalog-v12.json",
-            "catalogRevision": 27
+            "measuredAt": "2026-12-25T07:02:04.466694Z",
+            "catalogPath": "config/source-catalog-v2.json",
+            "catalogRevision": 13
           },
           "probes": [
             {
@@ -5323,7 +5315,7 @@
             "unverifiedCapabilities": []
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:06:04.805640Z",
+            "measuredAt": "2026-12-25T07:02:04.466694Z",
             "catalogPath": "config/source-catalog-v2.json",
             "catalogRevision": 13
           },
@@ -5407,7 +5399,7 @@
             "unverifiedCapabilities": []
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:06:04.805640Z",
+            "measuredAt": "2026-12-25T07:02:04.466694Z",
             "catalogPath": "config/source-catalog-v2.json",
             "catalogRevision": 13
           },
@@ -5478,7 +5470,7 @@
             "unverifiedCapabilities": []
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:06:04.805640Z",
+            "measuredAt": "2026-12-25T07:02:04.466694Z",
             "catalogPath": "config/source-catalog-v2.json",
             "catalogRevision": 13
           },
@@ -5590,7 +5582,7 @@
             "unverifiedCapabilities": []
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:06:33.460166Z",
+            "measuredAt": "2026-12-25T07:02:38.024118Z",
             "catalogPath": "config/source-catalog-v12.json",
             "catalogRevision": 27
           },
@@ -5749,7 +5741,7 @@
             "unverifiedCapabilities": []
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:06:43.431590Z",
+            "measuredAt": "2026-12-25T07:02:50.371656Z",
             "catalogPath": "config/source-catalog-v12.json",
             "catalogRevision": 27
           },
@@ -5860,7 +5852,7 @@
             "unverifiedCapabilities": []
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:06:52.783615Z",
+            "measuredAt": "2026-12-25T07:02:59.050281Z",
             "catalogPath": "config/source-catalog-v12.json",
             "catalogRevision": 27
           },
@@ -5923,7 +5915,7 @@
             "unverifiedCapabilities": []
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:06:59.990398Z",
+            "measuredAt": "2026-12-25T07:03:05.870071Z",
             "catalogPath": "config/source-catalog-v12.json",
             "catalogRevision": 27
           },
@@ -5989,7 +5981,7 @@
             "unverifiedCapabilities": []
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:07:07.536399Z",
+            "measuredAt": "2026-12-25T07:03:12.321659Z",
             "catalogPath": "config/source-catalog-v12.json",
             "catalogRevision": 27
           },
@@ -6057,7 +6049,7 @@
             ]
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:07:12.651572Z",
+            "measuredAt": "2026-12-25T07:03:17.051444Z",
             "catalogPath": "config/source-catalog-v12.json",
             "catalogRevision": 27
           },
@@ -6089,7 +6081,7 @@
             "unverifiedCapabilities": []
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:07:23.276304Z",
+            "measuredAt": "2026-12-25T07:03:27.307722Z",
             "catalogPath": "config/source-catalog-v12.json",
             "catalogRevision": 27
           },
@@ -6153,7 +6145,7 @@
             ]
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:07:27.661844Z",
+            "measuredAt": "2026-12-25T07:03:31.841129Z",
             "catalogPath": "config/source-catalog-v12.json",
             "catalogRevision": 27
           },
@@ -6173,7 +6165,7 @@
             ]
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:07:32.088855Z",
+            "measuredAt": "2026-12-25T07:03:36.015637Z",
             "catalogPath": "config/source-catalog-v12.json",
             "catalogRevision": 27
           },
@@ -6200,7 +6192,7 @@
             "unverifiedCapabilities": []
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:07:47.989874Z",
+            "measuredAt": "2026-12-25T07:03:43.616553Z",
             "catalogPath": "config/source-catalog-v12.json",
             "catalogRevision": 27
           },
@@ -6258,7 +6250,7 @@
             ]
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:07:52.723693Z",
+            "measuredAt": "2026-12-25T07:03:47.452274Z",
             "catalogPath": "config/source-catalog-v12.json",
             "catalogRevision": 27
           },
@@ -6286,7 +6278,7 @@
             ]
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:07:57.385715Z",
+            "measuredAt": "2026-12-25T07:03:51.573797Z",
             "catalogPath": "config/source-catalog-v12.json",
             "catalogRevision": 27
           },
@@ -6319,7 +6311,7 @@
             ]
           },
           "measurement": {
-            "measuredAt": "2026-12-24T07:08:02.070276Z",
+            "measuredAt": "2026-12-25T07:03:55.694184Z",
             "catalogPath": "config/source-catalog-v12.json",
             "catalogRevision": 27
           },
@@ -6344,20 +6336,20 @@
       "catalogPath": "config/source-catalog-v12.json",
       "catalogChannel": 12,
       "catalogRevision": 27,
-      "measuredAt": "2026-12-25T07:02:56.253810Z",
-      "ageSecondsAtCurrentMeasurement": 59.441,
+      "measuredAt": "2026-12-26T06:59:04.285323Z",
+      "ageSecondsAtCurrentMeasurement": 349.142,
       "summary": {
-        "healthy": 23,
+        "healthy": 24,
         "coverage_gap": 1,
         "import_only": 1,
         "unavailable": 1,
         "retired": 1,
-        "transient_error": 2,
         "partial_coverage": 1,
+        "transient_error": 1,
         "disabled": 5
       },
       "httpDiagnostics": {
-        "networkFailures": 1,
+        "networkFailures": 0,
         "hosts": {
           "acousticbrainz.org": {
             "requests": 4,
@@ -6474,11 +6466,11 @@
           "musicbrainz.org": {
             "requests": 9,
             "statuses": {
-              "200": 1,
-              "503": 7
+              "200": 6,
+              "503": 3
             },
             "retryAfterSeconds": {
-              "1": 7
+              "1": 3
             },
             "databaseLag": {}
           },
@@ -6808,7 +6800,7 @@
                 "lyrics",
                 "metadata"
               ],
-              "bodyCharacters": 1316,
+              "bodyCharacters": 1307,
               "metadataFields": [
                 "album",
                 "artworkUrl",
@@ -7211,36 +7203,97 @@
         },
         {
           "id": "musicbrainz",
-          "status": "transient_error",
+          "status": "healthy",
           "coverage": {
-            "status": "partial",
-            "verifiedCapabilities": [],
-            "unverifiedCapabilities": [
+            "status": "complete",
+            "verifiedCapabilities": [
               "artwork",
               "catalog",
               "metadata"
-            ]
+            ],
+            "unverifiedCapabilities": []
           },
           "probes": [
             {
               "id": "wonderwall-oasis-recording",
-              "status": "transient_error",
-              "reason": "rate_limited"
+              "status": "healthy",
+              "verifiedCapabilities": [
+                "catalog",
+                "metadata"
+              ],
+              "bodyCharacters": 0,
+              "metadataFields": [
+                "artistCredits",
+                "durationSeconds",
+                "identityScope",
+                "isrcs",
+                "musicbrainzRecordingId",
+                "musicbrainzWorks",
+                "relationships",
+                "releases",
+                "version"
+              ],
+              "timingTrackCount": 0,
+              "timingGranularities": [],
+              "timingRawRetained": false,
+              "hasChords": false
             },
             {
               "id": "exact-release-artwork-b5558485-68a8-4c6c-8283-60e6ae940e06",
-              "status": "transient_error",
-              "reason": "timeout",
-              "missingMetadataFields": [
-                "musicbrainzReleaseId",
+              "status": "healthy",
+              "verifiedCapabilities": [
+                "artwork",
+                "metadata"
+              ],
+              "bodyCharacters": 0,
+              "metadataFields": [
+                "album",
+                "artistCredits",
+                "artworkAssets",
                 "artworkUrl",
-                "artworkAssets"
-              ]
+                "durationSeconds",
+                "identityScope",
+                "isrcs",
+                "musicbrainzRecordingId",
+                "musicbrainzReleaseId",
+                "musicbrainzWorks",
+                "relationships",
+                "releases"
+              ],
+              "timingTrackCount": 0,
+              "timingGranularities": [],
+              "timingRawRetained": false,
+              "hasChords": false
             },
             {
               "id": "exact-release-artwork-b5d7d380-f43a-4c1f-a5de-694150b093ac",
-              "status": "transient_error",
-              "reason": "rate_limited"
+              "status": "healthy",
+              "verifiedCapabilities": [
+                "artwork",
+                "metadata"
+              ],
+              "bodyCharacters": 0,
+              "metadataFields": [
+                "album",
+                "artistCredits",
+                "artworkAssets",
+                "artworkUrl",
+                "credits",
+                "durationSeconds",
+                "identityScope",
+                "isrcs",
+                "mediaLinks",
+                "musicbrainzRecordingId",
+                "musicbrainzReleaseId",
+                "musicbrainzWorks",
+                "relationships",
+                "releases",
+                "writers"
+              ],
+              "timingTrackCount": 0,
+              "timingGranularities": [],
+              "timingRawRetained": false,
+              "hasChords": false
             }
           ]
         },
@@ -8342,26 +8395,25 @@
     "datedLocalHistory": {
       "runtime": "local",
       "runtimeImplementation": "windows-flutter-bundled-dart",
-      "path": "reports/source-maintenance/local/20261224T070230Z.json",
+      "path": "reports/source-maintenance/local/20261226T065904Z.json",
       "baseSha": "4391cd6ace12e3b3aaba2ce10acc5384f7e2d770",
       "catalogPath": "config/source-catalog-v12.json",
       "catalogChannel": 12,
       "catalogRevision": 27,
-      "measuredAt": "2026-12-24T07:02:30.093508Z",
-      "ageSecondsAtCurrentMeasurement": 86485.601,
+      "measuredAt": "2026-12-26T06:59:04.285323Z",
+      "ageSecondsAtCurrentMeasurement": 349.142,
       "summary": {
-        "identity_mismatch": 1,
-        "healthy": 22,
+        "healthy": 24,
         "coverage_gap": 1,
         "import_only": 1,
         "unavailable": 1,
         "retired": 1,
-        "transient_error": 2,
         "partial_coverage": 1,
+        "transient_error": 1,
         "disabled": 5
       },
       "httpDiagnostics": {
-        "networkFailures": 2,
+        "networkFailures": 0,
         "hosts": {
           "acousticbrainz.org": {
             "requests": 4,
@@ -8380,9 +8432,9 @@
             "databaseLag": {}
           },
           "api.genius.com": {
-            "requests": 1,
+            "requests": 2,
             "statuses": {
-              "200": 1
+              "200": 2
             },
             "retryAfterSeconds": {},
             "databaseLag": {}
@@ -8423,6 +8475,14 @@
             "requests": 2,
             "statuses": {
               "200": 2
+            },
+            "retryAfterSeconds": {},
+            "databaseLag": {}
+          },
+          "genius.com": {
+            "requests": 1,
+            "statuses": {
+              "200": 1
             },
             "retryAfterSeconds": {},
             "databaseLag": {}
@@ -8468,9 +8528,9 @@
             "databaseLag": {}
           },
           "musicbrainz.org": {
-            "requests": 7,
+            "requests": 9,
             "statuses": {
-              "200": 2,
+              "200": 6,
               "503": 3
             },
             "retryAfterSeconds": {
@@ -8596,21 +8656,41 @@
       "sources": [
         {
           "id": "genius",
-          "status": "identity_mismatch",
+          "status": "healthy",
           "coverage": {
-            "status": "partial",
-            "verifiedCapabilities": [],
-            "unverifiedCapabilities": [
+            "status": "complete",
+            "verifiedCapabilities": [
               "catalog",
               "lyrics",
               "metadata"
-            ]
+            ],
+            "unverifiedCapabilities": []
           },
           "probes": [
             {
               "id": "wonderwall-oasis",
-              "status": "identity_mismatch",
-              "reason": "expected_candidate_not_found"
+              "status": "healthy",
+              "verifiedCapabilities": [
+                "catalog",
+                "lyrics",
+                "metadata"
+              ],
+              "bodyCharacters": 1549,
+              "metadataFields": [
+                "album",
+                "artworkUrl",
+                "credits",
+                "language",
+                "mediaLinks",
+                "recordingLocation",
+                "releaseDate",
+                "releaseDateDisplay",
+                "year"
+              ],
+              "timingTrackCount": 0,
+              "timingGranularities": [],
+              "timingRawRetained": false,
+              "hasChords": false
             }
           ]
         },
@@ -9187,41 +9267,97 @@
         },
         {
           "id": "musicbrainz",
-          "status": "transient_error",
+          "status": "healthy",
           "coverage": {
-            "status": "partial",
-            "verifiedCapabilities": [],
-            "unverifiedCapabilities": [
+            "status": "complete",
+            "verifiedCapabilities": [
               "artwork",
               "catalog",
               "metadata"
-            ]
+            ],
+            "unverifiedCapabilities": []
           },
           "probes": [
             {
               "id": "wonderwall-oasis-recording",
-              "status": "transient_error",
-              "reason": "rate_limited"
+              "status": "healthy",
+              "verifiedCapabilities": [
+                "catalog",
+                "metadata"
+              ],
+              "bodyCharacters": 0,
+              "metadataFields": [
+                "artistCredits",
+                "durationSeconds",
+                "identityScope",
+                "isrcs",
+                "musicbrainzRecordingId",
+                "musicbrainzWorks",
+                "relationships",
+                "releases",
+                "version"
+              ],
+              "timingTrackCount": 0,
+              "timingGranularities": [],
+              "timingRawRetained": false,
+              "hasChords": false
             },
             {
               "id": "exact-release-artwork-b5558485-68a8-4c6c-8283-60e6ae940e06",
-              "status": "transient_error",
-              "reason": "timeout",
-              "missingMetadataFields": [
-                "musicbrainzReleaseId",
+              "status": "healthy",
+              "verifiedCapabilities": [
+                "artwork",
+                "metadata"
+              ],
+              "bodyCharacters": 0,
+              "metadataFields": [
+                "album",
+                "artistCredits",
+                "artworkAssets",
                 "artworkUrl",
-                "artworkAssets"
-              ]
+                "durationSeconds",
+                "identityScope",
+                "isrcs",
+                "musicbrainzRecordingId",
+                "musicbrainzReleaseId",
+                "musicbrainzWorks",
+                "relationships",
+                "releases"
+              ],
+              "timingTrackCount": 0,
+              "timingGranularities": [],
+              "timingRawRetained": false,
+              "hasChords": false
             },
             {
               "id": "exact-release-artwork-b5d7d380-f43a-4c1f-a5de-694150b093ac",
-              "status": "transient_error",
-              "reason": "timeout",
-              "missingMetadataFields": [
-                "musicbrainzReleaseId",
+              "status": "healthy",
+              "verifiedCapabilities": [
+                "artwork",
+                "metadata"
+              ],
+              "bodyCharacters": 0,
+              "metadataFields": [
+                "album",
+                "artistCredits",
+                "artworkAssets",
                 "artworkUrl",
-                "artworkAssets"
-              ]
+                "credits",
+                "durationSeconds",
+                "identityScope",
+                "isrcs",
+                "mediaLinks",
+                "musicbrainzRecordingId",
+                "musicbrainzReleaseId",
+                "musicbrainzWorks",
+                "relationships",
+                "releases",
+                "writers"
+              ],
+              "timingTrackCount": 0,
+              "timingGranularities": [],
+              "timingRawRetained": false,
+              "hasChords": false
             }
           ]
         },
@@ -10482,10 +10618,9 @@
       "Genius binding is ready, not not_configured. Current and dated local outcomes retain their own provenance and do not establish cloud reachability; no credentials inspected or exchanged."
     ],
     "external": [
-      "Lyrics.ovh studio canary remained healthy with required fields and identity passing; its measured body length varied from the prior run. This alone is not schema evidence; no raw lyrics retained.",
-      "MusicBrainz all current-channel canaries passed after bounded retries. Across phases8 HTTP200 and7 HTTP503; Retry-After1 observed6 times and2 observed once. No quota or schema inference.",
-      "Both Wikisource canaries passed in the normal run, with4 HTTP200. No recheck needed; fileImport remains unverified and source partial_coverage.",
-      "OpenFilk Songbook canary passed;2 HTTP200.",
+      "Lyrics.ovh studio canary remains healthy; only body length varied while identity and required fields passed. No schema inference or raw lyric retention.",
+      "MusicBrainz all current-channel canaries passed after bounded retries; across phases8 HTTP200 and4 HTTP503, Retry-After1 observed4 times. No quota or schema inference.",
+      "Both Wikisource canaries passed in the normal run; fileImport remains unverified and source partial_coverage. No additional recheck needed.",
       "LyricsPlus both canaries returned HTTP530; capabilities unverified. No schema or provider-winner inference.",
       "Ozbcoz first publisher import returned HTTP400; remaining canary not reached and import coverage unverified."
     ],
@@ -10496,7 +10631,7 @@
       "No source disabled, retired or reactivated by this maintenance run."
     ],
     "requestCounts": {
-      "liveAttempts": 107,
+      "liveAttempts": 104,
       "targetedDiagnosticAttempts": 0,
       "publisherImportAttempts": 1,
       "documentationRequestsSeparate": 2,
@@ -10505,46 +10640,46 @@
     "changes": {
       "source": false,
       "catalog": false,
-      "discovery": true,
+      "discovery": false,
       "code": false,
-      "reviewPr": true,
+      "reviewPr": false,
       "schedules": false
     }
   },
   "discovery": {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "catalogMainCandidateCount": 79,
-    "reviewCandidateCount": 81,
     "search": {
-      "query": "regional folk song archive public metadata API access reuse rights",
-      "outcome": "Existing LOC/Irish archive overlap; RWC primary documentation identifies a current 2026 re-release, correcting reliance on archival physical-media instructions. No media, score, MIDI, lyrics or dataset requested."
+      "query": "Finna open API music metadata rights documentation",
+      "outcome": "Primary Finnish API documentation surfaced; existing equivalent PR407 already records it deferred. Existing PR408 covers Minnesota collection, PR406 covers Catafolk/RWC. No duplicate changes or activation."
     },
     "primaryDocumentation": [
       {
-        "url": "https://staff.aist.go.jp/m.goto/RWC-MDB/",
+        "url": "https://api.finna.fi/",
         "status": 200,
-        "decision": "Archival page now points to the 2026 online release; obsolete shipping/application rules are not used to assess current access."
+        "decision": "API landing page reachable; no song extraction or current app API qualification attempted."
       },
       {
-        "url": "https://transactions.ismir.net/articles/10.5334/tismir.326",
-        "publicationYear": 2026,
-        "evidence": "Current primary dataset paper read through research tool; recordings use CC BY-NC4.0, distinct from article CC BY4.0. App eligibility and component rights remain unqualified."
-      },
-      {
-        "url": "https://zenodo.org/communities/rwc-music/",
-        "evidence": "Research tool could not open community; registration, supported app API and automated access unverified. No content downloaded."
-      },
-      {
-        "url": "https://www.loc.gov/static/collections/traditional-music-and-spoken-word/about-this-collection/overview.html",
-        "status": 503,
-        "decision": "Documentation request unavailable today; existing equivalent discovery PR387 retained, no access bypass or corpus request."
+        "url": "https://www.kiwi.fi/spaces/Finna/pages/53839699/Finna%2BAPI%2BTerms%2Bof%2BUse",
+        "status": 200,
+        "decision": "Primary API terms reachable; existing PR407 records metadata/access terms and separates linked content rights. Identity, required app fields, component rights and two independent extraction canaries remain unqualified."
       }
     ],
     "existingEquivalentReviewPrs": [
       {
+        "number": 408,
+        "title": "Record Minnesota Folksong Collection candidate",
+        "head": "c5cc8ab37dbff817ae195a4393703d64722fe6e7"
+      },
+      {
+        "number": 407,
+        "title": "Record Finna open API candidate",
+        "head": "60fa863c2d04ffc3a947b56aa253a2f741006cf3"
+      },
+      {
         "number": 406,
-        "title": "Record Catafolk corpus-index discovery candidate",
-        "head": "30fdea0bca7c211d7b1eae1c1f4f627801a2e40e"
+        "title": "Record deferred Catafolk and RWC discovery candidates",
+        "head": "0ab64b98e7cad50787995eb0608906bd4436dc54"
       },
       {
         "number": 405,
@@ -10612,17 +10747,6 @@
         "head": "08d814c09de2120ce2c717fa156354360e7d14ec"
       }
     ],
-    "review": {
-      "url": "https://github.com/freevia-org/Singbook/pull/406",
-      "branch": "codex/task/datasource-discovery-catafolk-20261224",
-      "base": "4391cd6ace12e3b3aaba2ce10acc5384f7e2d770",
-      "priorHead": "30fdea0bca7c211d7b1eae1c1f4f627801a2e40e",
-      "head": "0ab64b98e7cad50787995eb0608906bd4436dc54",
-      "files": [
-        "config/source-discovery.json"
-      ],
-      "state": "open; not merged or activated"
-    },
-    "decision": "Extend existing discovery PR406 with deferred RWC candidate; prior Catafolk entry unchanged. No equivalent RWC PR found. Both candidates remain unqualified for app integration and two independent live canaries. No provider promotion, adapter change, secret provisioning or lifecycle change."
+    "decision": "No new qualifying evidence or validated repair. Reuse equivalent discovery records; pending PR406 remains unmerged and no candidate is activated. No dummy date-only edits, media/lyric requests, secret provisioning, source lifecycle or schedule changes."
   }
 }
