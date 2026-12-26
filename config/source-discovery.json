@@ -1067,6 +1067,18 @@
       ],
       "endpoint": "https://github.com/mbhewitt/songline",
       "reason": "Small curated songbook candidate with documented text-to-JSON conversion, bar chords, note-linked lyric syllables, key, tempo and meter. Timing is score-relative and does not establish synchronization to a particular recording. The maintainer describes bundled songs as public domain and requires source provenance and free arrangements; original contributions are under project MIT terms. Per-work words, tune and arrangement rights in intended territories remain to be verified before persistence or export. Public repository clone is documented without an account; supported third-party API and automated polling terms are not established. One shallow public clone at commit 578df2c44b81ddee812079407372edb4914ba14c and local reference-tool conversion of two distinct songs succeeded; upstream converter tests also passed. Generated JSON omits the item provenance comments, so those must be retained separately. The clone checked out bundled piano sample files, which were not opened, played or imported. Two static conversion samples are not app extraction, recording timing, native or cloud qualification. Defer pending item-specific rights, bounded compatible import, provenance/notices and app save/export qualification."
+    },
+    {
+      "id": "minnesota-folksong-collection",
+      "name": "Minnesota Folksong Collection",
+      "firstSeen": "2026-12-26",
+      "lastChecked": "2026-12-26",
+      "status": "deferred",
+      "documentation": [
+        "https://www.minnesotafolksongcollection.org/about"
+      ],
+      "endpoint": "https://www.minnesotafolksongcollection.org/",
+      "reason": "Publisher describes an online library of Minnesota traditional song texts and field recordings, including historical source documents and transcriptions. Availability does not establish a blanket licence for app import, arrangement or recording use; item-specific lyric, transcription and recording rights must be assessed separately. Automated-access terms, integration API and registration requirements remain unverified. Deferred pending publisher and rights-holder clarification, attribution and identity checks, compatible adapter and two independent app extraction canaries. No provider activated."
     }
   ]
 }
