@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 27,
-  "measuredAt": "2026-12-27T06:59:24.574534Z",
+  "measuredAt": "2026-12-28T07:08:57.673803Z",
   "offline": false,
   "summary": {
     "healthy": 23,
     "coverage_gap": 1,
+    "transient_error": 2,
     "import_only": 1,
     "unavailable": 1,
     "retired": 1,
-    "transient_error": 2,
     "partial_coverage": 1,
     "disabled": 5
   },
@@ -235,9 +235,9 @@
         {
           "id": "wonderwall-oasis-studio",
           "status": "healthy",
-          "candidateId": "sha256:7817b061ed9b7fe1",
+          "candidateId": "sha256:b648b793fdfb6519",
           "providerId": "lyricsovh",
-          "bodyCharacters": 1307,
+          "bodyCharacters": 1316,
           "metadataFields": [
             "album",
             "artworkUrl",
@@ -382,75 +382,32 @@
     {
       "id": "unison",
       "name": "Unison",
-      "status": "healthy",
+      "status": "transient_error",
       "coverage": {
-        "status": "complete",
-        "verifiedCapabilities": [
+        "status": "partial",
+        "verifiedCapabilities": [],
+        "unverifiedCapabilities": [
           "catalog",
           "lineTiming",
           "lyrics",
           "wordTiming"
-        ],
-        "unverifiedCapabilities": []
+        ]
       },
       "probes": [
         {
           "id": "search-give-it-up-don-toliver",
-          "status": "healthy",
-          "candidateId": "31",
-          "providerId": "unison",
-          "bodyCharacters": 1420,
-          "metadataFields": [],
-          "verifiedCapabilities": [
-            "catalog",
-            "lineTiming",
-            "lyrics",
-            "wordTiming"
-          ],
-          "timingTrackCount": 1,
-          "timingGranularities": [
-            "word"
-          ],
-          "timingRawRetained": true,
-          "hasChords": false
+          "status": "transient_error",
+          "reason": "timeout"
         },
         {
           "id": "give-it-up-don-toliver",
-          "status": "healthy",
-          "candidateId": "31",
-          "providerId": "unison",
-          "bodyCharacters": 1420,
-          "metadataFields": [],
-          "verifiedCapabilities": [
-            "lineTiming",
-            "lyrics",
-            "wordTiming"
-          ],
-          "timingTrackCount": 1,
-          "timingGranularities": [
-            "word"
-          ],
-          "timingRawRetained": true,
-          "hasChords": false
+          "status": "transient_error",
+          "reason": "timeout"
         },
         {
           "id": "love-never-felt-so-good-michael-jackson",
-          "status": "healthy",
-          "candidateId": "1494",
-          "providerId": "unison",
-          "bodyCharacters": 1727,
-          "metadataFields": [],
-          "verifiedCapabilities": [
-            "lineTiming",
-            "lyrics",
-            "wordTiming"
-          ],
-          "timingTrackCount": 1,
-          "timingGranularities": [
-            "word"
-          ],
-          "timingRawRetained": true,
-          "hasChords": false
+          "status": "transient_error",
+          "reason": "timeout"
         }
       ]
     },
@@ -675,7 +632,7 @@
     {
       "id": "musicbrainz",
       "name": "MusicBrainz",
-      "status": "transient_error",
+      "status": "healthy",
       "coverage": {
         "status": "complete",
         "verifiedCapabilities": [
@@ -714,18 +671,34 @@
         },
         {
           "id": "exact-release-artwork-b5558485-68a8-4c6c-8283-60e6ae940e06",
-          "status": "transient_error",
-          "reason": "timeout",
-          "capability": "artwork",
-          "recordingMetadataAvailable": true,
-          "missingMetadataFields": [
-            "musicbrainzReleaseId",
+          "status": "healthy",
+          "candidateId": "b5558485-68a8-4c6c-8283-60e6ae940e06",
+          "providerId": "musicbrainz",
+          "bodyCharacters": 0,
+          "metadataFields": [
+            "album",
+            "artistCredits",
+            "artworkAssets",
             "artworkUrl",
-            "artworkAssets"
+            "durationSeconds",
+            "identityScope",
+            "isrcs",
+            "musicbrainzRecordingId",
+            "musicbrainzReleaseId",
+            "musicbrainzWorks",
+            "relationships",
+            "releases"
           ],
-          "missingIdentityFields": [
-            "album"
-          ]
+          "verifiedCapabilities": [
+            "artwork",
+            "metadata"
+          ],
+          "timingTrackCount": 0,
+          "timingGranularities": [],
+          "timingRawRetained": false,
+          "hasChords": false,
+          "artworkEvidence": "source_declared_location_and_provenance",
+          "artworkImageBytesValidated": false
         },
         {
           "id": "exact-release-artwork-b5d7d380-f43a-4c1f-a5de-694150b093ac",
@@ -1935,7 +1908,7 @@
     }
   ],
   "httpDiagnostics": {
-    "networkFailures": 1,
+    "networkFailures": 3,
     "hosts": {
       "acousticbrainz.org": {
         "requests": 4,
@@ -2050,13 +2023,13 @@
         "databaseLag": {}
       },
       "musicbrainz.org": {
-        "requests": 13,
+        "requests": 7,
         "statuses": {
-          "200": 5,
-          "503": 7
+          "200": 6,
+          "503": 1
         },
         "retryAfterSeconds": {
-          "1": 7
+          "1": 1
         },
         "databaseLag": {}
       },
@@ -2093,10 +2066,8 @@
         "databaseLag": {}
       },
       "unison.betterlyrics.org": {
-        "requests": 4,
-        "statuses": {
-          "200": 4
-        },
+        "requests": 3,
+        "statuses": {},
         "retryAfterSeconds": {},
         "databaseLag": {}
       },
@@ -2193,23 +2164,23 @@
     "separateFileImportPhase": "see separate dated host test report; native picker untested"
   },
   "comparisonEvidence": {
-    "priorLocalMeasuredAt": "2026-12-26T06:59:04Z",
+    "priorLocalMeasuredAt": "2026-12-27T06:59:24Z",
     "priorLocalSourceCommit": "4391cd6ace12e3b3aaba2ce10acc5384f7e2d770",
     "priorLocalSummary": {
-      "healthy": 24,
+      "healthy": 23,
       "coverage_gap": 1,
       "import_only": 1,
       "unavailable": 1,
       "retired": 1,
       "partial_coverage": 1,
-      "transient_error": 1,
+      "transient_error": 2,
       "disabled": 5
     },
     "cloudStatusObservedAt": "2026-12-27T06:56:38Z",
-    "cloudStatus": "environment_unavailable; zero current probes; December 26 mixed v2 and selected v12 results historical only"
+    "cloudStatus": "environment_unavailable; zero current probes; December 26 mixed-channel live is historical only"
   },
   "roadblocks": [
-    "MusicBrainz catalog and one artwork canary passed, but the other artwork canary timed out; artwork bytes were not validated and provider remains transient.",
+    "MusicBrainz canaries recovered from prior local artwork timeout; Unison three canaries timed out, so its capabilities remain unverified.",
     "Better Lyrics ambiguous candidate: no selection inferred; coverage unverified.",
     "Chordie returned empty search results; unavailable without proof of a schema regression.",
     "Wikisource file import capability unverified despite healthy search and lyrics.",
@@ -2217,6 +2188,6 @@
     "Ozbcoz native picker and other untested import paths remain unverified.",
     "LRCLIB installed-app word timing and source-specific rights remain unverified.",
     "Pisni, OpenScore Lieder, Wikibooks Liederbuch, CDCat and Orchestrator remain disabled pending qualification.",
-    "Managed-cloud December 27 environment unavailable; zero probes. December 26 mixed v2 and selected v12 results are historical only."
+    "Managed-cloud December 27 environment unavailable with zero probes; December 26 mixed-channel live is historical only."
   ]
 }
