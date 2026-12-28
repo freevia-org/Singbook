@@ -1067,6 +1067,20 @@
       ],
       "endpoint": "https://github.com/mbhewitt/songline",
       "reason": "Small curated songbook candidate with documented text-to-JSON conversion, bar chords, note-linked lyric syllables, key, tempo and meter. Timing is score-relative and does not establish synchronization to a particular recording. The maintainer describes bundled songs as public domain and requires source provenance and free arrangements; original contributions are under project MIT terms. Per-work words, tune and arrangement rights in intended territories remain to be verified before persistence or export. Public repository clone is documented without an account; supported third-party API and automated polling terms are not established. One shallow public clone at commit 578df2c44b81ddee812079407372edb4914ba14c and local reference-tool conversion of two distinct songs succeeded; upstream converter tests also passed. Generated JSON omits the item provenance comments, so those must be retained separately. The clone checked out bundled piano sample files, which were not opened, played or imported. Two static conversion samples are not app extraction, recording timing, native or cloud qualification. Defer pending item-specific rights, bounded compatible import, provenance/notices and app save/export qualification."
+    },
+    {
+      "id": "finlands-svenska-folkdiktning",
+      "name": "Finlands svenska folkdiktning",
+      "firstSeen": "2026-12-28",
+      "lastChecked": "2026-12-28",
+      "status": "deferred",
+      "documentation": [
+        "https://www.sls.fi/en/our-digital-editions-and-databases/",
+        "https://www.sls.fi/en/finlands-svenska-folkmusikinstitut-the-finland-swedish-folk-music-institute/",
+        "https://www.sls.fi/publications/finlands-svenska-folkdiktning/"
+      ],
+      "endpoint": "https://www.sls.fi/publications/finlands-svenska-folkdiktning/",
+      "reason": "The Society of Swedish Literature in Finland describes a digital edition of Finland-Swedish folk tradition and searchable music volumes. Current searchable dance and wedding melody volumes are distinct from song volumes described for future edited additions; no machine-readable lyrics or recording synchronization is inferred. This edition is distinct from, but may be discoverable through, Finna. Automated-access terms, integration API, registration and item-specific reuse licences remain unverified. Deferred pending publisher and rights-holder clarification, variant-safe identity, app format and two permitted extraction canaries. No provider activated."
     }
   ]
 }
