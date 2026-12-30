@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 27,
-  "measuredAt": "2026-12-29T07:04:32.798603Z",
+  "measuredAt": "2026-12-30T06:59:15.424830Z",
   "offline": false,
   "summary": {
-    "healthy": 23,
+    "healthy": 22,
     "coverage_gap": 1,
     "import_only": 1,
     "unavailable": 1,
     "retired": 1,
     "transient_error": 2,
-    "partial_coverage": 1,
+    "partial_coverage": 2,
     "disabled": 5
   },
   "sources": [
@@ -235,7 +235,7 @@
         {
           "id": "wonderwall-oasis-studio",
           "status": "healthy",
-          "candidateId": "sha256:3358207d840eb783",
+          "candidateId": "sha256:62d90bc1d6db318e",
           "providerId": "lyricsovh",
           "bodyCharacters": 1307,
           "metadataFields": [
@@ -714,6 +714,37 @@
         },
         {
           "id": "exact-release-artwork-b5558485-68a8-4c6c-8283-60e6ae940e06",
+          "status": "healthy",
+          "candidateId": "b5558485-68a8-4c6c-8283-60e6ae940e06",
+          "providerId": "musicbrainz",
+          "bodyCharacters": 0,
+          "metadataFields": [
+            "album",
+            "artistCredits",
+            "artworkAssets",
+            "artworkUrl",
+            "durationSeconds",
+            "identityScope",
+            "isrcs",
+            "musicbrainzRecordingId",
+            "musicbrainzReleaseId",
+            "musicbrainzWorks",
+            "relationships",
+            "releases"
+          ],
+          "verifiedCapabilities": [
+            "artwork",
+            "metadata"
+          ],
+          "timingTrackCount": 0,
+          "timingGranularities": [],
+          "timingRawRetained": false,
+          "hasChords": false,
+          "artworkEvidence": "source_declared_location_and_provenance",
+          "artworkImageBytesValidated": false
+        },
+        {
+          "id": "exact-release-artwork-b5d7d380-f43a-4c1f-a5de-694150b093ac",
           "status": "transient_error",
           "reason": "timeout",
           "capability": "artwork",
@@ -726,40 +757,6 @@
           "missingIdentityFields": [
             "album"
           ]
-        },
-        {
-          "id": "exact-release-artwork-b5d7d380-f43a-4c1f-a5de-694150b093ac",
-          "status": "healthy",
-          "candidateId": "b5d7d380-f43a-4c1f-a5de-694150b093ac",
-          "providerId": "musicbrainz",
-          "bodyCharacters": 0,
-          "metadataFields": [
-            "album",
-            "artistCredits",
-            "artworkAssets",
-            "artworkUrl",
-            "credits",
-            "durationSeconds",
-            "identityScope",
-            "isrcs",
-            "mediaLinks",
-            "musicbrainzRecordingId",
-            "musicbrainzReleaseId",
-            "musicbrainzWorks",
-            "relationships",
-            "releases",
-            "writers"
-          ],
-          "verifiedCapabilities": [
-            "artwork",
-            "metadata"
-          ],
-          "timingTrackCount": 0,
-          "timingGranularities": [],
-          "timingRawRetained": false,
-          "hasChords": false,
-          "artworkEvidence": "source_declared_location_and_provenance",
-          "artworkImageBytesValidated": false
         }
       ]
     },
@@ -1609,16 +1606,17 @@
     {
       "id": "startjamming",
       "name": "Start Jamming",
-      "status": "healthy",
+      "status": "partial_coverage",
       "coverage": {
-        "status": "complete",
+        "status": "partial",
         "verifiedCapabilities": [
           "catalog",
           "chords",
-          "lyrics",
           "metadata"
         ],
-        "unverifiedCapabilities": []
+        "unverifiedCapabilities": [
+          "lyrics"
+        ]
       },
       "probes": [
         {
@@ -1650,7 +1648,7 @@
           "status": "healthy",
           "candidateId": "sha256:2397a95ae77bacfc",
           "providerId": "startjamming",
-          "bodyCharacters": 1607,
+          "bodyCharacters": 1198,
           "metadataFields": [
             "identityScope",
             "key",
@@ -1662,7 +1660,6 @@
           "verifiedCapabilities": [
             "catalog",
             "chords",
-            "lyrics",
             "metadata"
           ],
           "timingTrackCount": 0,
@@ -2050,13 +2047,13 @@
         "databaseLag": {}
       },
       "musicbrainz.org": {
-        "requests": 13,
+        "requests": 12,
         "statuses": {
           "200": 5,
-          "503": 7
+          "503": 6
         },
         "retryAfterSeconds": {
-          "1": 7
+          "1": 6
         },
         "databaseLag": {}
       },
@@ -2193,7 +2190,7 @@
     "separateFileImportPhase": "see separate dated host test report; native picker untested"
   },
   "comparisonEvidence": {
-    "priorLocalMeasuredAt": "2026-12-28T07:08:57Z",
+    "priorLocalMeasuredAt": "2026-12-29T07:04:32Z",
     "priorLocalSourceCommit": "4391cd6ace12e3b3aaba2ce10acc5384f7e2d770",
     "priorLocalSummary": {
       "healthy": 23,
@@ -2205,11 +2202,11 @@
       "transient_error": 2,
       "disabled": 5
     },
-    "cloudStatusObservedAt": "2026-12-28T07:09:16Z",
+    "cloudStatusObservedAt": "2026-12-29T07:08:42Z",
     "cloudStatus": "managed-cloud mixed v2 and selected v12 measurements, 20 healthy, six transient errors; not a single full v12 run"
   },
   "roadblocks": [
-    "Unison recovered from prior local timeouts. MusicBrainz catalog and one artwork canary passed but the other timed out; artwork bytes were not validated.",
+    "MusicBrainz catalog and one artwork canary passed but the other timed out; artwork bytes were not validated. Start Jamming canaries passed for catalog, chords and metadata but did not verify lyrics.",
     "Better Lyrics ambiguous candidate: no selection inferred; coverage unverified.",
     "Chordie returned empty search results; unavailable without proof of a schema regression.",
     "Wikisource file import capability unverified despite healthy search and lyrics.",
@@ -2217,6 +2214,6 @@
     "Ozbcoz native picker and other untested import paths remain unverified.",
     "LRCLIB installed-app word timing and source-specific rights remain unverified.",
     "Pisni, OpenScore Lieder, Wikibooks Liederbuch, CDCat and Orchestrator remain disabled pending qualification.",
-    "Managed-cloud December 28: Genius, Ultimate Guitar, YouTube Music and Chordie network failed without observed status; Unison canaries timed out, LyricsPlus HTTP 530 and Ozbcoz import HTTP 400. MusicBrainz current canaries passed; mixed v2 and selected v12 phases are not a full v12 suite."
+    "Managed-cloud December 29: Genius, Ultimate Guitar, YouTube Music and Chordie network failed without observed status; one MusicBrainz artwork canary timed out, LyricsPlus HTTP 530 and Ozbcoz import HTTP 400. Unison recovered; mixed v2 and selected v12 phases are not a full v12 suite."
   ]
 }
