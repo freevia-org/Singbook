@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 27,
-  "measuredAt": "2026-12-30T06:59:15.424830Z",
+  "measuredAt": "2026-12-31T07:02:09.083560Z",
   "offline": false,
   "summary": {
-    "healthy": 22,
+    "healthy": 21,
     "coverage_gap": 1,
     "import_only": 1,
     "unavailable": 1,
     "retired": 1,
-    "transient_error": 2,
+    "transient_error": 3,
     "partial_coverage": 2,
     "disabled": 5
   },
@@ -235,7 +235,7 @@
         {
           "id": "wonderwall-oasis-studio",
           "status": "healthy",
-          "candidateId": "sha256:62d90bc1d6db318e",
+          "candidateId": "sha256:b438db2f31ef3957",
           "providerId": "lyricsovh",
           "bodyCharacters": 1307,
           "metadataFields": [
@@ -677,13 +677,14 @@
       "name": "MusicBrainz",
       "status": "transient_error",
       "coverage": {
-        "status": "complete",
+        "status": "partial",
         "verifiedCapabilities": [
-          "artwork",
           "catalog",
           "metadata"
         ],
-        "unverifiedCapabilities": []
+        "unverifiedCapabilities": [
+          "artwork"
+        ]
       },
       "probes": [
         {
@@ -714,34 +715,18 @@
         },
         {
           "id": "exact-release-artwork-b5558485-68a8-4c6c-8283-60e6ae940e06",
-          "status": "healthy",
-          "candidateId": "b5558485-68a8-4c6c-8283-60e6ae940e06",
-          "providerId": "musicbrainz",
-          "bodyCharacters": 0,
-          "metadataFields": [
-            "album",
-            "artistCredits",
-            "artworkAssets",
-            "artworkUrl",
-            "durationSeconds",
-            "identityScope",
-            "isrcs",
-            "musicbrainzRecordingId",
+          "status": "transient_error",
+          "reason": "timeout",
+          "capability": "artwork",
+          "recordingMetadataAvailable": true,
+          "missingMetadataFields": [
             "musicbrainzReleaseId",
-            "musicbrainzWorks",
-            "relationships",
-            "releases"
+            "artworkUrl",
+            "artworkAssets"
           ],
-          "verifiedCapabilities": [
-            "artwork",
-            "metadata"
-          ],
-          "timingTrackCount": 0,
-          "timingGranularities": [],
-          "timingRawRetained": false,
-          "hasChords": false,
-          "artworkEvidence": "source_declared_location_and_provenance",
-          "artworkImageBytesValidated": false
+          "missingIdentityFields": [
+            "album"
+          ]
         },
         {
           "id": "exact-release-artwork-b5d7d380-f43a-4c1f-a5de-694150b093ac",
@@ -1803,54 +1788,24 @@
     {
       "id": "acousticbrainz",
       "name": "AcousticBrainz",
-      "status": "healthy",
+      "status": "transient_error",
       "coverage": {
-        "status": "complete",
-        "verifiedCapabilities": [
+        "status": "partial",
+        "verifiedCapabilities": [],
+        "unverifiedCapabilities": [
           "metadata"
-        ],
-        "unverifiedCapabilities": []
+        ]
       },
       "probes": [
         {
           "id": "b5d7d380-f43a-4c1f-a5de-694150b093ac",
-          "status": "healthy",
-          "candidateId": "sha256:23310a0e4142e36d",
-          "providerId": "acousticbrainz",
-          "bodyCharacters": 0,
-          "metadataFields": [
-            "acousticbrainz",
-            "identityScope",
-            "metadataOnly",
-            "recordingEvidence"
-          ],
-          "verifiedCapabilities": [
-            "metadata"
-          ],
-          "timingTrackCount": 0,
-          "timingGranularities": [],
-          "timingRawRetained": false,
-          "hasChords": false
+          "status": "transient_error",
+          "reason": "timeout"
         },
         {
           "id": "099b148e-fe99-4b79-be6e-5078e4bb7415",
-          "status": "healthy",
-          "candidateId": "sha256:df7ad6732df23c29",
-          "providerId": "acousticbrainz",
-          "bodyCharacters": 0,
-          "metadataFields": [
-            "acousticbrainz",
-            "identityScope",
-            "metadataOnly",
-            "recordingEvidence"
-          ],
-          "verifiedCapabilities": [
-            "metadata"
-          ],
-          "timingTrackCount": 0,
-          "timingGranularities": [],
-          "timingRawRetained": false,
-          "hasChords": false
+          "status": "transient_error",
+          "reason": "timeout"
         }
       ]
     },
@@ -1932,13 +1887,11 @@
     }
   ],
   "httpDiagnostics": {
-    "networkFailures": 1,
+    "networkFailures": 3,
     "hosts": {
       "acousticbrainz.org": {
-        "requests": 4,
-        "statuses": {
-          "200": 4
-        },
+        "requests": 2,
+        "statuses": {},
         "retryAfterSeconds": {},
         "databaseLag": {}
       },
@@ -2047,13 +2000,13 @@
         "databaseLag": {}
       },
       "musicbrainz.org": {
-        "requests": 12,
+        "requests": 15,
         "statuses": {
-          "200": 5,
-          "503": 6
+          "200": 4,
+          "503": 9
         },
         "retryAfterSeconds": {
-          "1": 6
+          "1": 9
         },
         "databaseLag": {}
       },
@@ -2190,23 +2143,23 @@
     "separateFileImportPhase": "see separate dated host test report; native picker untested"
   },
   "comparisonEvidence": {
-    "priorLocalMeasuredAt": "2026-12-29T07:04:32Z",
+    "priorLocalMeasuredAt": "2026-12-30T06:59:15Z",
     "priorLocalSourceCommit": "4391cd6ace12e3b3aaba2ce10acc5384f7e2d770",
     "priorLocalSummary": {
-      "healthy": 23,
+      "healthy": 22,
       "coverage_gap": 1,
       "import_only": 1,
       "unavailable": 1,
       "retired": 1,
-      "partial_coverage": 1,
+      "partial_coverage": 2,
       "transient_error": 2,
       "disabled": 5
     },
-    "cloudStatusObservedAt": "2026-12-29T07:08:42Z",
-    "cloudStatus": "managed-cloud mixed v2 and selected v12 measurements, 20 healthy, six transient errors; not a single full v12 run"
+    "cloudStatusObservedAt": "2026-12-31T06:59:36Z",
+    "cloudStatus": "managed-cloud mixed v2 and selected v12 measurements: 20 healthy, five transient errors; not a single full v12 run"
   },
   "roadblocks": [
-    "MusicBrainz catalog and one artwork canary passed but the other timed out; artwork bytes were not validated. Start Jamming canaries passed for catalog, chords and metadata but did not verify lyrics.",
+    "MusicBrainz catalog passed but both artwork canaries timed out; AcousticBrainz both canaries timed out. Start Jamming canaries passed for catalog, chords and metadata but did not verify lyrics.",
     "Better Lyrics ambiguous candidate: no selection inferred; coverage unverified.",
     "Chordie returned empty search results; unavailable without proof of a schema regression.",
     "Wikisource file import capability unverified despite healthy search and lyrics.",
@@ -2214,6 +2167,6 @@
     "Ozbcoz native picker and other untested import paths remain unverified.",
     "LRCLIB installed-app word timing and source-specific rights remain unverified.",
     "Pisni, OpenScore Lieder, Wikibooks Liederbuch, CDCat and Orchestrator remain disabled pending qualification.",
-    "Managed-cloud December 29: Genius, Ultimate Guitar, YouTube Music and Chordie network failed without observed status; one MusicBrainz artwork canary timed out, LyricsPlus HTTP 530 and Ozbcoz import HTTP 400. Unison recovered; mixed v2 and selected v12 phases are not a full v12 suite."
+    "Managed-cloud December 31: Genius, Ultimate Guitar, YouTube Music and Chordie network attempts failed without HTTP status; LyricsPlus HTTP 530 and Ozbcoz import HTTP 400. MusicBrainz and AcousticBrainz current canaries passed; Start Jamming lyrics remain unverified. Mixed v2 and selected v12 phases are not a full v12 suite."
   ]
 }
