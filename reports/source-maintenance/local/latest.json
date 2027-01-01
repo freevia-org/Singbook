@@ -1,16 +1,17 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 27,
-  "measuredAt": "2026-12-31T07:02:09.083560Z",
+  "measuredAt": "2027-01-01T07:08:21.999733Z",
   "offline": false,
   "summary": {
-    "healthy": 21,
+    "healthy": 20,
     "coverage_gap": 1,
     "import_only": 1,
     "unavailable": 1,
     "retired": 1,
-    "transient_error": 3,
+    "identity_mismatch": 1,
     "partial_coverage": 2,
+    "transient_error": 3,
     "disabled": 5
   },
   "sources": [
@@ -235,7 +236,7 @@
         {
           "id": "wonderwall-oasis-studio",
           "status": "healthy",
-          "candidateId": "sha256:b438db2f31ef3957",
+          "candidateId": "sha256:1e75889751fe13d8",
           "providerId": "lyricsovh",
           "bodyCharacters": 1307,
           "metadataFields": [
@@ -675,16 +676,15 @@
     {
       "id": "musicbrainz",
       "name": "MusicBrainz",
-      "status": "transient_error",
+      "status": "healthy",
       "coverage": {
-        "status": "partial",
+        "status": "complete",
         "verifiedCapabilities": [
+          "artwork",
           "catalog",
           "metadata"
         ],
-        "unverifiedCapabilities": [
-          "artwork"
-        ]
+        "unverifiedCapabilities": []
       },
       "probes": [
         {
@@ -715,40 +715,75 @@
         },
         {
           "id": "exact-release-artwork-b5558485-68a8-4c6c-8283-60e6ae940e06",
-          "status": "transient_error",
-          "reason": "timeout",
-          "capability": "artwork",
-          "recordingMetadataAvailable": true,
-          "missingMetadataFields": [
-            "musicbrainzReleaseId",
+          "status": "healthy",
+          "candidateId": "b5558485-68a8-4c6c-8283-60e6ae940e06",
+          "providerId": "musicbrainz",
+          "bodyCharacters": 0,
+          "metadataFields": [
+            "album",
+            "artistCredits",
+            "artworkAssets",
             "artworkUrl",
-            "artworkAssets"
+            "durationSeconds",
+            "identityScope",
+            "isrcs",
+            "musicbrainzRecordingId",
+            "musicbrainzReleaseId",
+            "musicbrainzWorks",
+            "relationships",
+            "releases"
           ],
-          "missingIdentityFields": [
-            "album"
-          ]
+          "verifiedCapabilities": [
+            "artwork",
+            "metadata"
+          ],
+          "timingTrackCount": 0,
+          "timingGranularities": [],
+          "timingRawRetained": false,
+          "hasChords": false,
+          "artworkEvidence": "source_declared_location_and_provenance",
+          "artworkImageBytesValidated": false
         },
         {
           "id": "exact-release-artwork-b5d7d380-f43a-4c1f-a5de-694150b093ac",
-          "status": "transient_error",
-          "reason": "timeout",
-          "capability": "artwork",
-          "recordingMetadataAvailable": true,
-          "missingMetadataFields": [
-            "musicbrainzReleaseId",
+          "status": "healthy",
+          "candidateId": "b5d7d380-f43a-4c1f-a5de-694150b093ac",
+          "providerId": "musicbrainz",
+          "bodyCharacters": 0,
+          "metadataFields": [
+            "album",
+            "artistCredits",
+            "artworkAssets",
             "artworkUrl",
-            "artworkAssets"
+            "credits",
+            "durationSeconds",
+            "identityScope",
+            "isrcs",
+            "mediaLinks",
+            "musicbrainzRecordingId",
+            "musicbrainzReleaseId",
+            "musicbrainzWorks",
+            "relationships",
+            "releases",
+            "writers"
           ],
-          "missingIdentityFields": [
-            "album"
-          ]
+          "verifiedCapabilities": [
+            "artwork",
+            "metadata"
+          ],
+          "timingTrackCount": 0,
+          "timingGranularities": [],
+          "timingRawRetained": false,
+          "hasChords": false,
+          "artworkEvidence": "source_declared_location_and_provenance",
+          "artworkImageBytesValidated": false
         }
       ]
     },
     {
       "id": "wikidata",
       "name": "Wikidata",
-      "status": "healthy",
+      "status": "identity_mismatch",
       "coverage": {
         "status": "complete",
         "verifiedCapabilities": [
@@ -791,35 +826,8 @@
         },
         {
           "id": "wonderwall-composition",
-          "status": "healthy",
-          "candidateId": "Q1045517",
-          "providerId": "wikidata",
-          "bodyCharacters": 0,
-          "metadataFields": [
-            "composers",
-            "description",
-            "durationClaims",
-            "externalIdentifiers",
-            "identityScope",
-            "key",
-            "keyAssertions",
-            "lyricists",
-            "partOf",
-            "performerIds",
-            "performers",
-            "publicationDates",
-            "types",
-            "wikidataId",
-            "wikimediaCommonsFile"
-          ],
-          "verifiedCapabilities": [
-            "catalog",
-            "metadata"
-          ],
-          "timingTrackCount": 0,
-          "timingGranularities": [],
-          "timingRawRetained": false,
-          "hasChords": false
+          "status": "identity_mismatch",
+          "reason": "searched_candidate_changed"
         }
       ]
     },
@@ -1351,114 +1359,36 @@
     {
       "id": "vocadb",
       "name": "VocaDB",
-      "status": "healthy",
+      "status": "transient_error",
       "coverage": {
-        "status": "complete",
-        "verifiedCapabilities": [
+        "status": "partial",
+        "verifiedCapabilities": [],
+        "unverifiedCapabilities": [
           "catalog",
           "lyrics",
           "metadata"
-        ],
-        "unverifiedCapabilities": []
+        ]
       },
       "probes": [
         {
           "id": "1501-canonical",
-          "status": "healthy",
-          "candidateId": "sha256:7ed271ae95ac2f25",
-          "providerId": "vocadb",
-          "bodyCharacters": 478,
-          "metadataFields": [
-            "composer",
-            "durationSeconds",
-            "identityScope",
-            "language",
-            "lyricist",
-            "sourceSongType",
-            "tempo",
-            "vocadbSongId"
-          ],
-          "verifiedCapabilities": [
-            "lyrics",
-            "metadata"
-          ],
-          "timingTrackCount": 0,
-          "timingGranularities": [],
-          "timingRawRetained": false,
-          "hasChords": false
+          "status": "transient_error",
+          "reason": "timeout"
         },
         {
           "id": "1501-search",
-          "status": "healthy",
-          "candidateId": "sha256:7ed271ae95ac2f25",
-          "providerId": "vocadb",
-          "bodyCharacters": 478,
-          "metadataFields": [
-            "composer",
-            "durationSeconds",
-            "identityScope",
-            "language",
-            "lyricist",
-            "sourceSongType",
-            "tempo",
-            "vocadbSongId"
-          ],
-          "verifiedCapabilities": [
-            "catalog",
-            "lyrics",
-            "metadata"
-          ],
-          "timingTrackCount": 0,
-          "timingGranularities": [],
-          "timingRawRetained": false,
-          "hasChords": false
+          "status": "transient_error",
+          "reason": "timeout"
         },
         {
           "id": "68814-canonical",
-          "status": "healthy",
-          "candidateId": "sha256:1f7e70a72df306ad",
-          "providerId": "vocadb",
-          "bodyCharacters": 1628,
-          "metadataFields": [
-            "durationSeconds",
-            "identityScope",
-            "language",
-            "sourceSongType",
-            "tempo",
-            "vocadbSongId"
-          ],
-          "verifiedCapabilities": [
-            "lyrics",
-            "metadata"
-          ],
-          "timingTrackCount": 0,
-          "timingGranularities": [],
-          "timingRawRetained": false,
-          "hasChords": false
+          "status": "transient_error",
+          "reason": "timeout"
         },
         {
           "id": "68814-search",
-          "status": "healthy",
-          "candidateId": "sha256:1f7e70a72df306ad",
-          "providerId": "vocadb",
-          "bodyCharacters": 1628,
-          "metadataFields": [
-            "durationSeconds",
-            "identityScope",
-            "language",
-            "sourceSongType",
-            "tempo",
-            "vocadbSongId"
-          ],
-          "verifiedCapabilities": [
-            "catalog",
-            "lyrics",
-            "metadata"
-          ],
-          "timingTrackCount": 0,
-          "timingGranularities": [],
-          "timingRawRetained": false,
-          "hasChords": false
+          "status": "transient_error",
+          "reason": "timeout"
         }
       ]
     },
@@ -1887,7 +1817,7 @@
     }
   ],
   "httpDiagnostics": {
-    "networkFailures": 3,
+    "networkFailures": 5,
     "hosts": {
       "acousticbrainz.org": {
         "requests": 2,
@@ -2000,13 +1930,13 @@
         "databaseLag": {}
       },
       "musicbrainz.org": {
-        "requests": 15,
+        "requests": 8,
         "statuses": {
-          "200": 4,
-          "503": 9
+          "200": 6,
+          "503": 2
         },
         "retryAfterSeconds": {
-          "1": 9
+          "1": 2
         },
         "databaseLag": {}
       },
@@ -2060,9 +1990,7 @@
       },
       "vocadb.net": {
         "requests": 4,
-        "statuses": {
-          "200": 4
-        },
+        "statuses": {},
         "retryAfterSeconds": {},
         "databaseLag": {}
       },
@@ -2116,9 +2044,9 @@
         "databaseLag": {}
       },
       "www.wikidata.org": {
-        "requests": 14,
+        "requests": 11,
         "statuses": {
-          "200": 14
+          "200": 11
         },
         "retryAfterSeconds": {},
         "databaseLag": {}
@@ -2140,33 +2068,36 @@
     "dedicatedGeniusMaintenanceCredential": true,
     "userLibraryAccessed": false,
     "offlineStructuralCheck": "passed: 35 registry/catalog entries, no coverage gaps",
+    "selectedSourceRecheck": "Wikidata rechecked due changed search identity; same mismatch; separate report",
     "separateFileImportPhase": "see separate dated host test report; native picker untested"
   },
   "comparisonEvidence": {
-    "priorLocalMeasuredAt": "2026-12-30T06:59:15Z",
+    "priorLocalMeasuredAt": "2026-12-31T07:02:09Z",
     "priorLocalSourceCommit": "4391cd6ace12e3b3aaba2ce10acc5384f7e2d770",
     "priorLocalSummary": {
-      "healthy": 22,
+      "healthy": 21,
       "coverage_gap": 1,
       "import_only": 1,
       "unavailable": 1,
       "retired": 1,
+      "transient_error": 3,
       "partial_coverage": 2,
-      "transient_error": 2,
       "disabled": 5
     },
-    "cloudStatusObservedAt": "2026-12-31T06:59:36Z",
-    "cloudStatus": "managed-cloud mixed v2 and selected v12 measurements: 20 healthy, five transient errors; not a single full v12 run"
+    "cloudStatusObservedAt": "2027-01-01T07:09:39.924538Z",
+    "cloudStatus": "managed-cloud mixed v2 and selected v12 measurements, 16 healthy and eight transient errors; not a single full v12 run"
   },
   "roadblocks": [
-    "MusicBrainz catalog passed but both artwork canaries timed out; AcousticBrainz both canaries timed out. Start Jamming canaries passed for catalog, chords and metadata but did not verify lyrics.",
-    "Better Lyrics ambiguous candidate: no selection inferred; coverage unverified.",
+    "Wikidata Wonderwall canary returned searched_candidate_changed in both full suite and selected recheck; Imagine passed.",
+    "VocaDB four canaries and AcousticBrainz both canaries timed out; no schema regression inferred.",
+    "Start Jamming canaries passed for catalog, chords and metadata but did not verify lyrics.",
+    "Better Lyrics ambiguous candidate; no selection inferred.",
     "Chordie returned empty search results; unavailable without proof of a schema regression.",
     "Wikisource file import capability unverified despite healthy search and lyrics.",
     "LyricsPlus both canaries returned network errors; transient, not proof of schema regression.",
     "Ozbcoz native picker and other untested import paths remain unverified.",
     "LRCLIB installed-app word timing and source-specific rights remain unverified.",
     "Pisni, OpenScore Lieder, Wikibooks Liederbuch, CDCat and Orchestrator remain disabled pending qualification.",
-    "Managed-cloud December 31: Genius, Ultimate Guitar, YouTube Music and Chordie network attempts failed without HTTP status; LyricsPlus HTTP 530 and Ozbcoz import HTTP 400. MusicBrainz and AcousticBrainz current canaries passed; Start Jamming lyrics remain unverified. Mixed v2 and selected v12 phases are not a full v12 suite."
+    "Managed-cloud January 1 mixed v2 and selected v12 phases: 16 healthy and eight transient errors; MusicBrainz returned 503, VocaDB and AcousticBrainz had transient errors. This is not a full v12 suite."
   ]
 }

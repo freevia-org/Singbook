@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "catalogRevision": 27,
+  "measuredAt": "2027-01-01T07:08:53.089300Z",
+  "offline": false,
+  "summary": {
+    "identity_mismatch": 1
+  },
+  "sources": [
+    {
+      "id": "wikidata",
+      "name": "Wikidata",
+      "status": "identity_mismatch",
+      "coverage": {
+        "status": "complete",
+        "verifiedCapabilities": [
+          "catalog",
+          "metadata"
+        ],
+        "unverifiedCapabilities": []
+      },
+      "probes": [
+        {
+          "id": "imagine-composition",
+          "status": "healthy",
+          "candidateId": "Q1971",
+          "providerId": "wikidata",
+          "bodyCharacters": 0,
+          "metadataFields": [
+            "composers",
+            "description",
+            "durationClaims",
+            "externalIdentifiers",
+            "identityScope",
+            "key",
+            "keyAssertions",
+            "lyricists",
+            "partOf",
+            "performerIds",
+            "performers",
+            "publicationDates",
+            "types",
+            "wikidataId"
+          ],
+          "verifiedCapabilities": [
+            "catalog",
+            "metadata"
+          ],
+          "timingTrackCount": 0,
+          "timingGranularities": [],
+          "timingRawRetained": false,
+          "hasChords": false
+        },
+        {
+          "id": "wonderwall-composition",
+          "status": "identity_mismatch",
+          "reason": "searched_candidate_changed"
+        }
+      ]
+    }
+  ],
+  "httpDiagnostics": {
+    "networkFailures": 0,
+    "hosts": {
+      "www.wikidata.org": {
+        "requests": 11,
+        "statuses": {
+          "200": 11
+        },
+        "retryAfterSeconds": {},
+        "databaseLag": {}
+      }
+    }
+  },
+  "sourceCommit": "4391cd6ace12e3b3aaba2ce10acc5384f7e2d770",
+  "catalogPath": "config/source-catalog-v12.json",
+  "catalogChannel": 12,
+  "catalogSha256": "5c87d69dbb76bfc05c138988990a385a1cb259974c585e0350b1faac77f6511f",
+  "runtime": "windows-flutter-bundled-dart",
+  "reasonForSelectedRecheck": "Changed suite search identity; selected recheck retained same mismatch, original suite preserved.",
+  "targetedIdentityDiagnostics": {
+    "reason": "Investigate changed search identity using metadata-only responses",
+    "attempts": 4,
+    "successfulResponses": 3,
+    "lastAttemptResult": "Output unavailable due to truncation",
+    "requestTimestamps": "Not separately captured",
+    "observation": "Expected work title matched; two creator properties referenced the same identifier. An English creator label was not observed in filtered output; cause remains unconfirmed."
+  }
+}
