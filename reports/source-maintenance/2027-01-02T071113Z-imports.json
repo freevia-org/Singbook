@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "runtime": "host-flutter-test",
+  "measuredAt": "2027-01-02T07:11:13.855797Z",
+  "userLibraryAccessed": false,
+  "documentsRetained": false,
+  "httpDiagnostics": {
+    "networkFailures": 0,
+    "hosts": {
+      "ozbcoz.com": {
+        "requests": 1,
+        "statuses": {
+          "400": 1
+        },
+        "retryAfterSeconds": {},
+        "databaseLag": {}
+      }
+    }
+  },
+  "probes": [
+    {
+      "id": "sha256:c4ac5b91b3d9f98b",
+      "source": "ozbcoz",
+      "expectedTitle": "Wild Rover [C]",
+      "expectedArtist": "The Dubliners",
+      "measuredAt": "2027-01-02T07:11:13.836529Z",
+      "nativeFilePickerTested": false,
+      "status": "unverified",
+      "reason": "network",
+      "sourceWebsite": "https://ozbcoz.com"
+    }
+  ]
+}
